@@ -1,6 +1,6 @@
 1	ORCS · Organ Replacement & Functional Compensation Simulator
-2	Organ Replacement & Functional Compensation Simulator · ORCS
-3	A simulation platform for organ replacement and functional compensation decisions: organ reserve assessment, pathway fit, compensation-gain accounting and biological-age trajectories.
+2	Turn “how many years back” into a parameter table you can recompute · ORCS
+3	Twelve organs, six pathways, 52 ranked parameters: turning “how many years back” from an adjective into a table you can edit and recompute.
 4	ORCS share card: claim on the left, three Combination-B readings on the right
 5	Section navigation
 6	Pathway selection

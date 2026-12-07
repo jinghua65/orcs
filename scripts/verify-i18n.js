@@ -154,6 +154,21 @@ if (exists('en/docs/listing-copy.html')) {
 
 /'en\/docs\/privacy\.html'/.test(read('sw.js')) ? ok('离线缓存含英文文档层') : bad('sw.js 未缓存英文文档层');
 
+
+// 属性值里混入直双引号会把 content="..." 从中间截断，页面不会报错，
+// 只会在分享预览里露出一截。这类事故只能靠构建前静态拦下。
+(() => {
+  const rows = read('docs/i18n/attrs.txt').split('\n').filter((l) => l.trim());
+  const risk = rows.filter((l) => {
+    const body = l.split('\t').slice(1).join('\t');
+    if (body.includes('"') && body.replace(/\\"/g, '').includes('"')) return true;
+    return false;
+  });
+  risk.length === 0
+    ? ok('属性译文无双引号截断风险')
+    : bad('属性译文含直双引号，会截断 content：' + risk.map((l) => l.split('\t')[0]).join(','));
+})();
+
 console.log(`\n================ 英文版校验 ================\nPASS ${pass} · FAIL ${fails.length}`);
 if (fails.length) {
   console.log('FAIL:\n - ' + fails.join('\n - '));
