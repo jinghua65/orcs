@@ -116,5 +116,24 @@ if (fs.existsSync(enMd)) {
   ck('英文文案指向 assets/store/en', fs.readFileSync(enMd, 'utf8').includes('assets/store/en/'));
 }
 
+console.log('\n[物料页文件名与实物一致]');
+(function () {
+  const fs2 = fs;
+  const pages = ['docs/listing-kit.html', 'docs/listing-copy.html', 'en/docs/listing-copy.html'];
+  const missing = [];
+  pages.forEach((f) => {
+    if (!fs2.existsSync(p(f))) return;
+    const html = fs2.readFileSync(p(f), 'utf8');
+    const names = new Set();
+    (html.match(/商店组图-(\d{2})-([^<"\s]+)/g) || []).forEach((m) => {
+      const mm = m.match(/商店组图-(\d{2})-([^<"\s]+)/);
+      let nm = mm[2].replace(/\.png$/, '').replace(/-1080x1920$/, '');
+      names.add('store-' + mm[1] + '-' + nm + '-1080x1920.png');
+    });
+    names.forEach((n) => { if (!fs2.existsSync(p('assets/store', n))) missing.push(f + ' → ' + n); });
+  });
+  ck('物料页提到的组图都真实存在', missing.length === 0, missing.slice(0, 3).join(' / ') || 'ok');
+})();
+
 console.log('\n' + (fail ? fail + ' 项不合格' : '上架素材校验：全部通过'));
 process.exit(fail ? 1 : 0);
