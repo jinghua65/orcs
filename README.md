@@ -1,7 +1,7 @@
 # ORCS · 器官替代与功能补偿推演台
 
 [![Deploy to GitHub Pages](https://github.com/jinghua65/orcs/actions/workflows/pages.yml/badge.svg)](https://github.com/jinghua65/orcs/actions/workflows/pages.yml)
-[![站点校验](https://img.shields.io/badge/verify--site-189%20PASS-0A6A72)](scripts/verify-site.js)
+[![站点校验](https://img.shields.io/badge/verify--site-195%20PASS-0A6A72)](scripts/verify-site.js)
 [![P1 一致性](https://img.shields.io/badge/P1-18%20PASS-0A6A72)](scripts/p1-consistency.js)
 [![License](https://img.shields.io/badge/code-MIT%20%C2%B7%20content-CC%20BY--NC%204.0-4A5C63)](LICENSE)
 
@@ -11,7 +11,7 @@
 
 > **示例参数 · 非医疗器械 · 不替代临床判断。** 本仓库的模型用于参数化沟通与决策演练，不构成诊断、治疗、用药或临床决策依据。
 
-**在线访问**：<https://jinghua65.github.io/orcs/> · 上架物料包 <https://jinghua65.github.io/orcs/docs/listing-kit.html> · 价值评审 <https://jinghua65.github.io/orcs/docs/value-review.html>
+**在线访问**：<https://jinghua65.github.io/orcs/>（主站，GitHub Pages）· <https://orcs-nine.vercel.app/>（镜像，Vercel） · 上架物料包 <https://jinghua65.github.io/orcs/docs/listing-kit.html> · 价值评审 <https://jinghua65.github.io/orcs/docs/value-review.html>
 
 <p align="center">
   <img src="assets/screenshot-desktop-01-1440x880.png" alt="ORCS 首屏：结论卡与四项关键读数" width="880">
@@ -112,13 +112,22 @@ node scripts/export-params.js --check   # 参数清单与内核一致
 node scripts/kc-power.js --check       # k_c 样本量矩阵与公式一致
 node scripts/sensitivity.js --check     # 敏感度结果与内核一致（52 行）
 node scripts/verify-store.js           # 上架素材尺寸/体积/引用（6 组图 + 特色图 + 图标）
-node scripts/verify-site.js           # 189 项站点检查（含信息架构、可读性、参数清单与 SW），退出码 0 = 可发布
+node scripts/verify-site.js           # 195 项站点检查（含信息架构、可读性、参数清单与 SW），退出码 0 = 可发布
 node scripts/p1-consistency.js        # 18 条断言，退出码 0 = 全部通过
 node scripts/h1-analyzer.js --selftest  # 15/15 自检
 node scripts/h1-analyzer.js docs/data/h1-sample-cohort.csv
 ```
 
 CI 把这三条串成门禁：`verify` 作业任一失败，`deploy` 作业不会启动，线上不会出现断链页或缺元信息的页面。
+
+### 双环境部署（同一份代码，两个根路径）
+
+| 目标 | 根路径 | sw.js 基准 | manifest | 说明 |
+| --- | --- | --- | --- | --- |
+| GitHub Pages | `/orcs/` | 由 `registration.scope` 推出 | 相对路径 | 主站，CI 门禁后自动发布 |
+| Vercel | `/` | 同上（作用域为 `/`） | 相对路径 | 连仓库自动部署；`vercel.json` 把 `/orcs/*` 重写到根，旧链接不失效 |
+
+页面与 `sw.js` 都不写死 `/orcs/`：SW 在安装时用 `new URL(self.registration.scope).pathname` 推导站点根，`CORE_PATHS` 存相对清单；页面注册前按 `location.pathname` 判断基准。换域名、换根路径都不用改代码——这是 `verify-site` 第 13 节盯的事。
 
 ## 发布与收录策略
 
