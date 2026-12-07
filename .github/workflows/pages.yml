@@ -82,7 +82,7 @@ jobs:
 
       - name: Upload artifact
         id: upload
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v5
         with:
           path: .
 
@@ -91,7 +91,7 @@ jobs:
         # Pages 侧偶发「No artifacts named github-pages」与 metadata 超时，属于基础设施抖动；
         # 第一次失败不再让整次运行变红，退避一次后自动重试。
         continue-on-error: true
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 
       - name: Backoff（仅重试前等待）
         if: steps.deployment.outcome == 'failure'
@@ -100,4 +100,4 @@ jobs:
       - name: Deploy（重试一次）
         id: retry
         if: steps.deployment.outcome == 'failure'
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
