@@ -1,0 +1,2687 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>器官替代与功能补偿推演系统 · ORCS</title>
+<meta name="description" content="面向器官替代与功能补偿决策的推演平台：器官功能储备评估、替代方式适配、补偿增益核算与生理年龄轨迹预测。">
+<meta name="application-name" content="ORCS">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#0A6A72">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="器官替代与功能补偿推演系统 · ORCS">
+<meta property="og:description" content="12 个器官系统 × 6 条替代路径的本地推演：生理年龄回补、十年总成本、免疫负荷与不确定区间。示例参数，非临床决策依据。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230A6A72'/%3E%3Cpath d='M6 25 L6 7 M6 16 h9 a5 5 0 009-5' stroke='%23EDF1F2' stroke-width='2.6' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@600&amp;display=swap">
+<style>
+@page{margin:13mm}
+@media print{
+  body{background:#fff;font-size:11.5px;line-height:1.5}
+  .print-head{display:flex!important;flex-wrap:wrap;justify-content:space-between;align-items:baseline;
+    column-gap:14px;row-gap:2px;border-bottom:1px solid #bbb;padding-bottom:6px;margin-bottom:12px;
+    font-size:9.5px;color:#333}
+  .print-head .ph-l,.print-head .ph-r{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+  .print-head b{font-size:11.5px;letter-spacing:.02em}
+  .print-head .ph-params{flex:0 0 100%;font-size:9px;color:#4A5C63;line-height:1.5}
+  .print-head .ph-note{margin-left:8px;color:#7B9099}
+  .crow .cb i,.srow .st .b{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #snapPanel{display:none}
+  .systemline{display:none!important}
+  .vsum{grid-template-columns:1.05fr 1fr 1fr;gap:14px;padding:11px 13px;margin-top:12px}
+  .vd-v{font-size:10px;line-height:1.6}
+  .vd-k{font-size:9px;margin-bottom:3px}
+  .topbar,.chnav,.toast,.plan-bar,.snap-bar,.btn-row,.sec-act,.x,#synReset,#rkTol,.slist,.mcards,.vd-a{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .section{margin:16px 0 22px;page-break-inside:auto}
+  .panel,.chartbox,.tblwrap,.kpis,.hero-panel{box-shadow:none;border-color:#bbb;break-inside:avoid}
+  .hero{break-inside:avoid}
+  input[type=range],button{display:none}
+  .tbl{min-width:0!important;font-size:10.5px}
+  .tblwrap{overflow:visible!important;border:0;background:none}
+  .plan-tbl{display:block!important}
+  a{color:#000;border:0}
+  .warnbar.is-on{display:block!important;border-color:#A2402A}
+}
+
+/* ============================================================
+   设计令牌：低温医学洁净室 + 仪器面板
+   底色冷瓷灰，主色深青（标本/器械），警示色赤陶红
+   ============================================================ */
+:root{
+  --bg:#EDF1F2;
+  --bg-2:#E3EAEC;
+  --surface:#FBFCFC;
+  --surface-2:#F4F8F8;
+  --ink:#0B1A20;
+  --ink-2:#45606A;
+  --ink-3:#7B9099;
+  --line:#C9D7DA;
+  --line-2:#DFE8EA;
+  --accent:#0A6A72;
+  --accent-deep:#07484E;
+  --accent-soft:#DAE9EA;
+  --alert:#A2402A;
+  --alert-soft:#F2E2DC;
+  --serif:"Noto Serif SC","Songti SC","STSong",serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --maxw:1240px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--sans);font-size:15px;line-height:1.62;
+  font-variant-numeric:tabular-nums;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{margin:0;font-weight:600;letter-spacing:.01em}
+p{margin:0}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+input[type=range]{font:inherit}
+a{color:var(--accent-deep);text-decoration:none;border-bottom:1px solid var(--line)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 16px}
+@media(min-width:768px){.wrap{padding:0 28px}}
+
+/* ---------- 顶栏 ---------- */
+.topbar{border-bottom:1px solid var(--line);background:var(--bg)}
+.topbar-in{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding:13px 0}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand svg{flex:0 0 auto;width:22px;height:22px}
+.brand-name{font-family:var(--serif);font-size:15px;letter-spacing:.02em;white-space:nowrap}
+.brand-sub{font-size:12.5px;color:var(--ink-3);white-space:nowrap}
+.topmeta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--ink-2)}
+.topmeta span{white-space:nowrap}
+.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:6px;vertical-align:1px}
+
+/* ---------- 抬头 ---------- */
+.hero{padding:30px 0 26px;display:grid;gap:26px}
+@media(min-width:900px){
+  .hero{grid-template-columns:1.12fr .88fr;gap:40px;padding:46px 0 34px;align-items:start}
+}
+.eyebrow{font-size:12.5px;color:var(--ink-3);letter-spacing:.06em;margin-bottom:12px}
+.hero h1{font-family:var(--serif);font-size:clamp(22px,calc((100vw - 36px)/14.6),43px);line-height:1.26;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.lede{margin-top:14px;font-size:14.5px;color:var(--ink-2);max-width:38em;line-height:1.75}
+.lede b{color:var(--ink);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.chip{font-size:12px;line-height:1.5;padding:3px 9px;border:1px solid var(--line);border-radius:2px;color:var(--ink-2);background:var(--surface)}
+.chip.is-warn{border-color:#E0C3BB;color:var(--alert);background:var(--alert-soft)}
+
+/* ---------- 生理年龄读数板 ---------- */
+.readout{background:var(--surface);border:1px solid var(--line);border-radius:2px;padding:20px 18px 16px}
+@media(min-width:768px){.readout{padding:24px 24px 18px}}
+.readout-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--line-2);padding-bottom:10px}
+.readout-head .lb{font-size:12.5px;color:var(--ink-3);letter-spacing:.04em}
+.readout-head .tag{font-size:11.5px;color:var(--accent-deep);background:var(--accent-soft);padding:2px 7px;border-radius:2px;white-space:nowrap}
+.ba{display:flex;align-items:flex-end;gap:8px;margin-top:14px;flex-wrap:wrap}
+.ba-num{font-family:var(--serif);font-size:clamp(52px,12vw,76px);line-height:.94;letter-spacing:-.02em;color:var(--ink)}
+.ba-unit{font-size:14px;color:var(--ink-2);padding-bottom:6px}
+.ba-delta{margin-left:auto;text-align:right;padding-bottom:6px;white-space:nowrap}
+.ba-delta .v{font-size:20px;font-weight:500;color:var(--accent-deep)}
+.ba-delta .k{font-size:12px;color:var(--ink-3)}
+.ba-sub{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:12px;font-size:12.5px;color:var(--ink-2)}
+.ba-sub span b{font-weight:500;color:var(--ink)}
+
+/* 标尺 */
+.ruler{position:relative;margin-top:20px;height:52px}
+.ruler-track{position:absolute;left:0;right:0;top:16px;height:6px;background:var(--bg-2);border-radius:1px;overflow:hidden}
+.ruler-base{position:absolute;top:0;bottom:0;background:var(--line);transition:width .4s ease}
+.ruler-now{position:absolute;top:0;bottom:0;left:0;background:var(--accent);transition:width .45s cubic-bezier(.2,.7,.2,1)}
+.ruler-tick{position:absolute;top:22px;font-size:11px;color:var(--ink-3);transform:translateX(-50%)}
+.ruler-tick::before{content:"";position:absolute;left:50%;top:-9px;width:1px;height:5px;background:var(--line)}
+.mark{position:absolute;top:0;transform:translateX(-50%);transition:left .45s cubic-bezier(.2,.7,.2,1)}
+.mark-base{width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:7px solid var(--ink-3);margin-top:-1px}
+.mark-now{width:2px;height:14px;background:var(--accent);margin-top:-6px}
+.mark-now::after{content:"";position:absolute;left:-4px;top:0;width:10px;height:2px;background:var(--accent)}
+.ruler-lab{position:absolute;top:32px;font-size:11.5px;color:var(--ink-2);transform:translateX(-50%);white-space:nowrap;font-weight:500}
+.ruler-lab-base{color:var(--ink-3)}
+@media(max-width:420px){.ruler-lab{font-size:10.5px}}
+
+/* ---------- KPI 条 ---------- */
+.kpis{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface)}
+@media(min-width:820px){.kpis{grid-template-columns:repeat(4,1fr)}}
+.kpi{padding:16px 14px 15px;border-right:1px solid var(--line-2);border-bottom:1px solid var(--line-2)}
+@media(min-width:820px){.kpi{border-bottom:0}}
+.kpi:last-child{border-right:0}
+@media(max-width:819px){.kpi:nth-child(2n){border-right:0}.kpi:nth-child(3),.kpi:nth-child(4){border-bottom:0}}
+.kpi .k{font-size:12px;color:var(--ink-3);letter-spacing:.02em}
+.kpi .v{font-size:24px;font-weight:500;margin-top:5px;line-height:1.2;letter-spacing:-.01em}
+.kpi .v small{font-size:12.5px;font-weight:400;color:var(--ink-2);margin-left:3px;letter-spacing:0}
+.kpi .n{font-size:11.5px;color:var(--ink-3);margin-top:3px}
+
+/* 方案载入 / 快照 / 打印 */
+.plan-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin-bottom:10px}
+.plan-bar .hint{flex:1 1 320px;font-size:12px;color:var(--ink-3);line-height:1.6}
+.pick{border:1px solid var(--line);background:var(--surface);color:var(--accent-deep);font-size:11px;
+  padding:2px 9px;line-height:1.6;white-space:nowrap}
+.pick:hover{background:var(--accent-soft);border-color:var(--accent)}
+.pick.is-cur{border-color:var(--line-2);color:var(--ink-3);background:transparent;cursor:default}
+.pname{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.snap-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.snap-hint{font-size:11.5px;color:var(--ink-3);line-height:1.6;flex:1 1 240px}
+.slist,.plist{display:none}
+@media(max-width:759px){
+  .snaptbl,.plan-tbl{display:none}
+  .slist,.plist{display:grid;gap:1px;background:var(--line-2);border:1px solid var(--line)}
+  .snap-bar{flex-direction:column;align-items:flex-start}
+  .snap-hint{flex:0 0 auto}
+}
+.pc{background:var(--surface);padding:12px 12px 11px}
+.pc .h{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.pc .h b{font-size:13px;font-weight:500}
+.pc .h .pick{flex:0 0 auto}
+.pc .ds{display:block;font-size:11px;color:var(--ink-3);margin-top:2px;line-height:1.5}
+.pc .h>span{min-width:0}
+.pc .kv{display:flex;flex-wrap:wrap;gap:5px 14px;margin-top:8px;font-size:11.5px;color:var(--ink-2)}
+.pc .kv b{color:var(--ink);font-weight:500}
+.sc{background:var(--surface);padding:11px 12px}
+.sc .h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
+.sc .h b{font-size:12.5px}
+.sc .h span{font-size:11px;color:var(--ink-3)}
+.sc .kv{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:11.5px;color:var(--ink-2)}
+.sc .kv b{color:var(--ink);font-weight:500}
+.sc .act{display:flex;gap:8px;margin-top:8px}
+
+/* 方法与证据状态 */
+.mcards{display:none}
+@media(max-width:759px){
+  .mcards{display:grid;gap:1px;background:var(--line-2);border:1px solid var(--line);border-top:0}
+  .aclist{display:none}
+}
+.mc{background:var(--surface);padding:11px 12px}
+.mch{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.mch .code{font-size:11px;color:var(--accent);font-weight:500}
+.mch .nm{flex:1 1 120px;font-size:12.5px;font-weight:500;color:var(--ink);line-height:1.5}
+.mch .vsc{margin-left:auto}
+.mc p{margin-top:6px;font-size:11.5px;color:var(--ink-2);line-height:1.7}
+.mc p b{color:var(--ink);font-weight:500}
+.vstat{display:grid;gap:1px;background:var(--line-2)}
+@media(min-width:820px){.vstat{grid-template-columns:repeat(3,1fr)}}
+.vs{background:var(--surface);padding:13px 14px}
+.vsc{display:inline-block;font-size:11px;padding:2px 8px;border:1px solid var(--line);color:var(--ink-2);white-space:nowrap}
+.vsc.is-pass{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-deep)}
+.vs p{margin-top:8px;font-size:11.5px;color:var(--ink-2);line-height:1.7}
+
+/* 协同负向提示 */
+.warnbar{display:none;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid #E0C3BB;background:var(--alert-soft);padding:11px 13px;margin-top:12px}
+.warnbar.is-on{display:flex}
+.warnbar .wt{flex:1 1 240px;font-size:12px;line-height:1.7;color:var(--alert)}
+.warnbar .wt b{font-weight:500}
+.warnbar button{font-size:11.5px;padding:7px 11px;min-height:36px;border:1px solid #C98B78;background:#fff;color:var(--alert);white-space:nowrap}
+.warnbar button:hover{background:#FBF3F0}
+
+/* ---------- 区块骨架 ---------- */
+.section{padding:38px 0 8px}
+@media(min-width:768px){.section{padding:52px 0 12px}}
+.sec-head{display:grid;gap:4px 20px;margin-bottom:22px}
+@media(min-width:768px){.sec-head{grid-template-columns:auto 1fr;align-items:baseline;column-gap:16px}}
+.sec-no{font-family:var(--serif);font-size:13px;color:var(--accent);letter-spacing:.08em}
+.sec-title{font-family:var(--serif);font-size:clamp(19px,2.6vw,25px);line-height:1.3}
+.sec-desc{grid-column:1/-1;margin-top:6px;font-size:13.5px;color:var(--ink-2);max-width:60em;line-height:1.7}
+.note{font-size:12px;color:var(--ink-3);line-height:1.6}
+
+/* ---------- 系统功能总线 ---------- */
+.bus{background:var(--surface);border:1px solid var(--line);border-radius:2px;overflow:hidden}
+.bus-head{display:none}
+@media(min-width:860px){
+  .bus-head,.bus-row{
+    display:grid;
+    grid-template-columns:34px minmax(0,1.05fr) minmax(0,1.35fr) minmax(0,1.15fr) 62px 66px;
+    align-items:center;gap:14px;
+  }
+  .bus-head{padding:9px 16px;background:var(--surface-2);border-bottom:1px solid var(--line-2);font-size:11.5px;color:var(--ink-3);letter-spacing:.03em}
+}
+.bus-row{width:100%;padding:12px 14px;border-bottom:1px solid var(--line-2);display:grid;
+  grid-template-columns:26px minmax(0,1fr) auto;
+  grid-template-areas:"idx name pri" "bar bar bar";
+  gap:8px 10px;align-items:center;transition:background .18s}
+.bus-row:last-child{border-bottom:0}
+.bus-row:hover{background:var(--surface-2)}
+.bus-row[aria-pressed=true]{background:var(--accent-soft)}
+.bus-row[aria-pressed=true] .bus-name{color:var(--accent-deep)}
+@media(min-width:860px){
+  .bus-row{padding:11px 16px;gap:14px;
+    grid-template-areas:"idx name ind bar rate pri";
+    grid-template-columns:34px minmax(0,1.05fr) minmax(0,1.35fr) minmax(0,1.15fr) 62px 72px}
+  .bus-row[aria-pressed=true]{box-shadow:inset 3px 0 0 var(--accent)}
+}
+.bus-idx{grid-area:idx;font-size:11.5px;color:var(--ink-3);letter-spacing:.04em}
+.bus-name{grid-area:name;font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.bus-name span{font-weight:400;color:var(--ink-3);font-size:12px;margin-left:6px}
+.bus-ind{grid-area:ind;display:none;font-size:12px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bus-bar{grid-area:bar;display:flex;align-items:center;gap:8px;min-width:0}
+.bar-track{position:relative;flex:1 1 auto;height:5px;background:var(--bg-2);border-radius:1px;min-width:36px}
+.bar-fill{position:absolute;inset:0 auto 0 0;border-radius:1px;background:var(--accent);transition:width .3s}
+.bar-fill.is-low{background:var(--alert)}
+.bar-fill.is-mid{background:#5C7F86}
+.bar-val{font-size:12px;color:var(--ink);flex:0 0 auto;width:38px;text-align:right}
+.bus-rate{grid-area:rate;display:none;font-size:12px;color:var(--ink-3);white-space:nowrap}
+.bus-pri{grid-area:pri;justify-self:end;display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ink-2);white-space:nowrap}
+.pri-track{width:32px;height:4px;background:var(--bg-2);position:relative;border-radius:1px}
+.pri-fill{position:absolute;inset:0 auto 0 0;background:var(--ink-2);border-radius:1px}
+.pri-fill.is-high{background:var(--alert)}
+@media(min-width:860px){
+  .bus-ind,.bus-rate{display:block}
+  .bus-pri{justify-self:start}
+  .pri-track{width:38px}
+}
+.bar-track,.pri-track,.ruler-base,.ruler-now{display:block}
+
+/* ---------- 面板 ---------- */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:2px}
+.panel-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line-2);background:var(--surface-2)}
+.panel-h .t{font-size:12.5px;font-weight:500;letter-spacing:.02em}
+.panel-h .s{font-size:11.5px;color:var(--ink-3)}
+
+/* ---------- 02 推演器 ---------- */
+.sim{display:grid;gap:20px}
+@media(min-width:980px){.sim{grid-template-columns:1.06fr .94fr;gap:28px;align-items:start}}
+.target{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line-2)}
+.target-name{font-family:var(--serif);font-size:20px;line-height:1.3}
+.target-meta{font-size:12px;color:var(--ink-2);margin-top:4px;line-height:1.6}
+.target-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.tg{font-size:11px;padding:2px 7px;border:1px solid var(--line);border-radius:2px;color:var(--ink-2);white-space:nowrap}
+.tg b{font-weight:500;color:var(--ink)}
+.reserve{flex:0 0 auto;text-align:right;min-width:64px}
+.reserve .v{font-family:var(--serif);font-size:27px;line-height:1;color:var(--ink)}
+.reserve .v.low{color:var(--alert)}
+.reserve .k{font-size:10.5px;color:var(--ink-3);margin-top:4px}
+
+.mods{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line-2);border-top:1px solid var(--line-2)}
+.mod{background:var(--surface);padding:12px 12px 11px;display:grid;gap:5px;align-content:start;transition:background .16s}
+.mod:hover{background:var(--surface-2)}
+.mod[aria-pressed=true]{background:#fff;box-shadow:inset 0 0 0 2px var(--accent);position:relative;z-index:1}
+.mod-h{display:flex;gap:8px;align-items:flex-start;justify-content:space-between}
+.mod-name{font-size:13px;font-weight:500;line-height:1.45;min-width:0}
+.mod-code{font-size:10px;color:var(--ink-3);letter-spacing:.04em}
+.fit{flex:0 0 auto;font-size:10.5px;font-weight:500;padding:1px 5px;border-radius:2px;background:var(--accent-soft);color:var(--accent-deep);white-space:nowrap}
+.fit.is-c{background:#E6EDEE;color:var(--ink-2)}
+.fit.is-d{background:var(--alert-soft);color:var(--alert)}
+.mod-mech{font-size:11px;color:var(--ink-2);line-height:1.55;min-height:3.1em}
+.mod-stats{display:grid;grid-template-columns:1fr 1fr;gap:2px 6px;margin-top:1px}
+.mod-stats .st{font-size:10.5px;color:var(--ink-3);line-height:1.4}
+.mod-stats .sv{display:block;font-size:12px;color:var(--ink);line-height:1.45}
+.composite{display:flex;align-items:center;gap:6px;margin-top:3px}
+.composite .lb{font-size:10px;color:var(--ink-3);white-space:nowrap}
+.composite .bar-track{height:3px}
+.composite .vv{font-size:11.5px;font-weight:500;width:22px;text-align:right}
+@media(max-width:519px){
+  .mods{grid-template-columns:1fr}
+  .mod{padding:13px 14px 12px}
+  .mod-name{font-size:14px}
+  .mod-code{font-size:10.5px}
+  .mod-mech{font-size:12px;min-height:0}
+  .mod-stats{gap:3px 10px}
+  .mod-stats .st{font-size:11px}
+  .mod-stats .sv{font-size:13px}
+}
+
+.radar{height:290px;width:100%;margin:2px 0}
+.radar-fallback{padding:14px 16px;font-size:12px;color:var(--ink-3);display:none}
+.simout{border-top:1px solid var(--line-2);padding:13px 16px 16px}
+.out-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px 14px}
+.out{padding:7px 0}
+.out .k{font-size:11px;color:var(--ink-3);line-height:1.4}
+.out .v{font-size:21px;font-family:var(--serif);line-height:1.2;margin-top:3px}
+.out .v small{font-size:11px;font-family:var(--sans);margin-left:2px;color:var(--ink-2)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;background:var(--accent);color:#F1F7F6;font-size:13px;font-weight:500;border-radius:2px;transition:background .16s,color .16s}
+.btn:hover{background:var(--accent-deep)}
+.btn.is-ghost{background:transparent;color:var(--accent-deep);box-shadow:inset 0 0 0 1px var(--accent)}
+.btn.is-ghost:hover{background:var(--accent-soft)}
+.btn.is-off{background:var(--bg-2);color:var(--ink-2)}
+.btn.is-off:hover{background:var(--line)}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn-row .btn{flex:1 1 auto}
+
+.basket{padding:13px 16px 15px;border-top:1px solid var(--line-2);background:var(--surface-2)}
+.basket-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:9px}
+.basket-h .t{font-size:12px;font-weight:500}
+.basket-h .s{font-size:11.5px;color:var(--ink-3)}
+.chips2{display:flex;flex-wrap:wrap;gap:6px}
+.bitem{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;padding:3px 4px 3px 8px;background:var(--surface);border:1px solid var(--line);border-radius:2px}
+.bitem .nm{color:var(--ink)}
+.bitem .mk{color:var(--ink-3);font-size:10.5px}
+.bitem .x{width:22px;height:22px;display:grid;place-items:center;color:var(--ink-3);border-radius:1px;flex:0 0 auto}
+.bitem .x:hover{background:var(--alert-soft);color:var(--alert)}
+.empty{font-size:12px;color:var(--ink-3);padding:6px 0 2px}
+
+.print-head{display:none}
+
+/* ---------- 章节导航（sticky） ---------- */
+.chnav{position:sticky;top:0;z-index:45;background:var(--bg);border-bottom:1px solid var(--line)}
+.chnav-in{display:flex;align-items:center;gap:2px;overflow-x:auto;padding:7px 0 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chnav-in::-webkit-scrollbar{display:none}
+.chnav a{flex:0 0 auto;font-size:11px;line-height:1.4;color:var(--ink-3);text-decoration:none;padding:6px 8px;border:1px solid transparent;white-space:nowrap}
+.chnav a:hover{color:var(--accent-deep);border-color:var(--line)}
+.chnav a.is-on{color:var(--accent-deep);background:var(--surface);border-color:var(--line);font-weight:500}
+.chnav .nv-hint{flex:0 0 auto;font-size:10px;color:var(--ink-3);padding-right:10px;border-right:1px solid var(--line-2)}
+section[id]{scroll-margin-top:62px}
+
+/* ---------- 一句话结论 ---------- */
+.vsum{margin-top:18px;border:1px solid var(--line);border-left:3px solid var(--accent);background:var(--surface);padding:15px 17px;display:grid;gap:14px}
+@media(min-width:900px){.vsum{grid-template-columns:1.1fr 1fr 1fr auto;gap:22px;align-items:start}}
+.vd-k{font-size:10px;letter-spacing:.08em;color:var(--ink-3);margin-bottom:6px}
+.vd-v{font-size:12px;line-height:1.75;color:var(--ink-2)}
+.vd-v b{font-weight:600;color:var(--ink)}
+.vd-a{display:flex;gap:8px;flex-wrap:wrap}
+.vd-a .g-btn{min-height:38px;padding:7px 11px}
+@media(max-width:519px){.vd-a{flex-direction:column}.vd-a .g-btn{width:100%}}
+
+/* 方案适配提示 */
+.planfit{display:block;margin-top:4px;font-size:10.5px;line-height:1.6;color:var(--ink-3)}
+.pc .planfit{margin:1px 0 8px}
+.pfoot .btn{padding:4px 10px;font-size:11px;min-height:0}
+
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ---------- 03 回补构成 / 参数敏感性 ---------- */
+.comp-list{display:grid;gap:8px}
+.sens-in{margin-top:15px;border-top:1px solid var(--line);padding-top:12px}
+.chin{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px}
+.ct{font-size:12px;font-weight:500;color:var(--ink)}
+.cs{font-size:11px;color:var(--ink-3)}
+.crow{display:grid;grid-template-columns:126px minmax(0,1fr) 58px;gap:4px 10px;align-items:center}
+.crow .cn{font-size:11.5px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crow .cb{height:8px;background:var(--surface-2);border:1px solid var(--line-2);position:relative;overflow:hidden}
+.crow .cb i{display:block;height:100%;background:var(--accent)}
+.crow .cb i.is-g{background:#B0553C}
+.crow .cv{font-size:11.5px;text-align:right;color:var(--ink)}
+.crow .cv small{font-size:10px;color:var(--ink-3);margin-left:2px}
+.srow{display:grid;grid-template-columns:126px minmax(0,1fr) 82px;gap:4px 10px;align-items:center;padding:3px 0}
+.srow .sl{font-size:11.5px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srow .sl em{font-style:normal;font-size:10px;color:var(--ink-3);margin-left:3px}
+.srow .st{position:relative;height:14px}
+.srow .st::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:#C3D2D5}
+.srow .st .b{position:absolute;top:4px;height:6px}
+.srow .st .l{right:50%;background:#7FA7AB}
+.srow .st .r{left:50%;background:var(--accent)}
+.srow .sv{font-size:10.5px;color:var(--ink-3);text-align:right;white-space:nowrap}
+.srow .sv b{font-weight:500;color:var(--ink)}
+.sens-note{font-size:10.5px;color:var(--ink-3);line-height:1.7;margin-top:11px}
+.sens-note b{color:var(--ink-2);font-weight:500}
+@media(max-width:519px){
+  .crow{grid-template-columns:104px minmax(0,1fr) 46px}
+  .srow{grid-template-columns:minmax(0,1fr) auto;row-gap:5px;padding:5px 0}
+  .srow .sl{grid-area:1 / 1}
+  .srow .sv{grid-area:1 / 2}
+  .srow .st{grid-area:2 / 1 / 3 / 3}
+}
+
+/* ---------- 03 引擎：控制与公式 ---------- */
+.ctrl{display:grid;gap:14px}
+.ctrl-row{display:grid;gap:3px}
+.ctrl-lab{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12px;color:var(--ink-2)}
+.ctrl-lab b{font-weight:500;color:var(--ink);font-size:12.5px}
+.ctrl-lab .sub{font-size:10.5px;color:var(--ink-3)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:#C9D7DA;border-radius:1px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-7.5px;background:var(--accent);border-radius:50%;border:0}
+input[type=range]::-moz-range-track{height:3px;background:var(--bg-2)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;background:var(--accent);border:0;border-radius:50%}
+.switch{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;padding:2px 0}
+.switch input{position:absolute;opacity:0;width:1px;height:1px}
+.sw{width:40px;height:22px;background:var(--bg-2);border-radius:11px;position:relative;transition:background .18s;flex:0 0 auto}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;background:var(--surface);border-radius:50%;transition:left .18s}
+.switch input:checked+.sw{background:var(--accent)}
+.switch input:checked+.sw::after{left:21px}
+.switch input:focus-visible+.sw{outline:2px solid var(--accent);outline-offset:2px}
+.switch .txt{font-size:12px;color:var(--ink-2);line-height:1.5}
+.switch .txt b{font-weight:500;color:var(--ink)}
+
+.formula{background:var(--ink);color:#D7E6E6;border-radius:2px;padding:16px 16px 13px;overflow-x:auto}
+.formula .ln{font-size:12.5px;line-height:2.05;white-space:nowrap;color:#93AFAF;letter-spacing:.01em}
+.formula .ln b{color:#F0F7F7;font-weight:500}
+.formula .ln .hl{color:#6ED0CA}
+.formula .cap{font-size:10.5px;color:#7E9A9A;letter-spacing:.04em;margin-bottom:8px;white-space:nowrap}
+.formula .foot{font-size:11px;color:#7E9A9A;white-space:normal;margin-top:9px;line-height:1.65}
+
+/* ---------- 04 轨迹 ---------- */
+.chartbox{background:var(--surface);border:1px solid var(--line);border-radius:2px}
+.chart{height:320px;width:100%;padding:4px 2px 0}
+@media(min-width:768px){.chart{height:360px}}
+.chart-leg{display:flex;flex-wrap:wrap;gap:6px 20px;padding:9px 16px 13px;border-top:1px solid var(--line-2);font-size:11.5px;color:var(--ink-2)}
+.chart-leg .li{display:inline-flex;align-items:center;gap:6px}
+.chart-leg .li i{display:inline-block;width:16px;height:2px;background:var(--accent)}
+.chart-leg .li.dash i{background:#8FA6AD;height:1px}
+.chart-leg .li.band i{height:9px;width:16px;background:#E4EFEF;border:1px solid var(--line)}
+.chart-leg .li.unc i{height:7px;background:rgba(10,106,114,.18);border-top:1px solid rgba(10,106,114,.45);border-bottom:1px solid rgba(10,106,114,.45)}
+.ba-band{margin-top:9px;font-size:11.5px;color:var(--ink-3);display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.ba-band i{display:inline-block;width:15px;height:7px;background:rgba(10,106,114,.18);border-top:1px solid rgba(10,106,114,.45);border-bottom:1px solid rgba(10,106,114,.45)}
+.ba-band b{font-weight:500;color:var(--ink-2)}
+.chip.is-link{text-decoration:none;border-color:var(--accent);color:var(--accent-deep);background:var(--accent-soft)}
+.chip.is-link:hover{background:#CFE2E3}
+
+/* ---------- 00 使用指南 ---------- */
+.g-steps{display:grid;gap:1px;background:var(--line-2);border:1px solid var(--line);grid-template-columns:repeat(2,1fr)}
+@media(min-width:900px){.g-steps{grid-template-columns:repeat(4,1fr)}}
+.g-step{background:var(--surface);padding:14px 15px;display:flex;flex-direction:column;gap:6px}
+.g-step .hd{display:flex;align-items:baseline;gap:8px}
+.g-no{font-family:var(--serif);font-size:11.5px;color:var(--accent);flex:0 0 auto}
+.g-step h3{font-size:13px;font-weight:500;color:var(--ink);margin:0;line-height:1.4}
+.g-step p{font-size:11.5px;color:var(--ink-2);line-height:1.72;margin:0;flex:1}
+.g-btn{align-self:flex-start;margin-top:2px;border:1px solid var(--line);background:var(--surface-2);color:var(--accent-deep);font-size:11.5px;padding:8px 12px;min-height:44px;cursor:pointer;font-family:inherit}
+.g-btn:hover{border-color:var(--accent);background:var(--accent-soft)}
+.g-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.g-notes{display:grid;gap:1px;background:var(--line-2);border:1px solid var(--line);border-top:0}
+@media(min-width:780px){.g-notes{grid-template-columns:repeat(3,1fr)}}
+.g-notes div{background:var(--surface-2);padding:12px 15px;font-size:11.5px;color:var(--ink-2);line-height:1.72}
+.g-notes b{font-weight:500;color:var(--ink)}
+.g-faq{margin-top:14px;border:1px solid var(--line);background:var(--surface)}
+.g-faq summary{cursor:pointer;padding:12px 16px;font-size:12px;color:var(--ink-2);min-height:44px;display:flex;align-items:center;gap:8px}
+.g-faq summary::before{content:'＋';color:var(--ink-3);font-size:12px}
+.g-faq[open] summary::before{content:'－'}
+.g-faq dl{margin:0;padding:0 16px 15px}
+.g-faq dt{font-size:12px;font-weight:500;color:var(--ink);margin-top:13px}
+.g-faq dd{font-size:11.5px;color:var(--ink-2);line-height:1.76;margin:4px 0 0}
+.section{scroll-margin-top:24px}
+.panel{scroll-margin-top:24px}
+
+/* ---------- 05 对比表 ---------- */
+.tblwrap{background:var(--surface);border:1px solid var(--line);border-radius:2px;overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;table-layout:fixed;min-width:700px;font-size:12.5px}
+.tbl th,.tbl td{padding:9px 11px;border-bottom:1px solid var(--line-2);text-align:left;vertical-align:top}
+.tbl th{background:var(--surface-2);font-weight:500;font-size:11px;color:var(--ink-3);letter-spacing:.02em;white-space:nowrap}
+.tbl td:last-child,.tbl th:last-child{border-right:0}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td b{font-weight:500}
+.tbl tr.is-cur td{background:var(--accent-soft)}
+.tbl .num{text-align:right}
+.tbl .sub{display:block;font-size:10.5px;color:var(--ink-3);margin-top:1px}
+
+/* ---------- 时间轴 ---------- */
+.tl{position:relative;--tlw:56px;--tlg:10px;display:grid;grid-template-columns:var(--tlw) 18px minmax(0,1fr);column-gap:var(--tlg);margin-top:8px}
+@media(min-width:768px){.tl{--tlw:68px;--tlg:14px}.tl-time{font-size:11.5px}}
+.tl-axis{position:absolute;left:calc(var(--tlw) + var(--tlg) + 9px);top:8px;bottom:34px;width:1px;background:var(--line)}
+.tl-time{font-size:10.5px;color:var(--ink-3);padding-top:3px;text-align:right;line-height:1.5;white-space:nowrap}
+.tl-node{display:flex;justify-content:center}
+.tl-dot{width:9px;height:9px;border-radius:50%;background:var(--accent);margin-top:8px;position:relative;z-index:2}
+.tl-body{padding:2px 0 26px}
+.tl-body h3{font-size:14px;font-weight:500;line-height:1.4}
+.tl-body p{font-size:12px;color:var(--ink-2);margin-top:5px;line-height:1.7}
+.tl-metrics{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:8px}
+.tlm{font-size:10.5px;padding:2px 7px;background:var(--surface);border:1px solid var(--line);border-radius:2px;color:var(--ink-2)}
+.tlm b{font-weight:500;color:var(--ink)}
+
+/* ---------- 06 风险 ---------- */
+.risk-grid{display:grid;gap:1px;background:var(--line-2);border:1px solid var(--line);border-radius:2px;overflow:hidden}
+@media(min-width:760px){.risk-grid{grid-template-columns:1fr 1fr}}
+.risk{background:var(--surface);padding:14px 16px}
+.risk .rh{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.risk .rt{font-size:13px;font-weight:500}
+.risk .lv{font-size:10.5px;color:var(--ink-3);white-space:nowrap}
+.risk .lv.is-h{color:var(--alert)}
+.risk .rd{font-size:12px;color:var(--ink-2);margin-top:6px;line-height:1.7}
+
+.disc{border:1px solid #DCC0B7;background:var(--alert-soft);padding:13px 16px;border-radius:2px;margin-top:22px}
+.disc .t{font-size:12px;font-weight:500;color:var(--alert);line-height:1.5}
+.disc p{font-size:11.5px;color:#6D3A2C;margin-top:5px;line-height:1.75}
+
+/* ---------- 页脚 / 提示 ---------- */
+.pfoot{border-top:1px solid var(--line);margin-top:44px;padding:16px 0 40px;display:flex;flex-wrap:wrap;gap:5px 24px;justify-content:space-between;font-size:11px;color:var(--ink-3)}
+
+/* ---------- 08 全球实践 ---------- */
+.geo .tbl{min-width:860px}
+.geo-cols{display:grid;gap:1px;background:var(--line-2);border:1px solid var(--line);margin-top:14px}
+@media(min-width:780px){.geo-cols{grid-template-columns:repeat(3,1fr)}}
+.geo-cols .g{background:var(--surface);padding:13px 15px}
+.geo-cols .g .k{font-size:10.5px;color:var(--ink-3)}
+.geo-cols .g .v{font-size:12px;color:var(--ink-2);line-height:1.72;margin-top:5px}
+.geo-cols .g .v b{font-weight:500;color:var(--ink)}
+
+/* ---------- 09 AI ---------- */
+.cap-list{display:grid;gap:1px;background:var(--line-2);border:1px solid var(--line);margin-bottom:16px}
+.cap{background:var(--surface);padding:14px 16px}
+.cap .ch{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.cap .cn{font-size:13px;font-weight:500;line-height:1.4}
+.cap .ce{font-size:10.5px;color:var(--ink-3);white-space:nowrap}
+.cap p{font-size:12px;color:var(--ink-2);line-height:1.72;margin-top:6px}
+.cap .cm{font-size:11px;color:var(--accent-deep);margin-top:9px;padding-top:8px;border-top:1px dashed var(--line-2);line-height:1.6}
+.rk-ctrl{display:grid;gap:12px 22px;padding:14px 16px;border-bottom:1px solid var(--line-2)}
+@media(min-width:720px){.rk-ctrl{grid-template-columns:1fr 1fr}}
+.rk-lab{font-size:12px;color:var(--ink-2);display:flex;justify-content:flex-start;align-items:baseline;gap:9px;flex-wrap:wrap}
+.rk-lab b{font-size:12.5px;font-weight:500;color:var(--ink)}
+.rk-seg{display:flex;border:1px solid var(--line);background:var(--surface-2);margin-top:6px}
+.rk-seg button{flex:1;padding:8px 0;text-align:center;font-size:12px;background:transparent;border:0;border-right:1px solid var(--line);color:var(--ink-2);cursor:pointer;min-height:38px;font-family:inherit}
+.rk-seg button:last-child{border-right:0}
+.rk-seg button[aria-pressed=true]{background:var(--accent);color:#FBFCFC}
+.verdict{font-size:10.5px;padding:2px 7px;border:1px solid var(--line);display:inline-block;white-space:nowrap}
+.v-go{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-deep)}
+.v-alt{color:var(--ink-3)}
+.v-out{border-color:#DCC0B7;background:var(--alert-soft);color:var(--alert)}
+.rk-m{display:none}
+@media(max-width:719px){
+  .rk-table{display:none}
+  .rk-m{display:grid;gap:1px;background:var(--line-2);border-top:1px solid var(--line-2)}
+  .rk-m .row{background:var(--surface);padding:11px 16px}
+  .rk-m .row.cur{background:var(--accent-soft)}
+  .rk-m .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .rk-m .nm{font-size:12.5px;font-weight:500;color:var(--ink)}
+  .rk-m .mt{font-size:11px;color:var(--ink-3);line-height:1.6;margin-top:2px}
+  .rk-m .kv{font-size:11.5px;color:var(--ink-2);display:flex;flex-wrap:wrap;gap:3px 14px;margin-top:6px}
+  .rk-m .kv b{font-weight:500;color:var(--ink)}
+}
+.geo-m{display:none}
+@media(max-width:819px){
+  .geo-tbl{display:none}
+  .geo-m{display:grid;gap:1px;background:var(--line-2);border:1px solid var(--line);margin-top:14px}
+  .geo-m details{background:var(--surface)}
+  .geo-m summary{cursor:pointer;padding:13px 15px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;list-style:none;min-height:44px}
+  .geo-m summary::-webkit-details-marker{display:none}
+  .geo-m summary b{font-size:13px;font-weight:500}
+  .geo-m summary span{font-size:10.5px;color:var(--ink-3);margin-left:auto}
+  .geo-m summary .cv{position:relative;width:11px;height:11px;flex:0 0 11px;margin-left:12px}
+  .geo-m summary .cv::before{content:'';position:absolute;left:0;right:0;top:5px;height:1px;background:var(--ink-3)}
+  .geo-m summary .cv::after{content:'';position:absolute;top:0;bottom:0;left:5px;width:1px;background:var(--ink-3);transition:transform .18s}
+  .geo-m details[open] summary .cv::after{transform:scaleY(0)}
+  .geo-m .d{padding:0 15px 13px;border-top:1px solid var(--line-2)}
+  .geo-m dl{margin:0}
+  .geo-m dt{font-size:10.5px;color:var(--ink-3);margin-top:10px}
+  .geo-m dd{font-size:12px;color:var(--ink-2);line-height:1.72;margin:3px 0 0}
+  .geo-m dd b{font-weight:500;color:var(--ink)}
+}
+.rk-sum{padding:11px 16px;font-size:11.5px;color:var(--ink-2);border-top:1px solid var(--line-2);line-height:1.7}
+.rk-sum b{color:var(--accent-deep);font-weight:500}
+.refs{display:grid;gap:5px;margin-top:10px}
+@media(min-width:900px){.refs{grid-template-columns:1fr 1fr;column-gap:30px}}
+.refs a{font-size:11.5px;color:var(--ink-2);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;border-bottom:1px solid transparent;padding:2px 0;line-height:1.6}
+.refs a:hover{color:var(--accent-deep);border-bottom-color:var(--line)}
+.refs a .n{color:var(--ink-3);margin-right:7px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,10px);background:var(--ink);color:#E6F1F1;font-size:12.5px;padding:9px 16px;border-radius:2px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60;max-width:86vw;text-align:center}
+.toast.is-on{opacity:1;transform:translate(-50%,0)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+@media print{.btn,.mods,.ctrl,.basket,.toast{display:none!important}.section{padding:18px 0}}
+/* ---------- 平台层：运行状态 / 版本记录 ---------- */
+.systemline{flex:0 0 100%;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:11px;color:var(--ink-3);margin-top:4px}
+.schip{border:1px solid var(--line);background:var(--surface);padding:2px 7px;font-size:10.5px;letter-spacing:.02em;color:var(--ink-2)}
+.schip.ok{border-color:#0A6A72;color:#0A6A72}
+.schip.bad{border-color:#A2402A;color:#A2402A}
+.snap-btns{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:759px){
+  .snap-btns{width:100%}
+  .snap-btns .btn{flex:1 1 auto}
+}
+.vlog ul{margin:0;padding:0 16px 14px}
+.vlog li{list-style:none;font-size:11.5px;color:var(--ink-2);line-height:1.8;margin-top:6px;display:flex;gap:8px}
+.vlog li b{flex:0 0 42px;color:var(--ink);font-weight:500}
+.vlog li span{min-width:0}
+</style>
+</head>
+<body>
+
+<div class="print-head" aria-hidden="true">
+  <div class="ph-l"><b>ORCS v3.7 · 器官替代与功能补偿推演</b><span>档案 SUB-0117 / D4</span></div>
+  <div class="ph-r"><span id="phDate"></span></div>
+  <div class="ph-params"><span id="phParams"></span><span class="ph-note">示例参数，非临床决策依据；不含个体诊断结论。</span></div>
+</div>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#0A6A72"/><path d="M4.5 19V5M4.5 12h6.5a3.5 3.5 0 007-3.5" fill="none" stroke="#EDF1F2" stroke-width="2"/></svg>
+      <span class="brand-name">器官替代与功能补偿推演系统</span>
+      <span class="brand-sub">ORCS · v3.7</span>
+    </div>
+    <div class="topmeta">
+      <span><i class="dot"></i>模型在线</span>
+      <span>档案 SUB-0117 / D4</span>
+      <span>口径：示例数据 + 文献量级参数</span>
+    </div>
+  </div>
+</header>
+
+<nav class="chnav" id="chnav" aria-label="章节导航">
+  <div class="wrap chnav-in">
+    <span class="nv-hint">跳读</span>
+    <a href="#guideSection" data-nv="guideSection">00 指南</a>
+    <a href="#busSection" data-nv="busSection">01 器官</a>
+    <a href="#simSection" data-nv="simSection">02 推演</a>
+    <a href="#engineSection" data-nv="engineSection">03 参数</a>
+    <a href="#trajSection" data-nv="trajSection">04 轨迹</a>
+    <a href="#planSection" data-nv="planSection">05 对比</a>
+    <a href="#tlSection" data-nv="tlSection">06 节奏</a>
+    <a href="#riskSection" data-nv="riskSection">07 风险</a>
+    <a href="#geoSection" data-nv="geoSection">08 准入</a>
+    <a href="#aiSection" data-nv="aiSection">09 排序</a>
+    <a href="#methodSection" data-nv="methodSection">10 方法</a>
+  </div>
+</nav>
+
+<main>
+<div class="wrap">
+
+  <!-- ===== 抬头：读数板 ===== -->
+  <section class="hero">
+    <div>
+      <p class="eyebrow">系统性替代 / 功能补偿 / 生理年龄核算</p>
+      <h1>把器官替代从一次<em>手术事件</em>，<br>变成一条可核算的生理年龄曲线</h1>
+      <p class="lede">以 <b>12 个器官系统的功能储备率</b>为输入，把每一次替代选择折算成功能恢复量，经补偿增益核算后落在同一条生理年龄轴上。替代方式不凭经验挑，而是按<b>适配度、免疫负荷、可及性、耐久、成本效率、证据成熟度</b>六维评分。</p>
+      <div class="chips">
+        <a class="chip is-link" href="#guideSection">使用指南</a>
+        <span class="chip">决策支持原型</span>
+        <span class="chip">单器官 → 多系统组合推演</span>
+        <span class="chip is-warn">示例参数，不替代临床判断</span>
+      </div>
+    </div>
+
+    <div class="readout">
+      <div class="readout-head">
+        <span class="lb">生理年龄 / Biological Age</span>
+        <span class="tag" id="planTag">组合方案 B · 6 项</span>
+      </div>
+      <div class="ba">
+        <span class="ba-num" id="baNum">56.5</span>
+        <span class="ba-unit">岁</span>
+        <span class="ba-delta">
+          <span class="v" id="baDelta">−9.9 年</span>
+          <span class="k">相对基线 66.4 岁</span>
+        </span>
+      </div>
+      <div class="ba-sub">
+        <span>实际年龄 <b>58</b></span>
+        <span>基线生理年龄 <b id="baBase">66.4</b></span>
+        <span>距实际年龄 <b id="baVs">年轻 1.5</b></span>
+      </div>
+      <div class="ba-band"><i></i>80% 不确定区间 <b id="baBand">—</b></div>
+      <div class="ruler" id="ruler">
+        <span class="ruler-track">
+          <span class="ruler-base" id="rulerBase"></span>
+          <span class="ruler-now" id="rulerNow"></span>
+        </span>
+        <span class="ruler-tick" style="left:20%">40</span>
+        <span class="ruler-tick" style="left:40%">50</span>
+        <span class="ruler-tick" style="left:60%">60</span>
+        <span class="ruler-tick" style="left:80%">70</span>
+        <span class="mark mark-base" id="markBase"></span>
+        <span class="mark mark-now" id="markNow"></span>
+        <span class="ruler-lab ruler-lab-base" id="labBase">66.4</span>
+        <span class="ruler-lab" id="labNow">56.5</span>
+      </div>
+      <p class="note" style="margin-top:2px">标尺区间 30–80 岁。灰段自左端延伸至基线位置，深青段表示当前方案推演后的位置。</p>
+    </div>
+  </section>
+
+  <!-- ===== KPI ===== -->
+  <div class="kpis">
+    <div class="kpi">
+      <div class="k">生理年龄回补</div>
+      <div class="v" id="kpiGain">9.9<small>年</small></div>
+      <div class="n" id="kpiGainNote">66.4 → 56.5</div>
+    </div>
+    <div class="kpi">
+      <div class="k">方案十年总成本</div>
+      <div class="v" id="kpiCost">1,236<small>万元</small></div>
+      <div class="n" id="kpiCostNote">10 年总成本 · 单次 760 万</div>
+    </div>
+    <div class="kpi">
+      <div class="k">综合免疫负荷</div>
+      <div class="v" id="kpiImm">33<small>/100</small></div>
+      <div class="n" id="kpiImmNote">中低，自体来源为主</div>
+    </div>
+    <div class="kpi">
+      <div class="k">证据成熟度</div>
+      <div class="v" id="kpiEv">D<small>级</small></div>
+      <div class="n" id="kpiEvNote">短板项决定等级</div>
+    </div>
+  </div>
+
+  <div class="vsum" id="vsum">
+    <div class="vd">
+      <div class="vd-k">一句话结论</div>
+      <div class="vd-v" id="vdNow">按当前 6 项组合，生理年龄 66.4 → 56.5 岁，回补 9.9 年。</div>
+    </div>
+    <div class="vd">
+      <div class="vd-k">要花多少</div>
+      <div class="vd-v" id="vdCost">十年总成本 1,236 万元。</div>
+    </div>
+    <div class="vd">
+      <div class="vd-k">风险在哪</div>
+      <div class="vd-v" id="vdRisk">免疫负荷 33 / 100。</div>
+    </div>
+    <div class="vd-a">
+      <button class="g-btn" type="button" data-goto="ranker">看首选路径</button>
+      <button class="g-btn" type="button" data-print>打印 / 存 PDF</button>
+    </div>
+  </div>
+
+  <div class="warnbar" id="synWarn">
+    <span class="wt">该组合免疫负荷已达 <b id="synWarnV">62</b> / 100：多项强免疫抑制叠加时，交叉改善常被感染与肿瘤风险抵消，净协同可能为负。建议按 0.95 保守协同重算一次对照。</span>
+    <button type="button" id="synReset">按 0.95 重算</button>
+  </div>
+
+  <!-- ===== 00 使用指南 ===== -->
+  <section class="section" id="guideSection">
+    <div class="sec-head">
+      <span class="sec-no">00</span>
+      <h2 class="sec-title">使用指南：四步读出可比较的方案</h2>
+      <p class="sec-desc">这是一台推演器而不是查询器——页面上每个数字都由你选中的器官、替代方式与三个滑杆实时算出。第一次打开按四步走一遍，就能完成一次完整推演；随时点「恢复推荐组合」可回到示例状态。</p>
+    </div>
+
+    <div class="g-steps">
+      <div class="g-step">
+        <div class="hd"><span class="g-no">01</span><h3>选器官系统</h3></div>
+        <p>在器官总线里点任一系统，推演器立即载入该系统的功能储备率与年衰减，右侧六条替代方式按适配度重排。</p>
+        <button class="g-btn" type="button" data-goto="busSection">查看 12 个系统</button>
+      </div>
+      <div class="g-step">
+        <div class="hd"><span class="g-no">02</span><h3>选替代路径</h3></div>
+        <p>同一器官有六条路径，适配度、免疫负荷与十年总成本并列。「加入组合方案」是累积，「只用这一项」把方案切成单项对照。</p>
+        <button class="g-btn" type="button" data-goto="simSection">打开推演器</button>
+      </div>
+      <div class="g-step">
+        <div class="hd"><span class="g-no">03</span><h3>校三个参数</h3></div>
+        <p>可及性 50–100%、协同系数 0.85–1.25、D 级增益可一键剔除。拖动后读数板、轨迹图与公式行同步刷新。</p>
+        <button class="g-btn" type="button" data-goto="engineSection">调参数</button>
+      </div>
+      <div class="g-step">
+        <div class="hd"><span class="g-no">04</span><h3>读结论并排序</h3></div>
+        <p>十年轨迹看回补能否维持，三种组织方式横向比较，路径排序器在预算与风险约束内给出首选与可替代项。</p>
+        <button class="g-btn" type="button" data-goto="ranker">看排序器</button>
+      </div>
+    </div>
+
+    <div class="g-notes">
+      <div><b>读区间，不读单点</b>：读数板的 80% 区间来自 500 次参数扰动抽样（固定种子，可复现），只反映输入不确定性，不含移植失败、感染等事件冲击。</div>
+      <div><b>短板决定等级</b>：方案证据成熟度取全组合最低项，加入一条 D 级路径，整体即降为 D 级。</div>
+      <div><b>风险与收益同权</b>：免疫负荷与生理年龄回补并列呈现，不合并成单一「收益分」，排序只发生在约束之内。</div>
+    </div>
+
+    <details class="g-faq">
+      <summary>操作常见问题（4 条）</summary>
+      <dl>
+        <dt>加入后读数变化很小？</dt>
+        <dd>适配度低、权重小的组合边际效果本来就有限——例如肠道对机械辅助只有 24/100，加入后回补不足 0.3 年。若该组合已在方案中，重复加入会提示「该组合已在方案中」，不会重复计入。</dd>
+        <dt>滑杆拖到 70 却显示 100%？</dt>
+        <dd>可及性量程固定为 50–100%，超出部分被钳到端点，这是控件行为而非计算错误。</dd>
+        <dt>清空组合后读数板为什么还有数字？</dt>
+        <dd>清空回到未干预基线 66.4 岁，80% 区间显示「—」，因为此时没有可扰动的干预项。</dd>
+        <dt>排序器为何把高适配度路径排在后面？</dt>
+        <dd>排序键是保守增益（适配度 −6、恢复率 ×0.95、可及性 −8 个百分点），不是适配度本身；超预算或超风险的路径照常列出、只加标注。</dd>
+      </dl>
+    </details>
+
+    <details class="g-faq" style="margin-top:10px">
+      <summary>术语速查（6 条，读不懂时打开）</summary>
+      <dl>
+        <dt>生理年龄回补</dt>
+        <dd>把各器官恢复的功能折算到同一条年龄轴上得到的年数；不是体检指标，也不是预测寿命。</dd>
+        <dt>η 方案依从性</dt>
+        <dd>方案被真正执行的比例（康复、免疫抑制、随访都算）。拖低它，等于问「如果不按计划做，回补还剩多少」。</dd>
+        <dt>k_c 协同系数</dt>
+        <dd>多系统一起做时的交叉改善倍数。未标定，所以页面标「未标定」，并在免疫负荷过高时提示按 0.95 保守重算。</dd>
+        <dt>免疫负荷</dt>
+        <dd>免疫抑制强度的合成分（0–100），取方案均值与峰值各一半；越高越容易把回补被感染、肿瘤抵消。</dd>
+        <dt>增量成本</dt>
+        <dd>十年总成本 ÷ 回补年数，回答「每多买一年年轻，要花多少钱」；方案对比用模型值，排序器用保守下界。</dd>
+        <dt>证据成熟度 A–D</dt>
+        <dd>取方案内最低一项，短板决定整体；重编程路径为 D 级，加入即拉低整包等级。</dd>
+      </dl>
+    </details>
+
+    <details class="g-faq" style="margin-top:10px">
+      <summary>数据与隐私：这个页面把数据放在哪</summary>
+      <dl>
+        <dt>全部计算在浏览器本地完成</dt>
+        <dd>没有后端接口，读数不离开本机；对外只有一个请求：静态图表库与字体，请求里是文件路径，不含你的参数。</dd>
+        <dt>没有埋点、没有 cookie</dt>
+        <dd>页面不含统计脚本与第三方 cookie；刷新后除下面两项外不留痕迹。</dd>
+        <dt>唯一持久化：本机两个键</dt>
+        <dd>参数记忆与 3 个快照写在浏览器 localStorage（键名以 orcs. 开头），只在本机、同一浏览器有效；换机器、清缓存即失效。</dd>
+        <dt>随时可清除</dt>
+        <dd><button class="btn is-ghost" id="wipeBtn" type="button" style="min-height:34px;padding:3px 12px;font-size:11.5px;margin-top:2px">清除本机参数与快照</button></dd>
+      </dl>
+    </details>
+  </section>
+
+  <!-- ===== 01 系统功能总线 ===== -->
+  <section class="section" id="busSection">
+    <div class="sec-head">
+      <span class="sec-no">01</span>
+      <h2 class="sec-title">器官系统功能总线</h2>
+      <p class="sec-desc">功能储备率指该系统的功能冗余度，100% 为青年健康上限。优先级指数由权重、亏欠量与年衰损速率合成，用于排序替代与补偿的先后次序，不表示临床指征。选择任一系统，载入下方推演器。</p>
+    </div>
+
+    <div class="bus">
+      <div class="bus-head">
+        <span>编号</span><span>系统</span><span>关键指标</span><span>功能储备率</span><span>年衰损</span><span>优先级</span>
+      </div>
+
+      <button class="bus-row" type="button" data-organ="heart" aria-pressed="false">
+        <span class="bus-idx">01</span>
+        <span class="bus-name">心脏</span>
+        <span class="bus-ind">LVEF 52%、NT-proBNP 超上限 20%</span>
+        <span class="bus-bar"><span class="bar-track"><span class="bar-fill is-mid" style="width:68%"></span></span><span class="bar-val">68%</span></span>
+        <span class="bus-rate">0.9 pp/年</span>
+        <span class="bus-pri"><span class="pri-track"><span class="pri-fill is-high" style="width:80%"></span></span>80</span>
+      </button>
+
+      <button class="bus-row" type="button" data-organ="lung" aria-pressed="false">
+        <span class="bus-idx">02</span>
+        <span class="bus-name">肺</span>
+        <span class="bus-ind">FEV1 78% 预计值、弥散量轻度下降</span>
+        <span class="bus-bar"><span class="bar-track"><span class="bar-fill" style="width:74%"></span></span><span class="bar-val">74%</span></span>
+        <span class="bus-rate">0.7 pp/年</span>
+        <span class="bus-pri"><span class="pri-track"><span class="pri-fill" style="width:38%"></span></span>38</span>
+      </button>
+
+      <button class="bus-row" type="button" data-organ="liver" aria-pressed="false">
+        <span class="bus-idx">03</span>
+        <span class="bus-name">肝</span>
+        <span class="bus-ind">白蛋白 41 g/L、弹性值 F1 期</span>
+        <span class="bus-bar"><span class="bar-track"><span class="bar-fill" style="width:82%"></span></span><span class="bar-val">82%</span></span>
+        <span class="bus-rate">0.5 pp/年</span>
+        <span class="bus-pri"><span class="pri-track"><span class="pri-fill" style="width:26%"></span></span>26</span>
+      </button>
+
+      <button class="bus-row" type="button" data-organ="kidney" aria-pressed="true">
+        <span class="bus-idx">04</span>
+        <span class="bus-name">肾</span>
+        <span class="bus-ind">eGFR 68、肌酐 96 μmol/L、微量白蛋白尿</span>
+        <span class="bus-bar"><span class="bar-track"><span class="bar-fill is-mid" style="width:61%"></span></span><span class="bar-val">61%</span></span>
+        <span class="bus-rate">1.1 pp/年</span>
+        <span class="bus-pri"><span class="pri-track"><span class="pri-fill is-high" style="width:91%"></span></span>91</span>
+      </button>
+
+      <button class="bus-row" type="button" data-organ="pancreas" aria-pressed="false">
+        <span class="bus-idx">05</span>
+        <span class="bus-name">胰腺（内分泌）</span>
+        <span class="bus-ind">HbA1c 6.3%、HOMA-IR 2.8、C 肽偏低</span>
+        <span class="bus-bar"><span class="bar-track"><span class="bar-fill" style="width:70%"></span></span><span class="bar-val">70%</span></span>
+        <span class="bus-rate">1.3 pp/年</span>
+        <span class="bus-pri"><span class="pri-track"><span class="pri-fill" style="width:50%"></span></span>50</span>
+      </button>
+
+      <button class="bus-row" type="button" data-organ="gut" aria-pressed="false">
+        <span class="bus-idx">06</span>
+        <span class="bus-name">肠道与菌群</span>
+        <span class="bus-ind">菌群多样性下降、屏障通透性升高</span>
+        <span class="bus-bar"><span class="bar-track"><span class="bar-fill is-mid" style="width:66%"></span></span><span class="bar-val">66%</span></span>
+        <span class="bus-rate">0.8 pp/年</span>
+        <span class="bus-pri"><span class="pri-track"><span class="pri-fill" style="width:35%"></span></span>35</span>
+      </button>
+
+      <button class="bus-row" type="button" data-organ="immune" aria-pressed="false">
+        <span class="bus-idx">07</span>
+        <span class="bus-name">骨髓与免疫</span>
+        <span class="bus-ind">naive T 22%、免疫衰老评分 高、胸腺影缩小</span>
+        <span class="bus-bar"><span class="bar-track"><span class="bar-fill is-low" style="width:58%"></span></span><span class="bar-val">58%</span></span>
+        <span class="bus-rate">1.4 pp/年</span>
+        <span class="bus-pri"><span class="pri-track"><span class="pri-fill is-high" style="width:100%"></span></span>100</span>
+      </button>
+
+      <button class="bus-row" type="button" data-organ="muscle" aria-pressed="false">
+        <span class="bus-idx">08</span>
+        <span class="bus-name">骨骼肌</span>
+        <span class="bus-ind">握力 32 kg、骨骼肌指数 6.9、步速 0.9 m/s</span>
+        <span class="bus-bar"><span class="bar-track"><span class="bar-fill is-mid" style="width:63%"></span></span><span class="bar-val">63%</span></span>
+        <span class="bus-rate">1.0 pp/年</span>
+        <span class="bus-pri"><span class="pri-track"><span class="pri-fill" style="width:62%"></span></span>62</span>
+      </button>
+
+      <button class="bus-row" type="button" data-organ="skin" aria-pressed="false">
+        <span class="bus-idx">09</span>
+        <span class="bus-name">皮肤与屏障</span>
+        <span class="bus-ind">经皮失水升高、胶原密度下降、愈合延缓</span>
+        <span class="bus-bar"><span class="bar-track"><span class="bar-fill is-low" style="width:55%"></span></span><span class="bar-val">55%</span></span>
+        <span class="bus-rate">1.2 pp/年</span>
+        <span class="bus-pri"><span class="pri-track"><span class="pri-fill" style="width:36%"></span></span>36</span>
+      </button>
+
+      <button class="bus-row" type="button" data-organ="neuro" aria-pressed="false">
+        <span class="bus-idx">10</span>
+        <span class="bus-name">神经与认知</span>
+        <span class="bus-ind">MoCA 27、海马体积第 25 百分位、睡眠碎片化</span>
+        <span class="bus-bar"><span class="bar-track"><span class="bar-fill" style="width:78%"></span></span><span class="bar-val">78%</span></span>
+        <span class="bus-rate">0.6 pp/年</span>
+        <span class="bus-pri"><span class="pri-track"><span class="pri-fill" style="width:34%"></span></span>34</span>
+      </button>
+
+      <button class="bus-row" type="button" data-organ="retina" aria-pressed="false">
+        <span class="bus-idx">11</span>
+        <span class="bus-name">视网膜</span>
+        <span class="bus-ind">RNFL 88 μm、黄斑区轻度色素改变</span>
+        <span class="bus-bar"><span class="bar-track"><span class="bar-fill" style="width:71%"></span></span><span class="bar-val">71%</span></span>
+        <span class="bus-rate">0.7 pp/年</span>
+        <span class="bus-pri"><span class="pri-track"><span class="pri-fill" style="width:14%"></span></span>14</span>
+      </button>
+
+      <button class="bus-row" type="button" data-organ="endocrine" aria-pressed="false">
+        <span class="bus-idx">12</span>
+        <span class="bus-name">内分泌轴</span>
+        <span class="bus-ind">TSH 4.2 mIU/L、游离睾酮低于同龄四分位</span>
+        <span class="bus-bar"><span class="bar-track"><span class="bar-fill is-mid" style="width:64%"></span></span><span class="bar-val">64%</span></span>
+        <span class="bus-rate">0.9 pp/年</span>
+        <span class="bus-pri"><span class="pri-track"><span class="pri-fill" style="width:26%"></span></span>26</span>
+      </button>
+    </div>
+    <p class="note" style="margin-top:10px">权重合计 1.00，由各系统对生理年龄的边际贡献标定；年衰损为推演参数，非个体实测速率。</p>
+  </section>
+  <!-- ===== 02 推演器 ===== -->
+  <section class="section" id="simSection">
+    <div class="sec-head">
+      <span class="sec-no">02</span>
+      <h2 class="sec-title">替代路径适配与单系统推演</h2>
+      <p class="sec-desc">六类替代路径按「组织工程可行性分级」给出适配度：A ≥ 80、B 65–79、C 50–64、D &lt; 50。适配度只表示该路径在该器官上的技术可行性，不代表产品可用性或适应证。单项推演以当前参数单独核算一项干预的收益。</p>
+    </div>
+
+    <div class="sim">
+      <div class="panel">
+        <div class="target">
+          <div style="min-width:0">
+            <div class="target-name" id="tName">肾</div>
+            <div class="target-meta" id="tMeta">滤过与排泄 · 权重 0.12 · 年衰损 1.1 pp/年</div>
+            <div class="target-tags" id="tTags">
+              <span class="tg">关键指标 <b>eGFR 68</b></span>
+              <span class="tg">优先级 <b>91</b></span>
+              <span class="tg">可接路径 <b>6</b></span>
+            </div>
+          </div>
+          <div class="reserve">
+            <div class="v low" id="tReserve">61%</div>
+            <div class="k">功能储备率</div>
+          </div>
+        </div>
+        <div class="mods" id="mods" role="group" aria-label="替代方式选择"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-h"><span class="t">六维适配雷达</span><span class="s" id="radarSub">肾 · 脱细胞再细胞化</span></div>
+        <div class="radar" id="radar" role="img" aria-label="六维适配评分雷达图"></div>
+        <div class="radar-fallback" id="radarFb">图表库未加载，六维评分见下方读数与卡片。</div>
+        <div class="simout">
+          <div class="out-grid">
+            <div class="out"><div class="k">单项功能恢复量</div><div class="v" id="oRec">20.3<small>pp</small></div></div>
+            <div class="out"><div class="k">单项生理年龄回补</div><div class="v" id="oAge">1.5<small>年</small></div></div>
+            <div class="out"><div class="k">十年总成本</div><div class="v" id="oCost">268<small>万元</small></div></div>
+            <div class="out"><div class="k">免疫负荷</div><div class="v" id="oImm">38<small>/100</small></div></div>
+          </div>
+          <div class="btn-row">
+            <button class="btn" type="button" id="addBtn">加入组合方案</button>
+            <button class="btn is-ghost" type="button" id="focusBtn">只用这一项</button>
+          </div>
+        </div>
+
+        <div class="basket">
+          <div class="basket-h">
+            <span class="t">组合方案</span>
+            <span class="s" id="basketSub">6 项 · 1,236 万元</span>
+          </div>
+          <div class="chips2" id="basket"></div>
+          <div class="btn-row" style="margin-top:10px">
+            <button class="btn is-ghost" type="button" id="resetBtn">恢复推荐组合</button>
+            <button class="btn is-ghost" type="button" id="clearBtn">清空</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 03 引擎 ===== -->
+  <section class="section" id="engineSection">
+    <div class="sec-head">
+      <span class="sec-no">03</span>
+      <h2 class="sec-title">补偿增益核算引擎</h2>
+      <p class="sec-desc">模型把每个器官的功能亏欠折算为全身负荷，再乘以多系统协同系数。协同增益描述的是代谢、免疫与肌骨之间的交叉改善，属于模型假设，取值区间来自文献中多器官干预效应的经验范围，未经个体校准。下方把总回补按权重拆到各项（回补构成），并对每个参数做单因素 ±1σ 扰动，看读数能摆动多少。</p>
+    </div>
+
+    <div class="sim">
+      <div class="panel">
+        <div class="panel-h"><span class="t">推演参数</span><span class="s">改动即时重算</span></div>
+        <div class="panel-b">
+          <div class="ctrl">
+            <div class="ctrl-row">
+              <div class="ctrl-lab"><span>方案依从性 η</span><b id="adhV">95%</b></div>
+              <input type="range" id="adh" min="0.5" max="1" step="0.01" value="0.95" aria-label="方案依从性，范围 50% 到 100%">
+              <div class="ctrl-lab"><span class="sub">康复与免疫方案执行程度，低于 70% 时恢复量按比例折损</span></div>
+            </div>
+            <div class="ctrl-row">
+              <div class="ctrl-lab"><span>协同增益 k<sub>c</sub>（未标定）</span><b id="synV">1.18</b></div>
+              <input type="range" id="syn" min="0.85" max="1.25" step="0.01" value="1.18" aria-label="多系统协同增益，范围 0.85 到 1.25">
+              <div class="ctrl-lab"><span class="sub">代谢、免疫与肌骨的交叉补偿；单项方案不启用</span></div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="epi" checked>
+              <span class="sw" aria-hidden="true"></span>
+              <span class="txt">计入自体细胞重编程增益 <b>3.6 年</b><br><span style="font-size:10.5px;color:var(--ink-3)">仅当方案含 M6 路径时生效 · 证据等级 D</span></span>
+            </label>
+          </div>
+          <div class="sens-in">
+            <div class="chin"><span class="ct">参数敏感性</span><span class="cs">单因素 ±1σ</span></div>
+            <div id="sensList"></div>
+            <p class="sens-note">每个参数按蒙特卡洛同款标准差单独上下扰动一次，其余保持不变；左段为回补变大（更年轻），右段为回补变小。它不是联合分布极值，也不能相互叠加。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-h"><span class="t">逐项代入</span><span class="s">年龄单位：岁</span></div>
+        <div class="panel-b" style="padding:14px 16px 16px">
+          <div class="formula">
+            <div class="cap">BIOLOGICAL AGE MODEL</div>
+            <div class="ln">D&#160;&#160;= Σ w<sub>i</sub>(1 − F<sub>i</sub>)&#160;&#160;&#160;&#160;&#160;&#160;&#160;= <b class="hl" id="fD">0.3200</b></div>
+            <div class="ln">ΔD = Σ w<sub>i</sub>(α·r·η)<sub>i</sub>(1 − F<sub>i</sub>) = <b class="hl" id="fDD">0.0896</b></div>
+            <div class="ln">ΔBA = 60 × ΔD × k<sub>c</sub> + G&#160;= <b class="hl" id="fGain">9.9</b></div>
+            <div class="ln">BA&#160;= 58 + 60×(D − 0.18) − ΔBA = <b class="hl" id="fBA">56.5</b></div>
+            <div class="foot">α 为路径适配度，r 为路径功能恢复上限，η 为方案依从性，G 为重编程增益。常数 60 表示每单位全身负荷对应的生理年龄当量，0.18 为同龄健康参考负荷。</div>
+          </div>
+          <div class="out-grid" style="margin-top:14px">
+            <div class="out"><div class="k">全身功能亏欠 D</div><div class="v" id="eLoad">0.320<small></small></div></div>
+            <div class="out"><div class="k">方案可削减 ΔD</div><div class="v" id="eCut">0.0896<small></small></div></div>
+            <div class="out"><div class="k">协同系数 k<sub>c</sub></div><div class="v" id="eKc">1.18<small></small></div></div>
+            <div class="out"><div class="k">实验性增益 G</div><div class="v" id="eEpi">3.6<small>年</small></div></div>
+          </div>
+        </div>
+      </div>
+    
+    </div>
+
+    <div class="panel" style="margin-top:14px">
+      <div class="panel-h"><span class="t">回补构成</span><span class="s">按可加性假设拆分</span></div>
+      <div class="panel-b" style="padding:14px 16px 16px">
+        <div class="comp-list" id="compList"></div>
+        <p class="sens-note">拆分只说明「该器官在模型里占多少权重」，不是因果归因；器官间的交叉效应统一记进协同系数（见 10 章 H1）。合计回补 <b id="compSum">9.9</b> 年（重编程增益计入其中，若方案启用）。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 04 轨迹 ===== -->
+  <section class="section" id="trajSection">
+    <div class="sec-head">
+      <span class="sec-no">04</span>
+      <h2 class="sec-title">十年生理年龄轨迹</h2>
+      <p class="sec-desc">干预集中在 0–18 个月：功能恢复带来的回落按六个月的半衰期收敛，此后按 0.62 岁/年的速度继续老化；未干预路径按 0.92 岁/年推演。两条曲线使用同一坐标与同一负荷口径。</p>
+    </div>
+    <div class="chartbox">
+      <div class="chart" id="traj" role="img" aria-label="十年生理年龄轨迹与 80% 不确定区间"></div>
+      <div class="chart-leg">
+        <span class="li dash"><i></i>自然老化路径</span>
+        <span class="li"><i></i>当前组合方案</span>
+        <span class="li band"><i></i>干预窗口 0–18 月</span>
+        <span class="li unc"><i></i>80% 不确定区间</span>
+      </div>
+    </div>
+    <p class="note" style="margin-top:10px">曲线为模型外推，不含移植物失功、感染或肿瘤等事件冲击；实际轨迹需按随访指标滚动重估。</p>
+  </section>
+  <!-- ===== 05 对比 ===== -->
+  <section class="section" id="planSection">
+    <div class="sec-head">
+      <span class="sec-no">05</span>
+      <h2 class="sec-title">三种组织方式的对比</h2>
+      <p class="sec-desc">三条路线共用同一套参数与模型，差异只在器官覆盖范围与协同系数，随上方参数联动重算。覆盖范围越大，免疫负荷与预算越难收敛。</p>
+    </div>
+    <div class="plan-bar">
+      <span class="hint">三条路线可一键载入推演器；增量成本 = 十年总成本 ÷ 回补年数，用来判断「每多买一年」的代价。</span>
+      <button class="btn is-ghost" id="printBtn" type="button">打印 / 存 PDF</button>
+    </div>
+    <div class="tblwrap plan-tbl">
+      <table class="tbl" style="min-width:760px">
+        <colgroup>
+          <col style="width:26%"><col style="width:13%"><col style="width:10%">
+          <col style="width:10%"><col style="width:12%"><col style="width:13%">
+          <col style="width:7%"><col style="width:9%">
+        </colgroup>
+        <thead>
+          <tr><th>组织方式</th><th>覆盖 · 窗口</th><th class="num">生理年龄</th><th class="num">回补</th><th class="num">十年总成本</th><th class="num">增量成本</th><th>风险</th><th>证据</th></tr>
+        </thead>
+        <tbody id="planBody"></tbody>
+      </table>
+    </div>
+    <div class="plist" id="planList"></div>
+    <p class="note" style="margin-top:10px">增量成本按模型回补年计算（排序器用保守下界）；风险列为免疫负荷指数（均值与峰值各占一半）；证据列为方案内等级区间，左侧为主体、右侧为短板；窄屏下改为卡片列表。</p>
+
+    <div class="panel" id="snapPanel" style="margin-top:14px">
+      <div class="panel-h"><span class="t">方案快照</span><span class="s">最多 3 个 · 存在本机浏览器</span></div>
+      <div class="panel-b">
+        <div class="snap-bar">
+          <span class="snap-btns">
+            <button class="btn" id="snapSave" type="button">保存方案</button>
+            <button class="btn is-ghost" id="snapExport" type="button">导出 .json</button>
+            <button class="btn is-ghost" id="snapImportBtn" type="button">导入 .json</button>
+            <input type="file" id="snapImport" accept=".json,application/json" style="display:none">
+          </span>
+          <span class="snap-hint">快照保存参数组合而非结果，恢复时按当时参数重算；清除浏览器数据会一并丢失。</span>
+        </div>
+        <div class="tblwrap" id="snapTableWrap" style="margin-top:12px;display:none">
+          <table class="tbl snaptbl" style="min-width:640px">
+            <colgroup><col style="width:26%"><col style="width:12%"><col style="width:12%"><col style="width:15%"><col style="width:15%"><col style="width:8%"><col style="width:12%"></colgroup>
+            <thead><tr><th>快照</th><th class="num">生理年龄</th><th class="num">回补</th><th class="num">十年总成本</th><th class="num">增量成本</th><th>风险</th><th>操作</th></tr></thead>
+            <tbody id="snapBody"></tbody>
+          </table>
+        </div>
+        <div class="slist" id="snapList"></div>
+        <p class="snap-hint" id="snapEmpty" style="margin-top:10px">暂无快照。调整方案后点「保存方案」，即可在同一台机器上跨刷新对比。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 06 实施节奏 ===== -->
+  <section class="section" id="tlSection">
+    <div class="sec-head">
+      <span class="sec-no">06</span>
+      <h2 class="sec-title">实施节奏</h2>
+      <p class="sec-desc">按优先级指数与窗口重叠排期：先处理负荷权重高、恢复确定性强的系统，再叠加免疫与肌骨补偿，最后进入低强度稳态维持。</p>
+    </div>
+
+    <p class="note" style="margin:0 0 12px">下列读数随当前组合与参数联动：免疫负荷取方案均值与峰值各半，累计回补为模型增益，首年回补按首年兑现系数 0.34（建模假设，未标定）换算。</p>
+    <div class="tl">
+      <span class="tl-axis" aria-hidden="true"></span>
+
+      <div class="tl-time">0–2 月</div>
+      <div class="tl-node"><span class="tl-dot"></span></div>
+      <div class="tl-body">
+        <h3>T0 基线冻结与风险闸门</h3>
+        <p>完成器官功能、免疫配型与体能储备的基线测定，冻结可比指标体系；未通过闸门的系统不进入替代排期。</p>
+        <div class="tl-metrics">
+          <span class="tlm">D 基线 <b>0.320</b></span>
+          <span class="tlm">生理年龄 <b>66.4 岁</b></span>
+          <span class="tlm">闸门 <b>配型 / 心功 / 感染筛查</b></span>
+        </div>
+      </div>
+
+      <div class="tl-time">3–12 月</div>
+      <div class="tl-node"><span class="tl-dot"></span></div>
+      <div class="tl-body">
+        <h3>T1 首器官替代（肾 + 免疫）</h3>
+        <p>优先处理优先级最高的两个系统：肾以生物工程路径恢复滤过，免疫以自体细胞路径恢复监视能力，避免同时启动两项强免疫抑制。</p>
+        <div class="tl-metrics">
+          <span class="tlm">覆盖 <b><span id="tlN1">2</span> 项</b></span>
+          <span class="tlm">免疫负荷 <b id="tlImm">25 / 100</b></span>
+          <span class="tlm">首年回补 <b>约 <span id="tlG1">3.4</span> 岁</b></span>
+        </div>
+      </div>
+
+      <div class="tl-time">12–18 月</div>
+      <div class="tl-node"><span class="tl-dot"></span></div>
+      <div class="tl-body">
+        <h3>T2 多系统补偿（胰 / 肌 / 皮 / 肠）</h3>
+        <p>在首器官移植物功能稳定后叠加代谢与屏障系统，此阶段协同增益开始生效，也是感染与代谢波动的集中窗口。</p>
+        <div class="tl-metrics">
+          <span class="tlm">累计 <b><span id="tlN2">6</span> 项</b></span>
+          <span class="tlm">k<sub>c</sub> <b id="tlKc">1.18</b> 未标定</span>
+          <span class="tlm">累计回补 <b>约 <span id="tlG2">9.9</span> 岁</b></span>
+        </div>
+      </div>
+
+      <div class="tl-time">18 月 +</div>
+      <div class="tl-node"><span class="tl-dot"></span></div>
+      <div class="tl-body">
+        <h3>T3 稳态维持与滚动重估</h3>
+        <p>进入低强度维持：免疫监测、移植物影像随访、肌骨训练与代谢管理；每 6 个月重估负荷指数，触发翻修或追加窗口。</p>
+        <div class="tl-metrics">
+          <span class="tlm">重估周期 <b>6 个月</b></span>
+          <span class="tlm">老化速率 <b>0.62 岁/年</b></span>
+          <span class="tlm">翻修预算 <b>按耐久年限计提</b></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 07 边界 ===== -->
+  <section class="section" id="riskSection">
+    <div class="sec-head">
+      <span class="sec-no">07</span>
+      <h2 class="sec-title">风险与合规边界</h2>
+      <p class="sec-desc">以下风险与模型同权重呈现：任何一项都不因收益数字被抵消。系统只做排序与核算，不输出适应证判断。</p>
+    </div>
+
+    <div class="risk-grid">
+      <div class="risk">
+        <div class="rh"><span class="rt">免疫抑制相关感染</span><span class="lv">中</span></div>
+        <p class="rd">长期免疫抑制抬高机会性感染与潜伏病毒再激活风险，需分层预防、疫苗重排与药物浓度监测。</p>
+      </div>
+      <div class="risk">
+        <div class="rh"><span class="rt">移植后恶性肿瘤</span><span class="lv">中</span></div>
+        <p class="rd">免疫监视下降与致瘤病毒再激活叠加，应按年执行皮肤、淋巴与实体瘤筛查。</p>
+      </div>
+      <div class="risk">
+        <div class="rh"><span class="rt">移植物失功与翻修</span><span class="lv">中</span></div>
+        <p class="rd">机械与生物替代均有 6–15 年耐久上限，翻修窗口必须提前计入预算与排期，不能按一次性投入核算。</p>
+      </div>
+      <div class="risk">
+        <div class="rh"><span class="rt">异种来源病原风险</span><span class="lv is-h">高 · 仅 M2</span></div>
+        <p class="rd">内源逆转录病毒与跨种传播缺乏长期人群数据，选择异种路径即接受不可完全排除的未知风险。</p>
+      </div>
+      <div class="risk">
+        <div class="rh"><span class="rt">重编程致瘤性</span><span class="lv is-h">高 · 仅 M6</span></div>
+        <p class="rd">部分重编程与表观编辑的长期安全性尚无队列证据，本系统中该项增益始终标注为 D 级、可关闭。</p>
+      </div>
+      <div class="risk">
+        <div class="rh"><span class="rt">伦理与合规</span><span class="lv is-h">前置条件</span></div>
+        <p class="rd">人体器官移植条例、伦理审查、知情同意与异种移植特别审批均构成前置条件，任一缺失即方案不成立。</p>
+      </div>
+    </div>
+
+    <div class="disc">
+      <div class="t">使用边界声明</div>
+      <p>本页面为决策支持原型，受试者数据与全部参数均为示例，用于演示核算逻辑与排序方法，不构成医疗建议、诊断或适应证判断。任何器官替代决策须由具备资质的移植与伦理团队依据个体检查结果作出。模型中「生理年龄」为功能性合成指标，不等同于任何单一临床检验值。</p>
+    </div>
+  </section>
+
+  <!-- ===== 08 全球实践 ===== -->
+  <section class="section geo" id="geoSection">
+    <div class="sec-head">
+      <span class="sec-no">08</span>
+      <h2 class="sec-title">全球实践与准入口径</h2>
+      <p class="sec-desc">同一项器官替代技术，在不同辖区面对的准入路径、分配规则与支付边界并不相同。下表只列可核验的现行制度与 2024–2026 年公开进展，用来校准本系统「可及性、证据、成本」三项参数的现实上下限。</p>
+    </div>
+    <div class="tblwrap geo-tbl">
+      <table class="tbl">
+        <colgroup>
+          <col style="width:11%"><col style="width:29%"><col style="width:19%"><col style="width:24%"><col style="width:17%">
+        </colgroup>
+        <thead>
+          <tr><th>辖区</th><th>准入路径</th><th>分配机制</th><th>2024–2026 关键进展</th><th>对模型参数的约束</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>美国</b><span class="sub">FDA · OPTN</span></td>
+            <td>生物制品与器械双轨：再生医学可申请 RMAT 认定（21 世纪治愈法案）；器官保存与灌注设备走 PMA / De Novo，OrganOx metra、TransMedics OCS Liver、XVIVO XPS 均已获批，VitaSmart 低温氧合灌注于 2026-01 获 De Novo。</td>
+            <td>OPTN / UNOS 统一分配，肾移植以 KDRI、EPTS 等指标排序，尚未采用 AI 排序。</td>
+            <td>异种肾进入注册临床：UKidney 的 EXPAND 研究 2025-11 在 NYU Langone 完成首例；eGenesis 的 EGEN-2784 获 IND，RESTORE 1/2/3 期拟入组 33 例 50–70 岁等待名单患者。</td>
+            <td>M1 可及性维持高位；M2 仍按「临床研究中」折价；M5 因设备成熟，A 级证据成立。</td>
+          </tr>
+          <tr>
+            <td><b>欧盟</b><span class="sub">SoHO · 各国</span></td>
+            <td>SoHO 条例（2024-07-17 公布、2027 年中适用）统一血液、组织、细胞与器官的质量安全要求，取代原 2010/53/EU 器官指令框架，并厘清与 ATMP、器械法规的界面。</td>
+            <td>由各国器官机构与跨国组织（如 Eurotransplant）分别制定，没有统一欧盟分配算法。</td>
+            <td>2024 年理事会通过提升捐献与移植的结论文件；循环死亡后捐献（DCD）占比继续上升。</td>
+            <td>组织工程类路径（M3 / M4）须同时满足 SoHO 与 ATMP 双轨，合规成本前置，压低可及性。</td>
+          </tr>
+          <tr>
+            <td><b>中国</b><span class="sub">国务院令 767</span></td>
+            <td>《人体器官捐献和移植条例》2023-12-04 公布、2024-05-01 施行；遗体器官须经国务院卫生健康部门建立的分配系统统一分配，机构须如实录入并执行分配结果。</td>
+            <td>全国统一分配系统；配偶、直系血亲或三代以内旁系血亲曾捐献遗体器官者，同等条件下优先排序。</td>
+            <td>条例实施后，获取—分配—移植全链条进入法规闭环；异种移植须以伦理审查与特别审批为前置。</td>
+            <td>分配等待期对 M1 构成硬约束；M2 在本辖区实际不可及；M5 作为器械更易落地。</td>
+          </tr>
+          <tr>
+            <td><b>全球供需</b><span class="sub">WHO · GODT</span></td>
+            <td>WHO 全球战略倡导各国自给自足，反对器官贩运与旅游移植，作为各国立法的共同底线。</td>
+            <td>无跨国统一分配；跨境协作限于特定双边与区域机制。</td>
+            <td>GODT 2024 年报：全球实体器官移植 173,727 例（同比 +2%，历史最高），668,160 人登记等待，31,853 人在等待中死亡（覆盖 75 国）。</td>
+            <td>缺口是系统前提：仅靠扩增 M1 无法收敛，M3–M6 的补偿路径承担结构性作用。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="geo-m">
+      <details open>
+        <summary><b>美国</b><span>FDA · OPTN</span><i class="cv"></i></summary>
+        <div class="d"><dl>
+          <dt>准入路径</dt><dd>生物制品与器械双轨，再生医学可申请 RMAT 认定；器官保存与灌注设备走 PMA / De Novo——OrganOx metra、OCS Liver、XVIVO XPS 已获批，VitaSmart 于 2026-01 获 De Novo。</dd>
+          <dt>分配机制</dt><dd>OPTN / UNOS 统一分配；肾移植按 KDRI、EPTS 排序，尚未采用 AI 排序。</dd>
+          <dt>关键进展</dt><dd>UKidney EXPAND 2025-11 在 NYU Langone 完成首例；eGenesis EGEN-2784 获 IND，RESTORE 1/2/3 期拟入 33 例 50–70 岁等待名单患者。</dd>
+          <dt>对参数的约束</dt><dd>M1 可及性维持高位；M2 仍按「临床研究中」折价；M5 因设备成熟，A 级证据成立。</dd>
+        </dl></div>
+      </details>
+      <details>
+        <summary><b>欧盟</b><span>SoHO · 各国</span><i class="cv"></i></summary>
+        <div class="d"><dl>
+          <dt>准入路径</dt><dd>SoHO 条例（2024-07-17 公布、2027 年中适用）统一血液、组织、细胞与器官的质量安全要求，取代原 2010/53/EU 器官指令框架。</dd>
+          <dt>分配机制</dt><dd>由各国器官机构与跨国组织（如 Eurotransplant）分别制定，没有统一欧盟分配算法。</dd>
+          <dt>关键进展</dt><dd>2024 年理事会通过提升捐献与移植的结论文件；DCD 占比继续上升。</dd>
+          <dt>对参数的约束</dt><dd>组织工程类路径（M3 / M4）须同时满足 SoHO 与 ATMP 双轨，合规成本前置。</dd>
+        </dl></div>
+      </details>
+      <details>
+        <summary><b>中国</b><span>国务院令 767</span><i class="cv"></i></summary>
+        <div class="d"><dl>
+          <dt>准入路径</dt><dd>《人体器官捐献和移植条例》2023-12-04 公布、2024-05-01 施行；遗体器官须经国家统一分配系统分配。</dd>
+          <dt>分配机制</dt><dd>全国统一分配系统；配偶、直系血亲或三代以内旁系血亲曾捐献遗体器官者，同等条件下优先排序。</dd>
+          <dt>关键进展</dt><dd>获取—分配—移植全链条进入法规闭环；异种移植须以伦理审查与特别审批为前置。</dd>
+          <dt>对参数的约束</dt><dd>分配等待期对 M1 构成硬约束；M2 在本辖区实际不可及。</dd>
+        </dl></div>
+      </details>
+      <details>
+        <summary><b>全球供需</b><span>WHO · GODT</span><i class="cv"></i></summary>
+        <div class="d"><dl>
+          <dt>准入路径</dt><dd>WHO 全球战略倡导各国自给自足，反对器官贩运与旅游移植。</dd>
+          <dt>关键数据</dt><dd>GODT 2024 年报：全球移植 173,727 例（同比 +2%），668,160 人等待，31,853 人在等待中死亡（覆盖 75 国）。</dd>
+          <dt>对参数的约束</dt><dd>缺口是系统前提：仅靠扩增 M1 无法收敛，M3–M6 承担结构性作用。</dd>
+        </dl></div>
+      </details>
+    </div>
+    <div class="geo-cols">
+      <div class="g"><div class="k">可及性 avail</div><div class="v">由准入路径与支付决定，<b>不是技术能力的读数</b>。同一条 M3 在美国、欧盟与中国的可达概率可以差一个量级。</div></div>
+      <div class="g"><div class="k">证据 ev</div><div class="v">由是否进入注册临床、终点是否硬（移植物存活 / 免透析）决定。<b>个案报道不构成等级提升</b>。</div></div>
+      <div class="g"><div class="k">成本 cost</div><div class="v">按<b>10 年总成本</b>计：单次投入 + 年维持 ×10 + 并发症期望成本 + 翻修计提（10/dur−1 次，残值 85%）。仍不含误工、照护与间接成本。</div></div>
+    </div>
+    <p class="note" style="margin-top:10px">制度与数据均标注来源，见下方「来源与口径」；本系统参数为示例估值，不取自这些统计。</p>
+  </section>
+
+  <!-- ===== 09 AI 能力层 ===== -->
+  <section class="section" id="aiSection">
+    <div class="sec-head">
+      <span class="sec-no">09</span>
+      <h2 class="sec-title">AI 能力层：从预测到约束下的排序</h2>
+      <p class="sec-desc">2024–2026 年，AI 在移植链条上的位置从「预测单个终点」推进到「在约束下排序」，但真正进入分配系统的仍是少数。下面五条能力按成熟度排列，右侧标注它对本系统哪一列参数产生影响；最后是可交互的排序器。</p>
+    </div>
+
+    <div class="cap-list">
+      <div class="cap">
+        <div class="ch"><span class="cn">供体器官质量评估</span><span class="ce">已进入临床流程</span></div>
+        <p>深度学习量化供肾活检的肾小球硬化比例，与移植后存活相关，且判读速度可跟上临床节奏；与此同时，低温氧合与常温机械灌注设备已获 PMA / De Novo，供体从「静态冷藏」变为「可监测、可干预」。</p>
+        <div class="cm">影响 M1 / M5：评估与保存环节的技术成熟，抬高可及性并支撑 A 级证据。</div>
+      </div>
+
+      <div class="cap">
+        <div class="ch"><span class="cn">受者风险与移植物存活预测</span><span class="ce">研究充分、落地不足</span></div>
+        <p>系统综述显示，深度学习与集成方法在预测移植物存活上优于 KDRI、EPTS 等传统评分（C-index 约 0.65–0.72）；但多数研究止于模拟验证，尚未进入真实分配。传统 KDRI 在修订后也暴露出校准问题。</p>
+        <div class="cm">影响免疫与风险列：预测本身可信度提升，但仍不足以支撑个体化决策，本系统因此给出区间而非点值。</div>
+      </div>
+
+      <div class="cap">
+        <div class="ch"><span class="cn">生物年龄时钟</span><span class="ce">研究工具</span></div>
+        <p>基于 Transformer 的模型可用常规电子病历与化验数据预测从婴儿到老年的生物学年龄（2025 年，约 968 万人、2463 万次就诊）；甲基化时钟则在向「带不确定性与公平性校准」的标准化方向收敛。</p>
+        <div class="cm">影响生理年龄的可观测性：本页的「生理年龄」是功能性合成指标，方向与这类时钟一致，但不等同于任何临床检验值。</div>
+      </div>
+
+      <div class="cap">
+        <div class="ch"><span class="cn">方案搜索与鲁棒排序</span><span class="ce">本页已实现</span></div>
+        <p>把「选什么、按什么顺序做」表述为约束优化问题：预算、风险容忍、器官优先级构成可行域，排序键改用 80% 下界（保守增益）而非均值，避免用乐观期望值掩盖不确定性。</p>
+        <div class="cm">影响全流程：这是本系统从「核算器」变成「决策支持」的关键一步，见下方排序器。</div>
+      </div>
+
+      <div class="cap">
+        <div class="ch"><span class="cn">部分表观遗传重编程</span><span class="ce">局部 I 期</span></div>
+        <p>2026-10 公布的首个人体数据：OSK（不含 c-Myc）玻璃体内给药，3 例开角型青光眼受试者至第 56 天无剂量限制性毒性、无严重不良事件，2 例视野检查出现早期改善，独立数据监查委员会建议下一组提高剂量。</p>
+        <div class="cm">影响 M6：局部、眼科、短期安全性成立，但全身抗衰老仍无适应证证据，故本系统维持 D 级、并在公式中单列为可关闭项。</div>
+      </div>
+    </div>
+
+    <div class="panel" id="ranker">
+      <div class="panel-h"><span class="t">路径排序器</span><span class="s">约束内按 80% 下界排序</span></div>
+      <div class="rk-ctrl">
+        <div>
+          <div class="rk-lab"><span>十年总成本上限</span><b id="rkBudgetV">300 万元</b></div>
+          <input type="range" id="rkBudget" min="0" max="600" step="10" value="300" aria-label="十年总成本上限，单位万元">
+        </div>
+        <div>
+          <div class="rk-lab"><span>风险容忍（免疫负荷上限）</span><b id="rkTolV">低 · &lt;45</b></div>
+          <div class="rk-seg" id="rkTol">
+            <button type="button" data-tol="45" aria-pressed="true">低</button>
+            <button type="button" data-tol="62" aria-pressed="false">中</button>
+            <button type="button" data-tol="101" aria-pressed="false">高</button>
+          </div>
+        </div>
+      </div>
+      <div class="tblwrap rk-table" style="border:0">
+        <table class="tbl" style="min-width:620px">
+          <colgroup><col style="width:29%"><col style="width:10%"><col style="width:14%"><col style="width:15%"><col style="width:16%"><col style="width:16%"></colgroup>
+          <thead><tr><th>替代路径</th><th>适配度</th><th>保守增益</th><th class="num">增量成本</th><th class="num">十年总成本</th><th>结论</th></tr></thead>
+          <tbody id="rankBody"></tbody>
+        </table>
+      </div>
+      <div class="rk-m" id="rankList"></div>
+      <div class="rk-sum" id="rkSum">—</div>
+    </div>
+
+    <div class="panel" style="margin-top:16px">
+      <div class="panel-h"><span class="t">来源与口径</span><span class="s">2024–2026 公开资料</span></div>
+      <div class="panel-b" style="padding:12px 16px">
+        <div class="refs">
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12908642/pdf/tpa-110-e655.pdf" target="_blank" rel="noopener"><span class="n">01</span>GODT 2024 年报：全球器官捐献与移植统计</a>
+          <a href="https://cdn.who.int/media/docs/default-source/searo/blt/global-strategy-with-regional-inputs-version-1.pdf?sfvrsn=55838b66_1" target="_blank" rel="noopener"><span class="n">02</span>WHO 全球捐献与移植战略</a>
+          <a href="https://www.gov.cn/zhengce/content/202312/content_6920195.htm" target="_blank" rel="noopener"><span class="n">03</span>《人体器官捐献和移植条例》（国务院令第 767 号）</a>
+          <a href="https://health.ec.europa.eu/blood-tissues-cells-and-organs/overview/new-eu-rules-substances-human-origin_en" target="_blank" rel="noopener"><span class="n">04</span>欧盟 SoHO 新规概览</a>
+          <a href="https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?ID=P200035S022" target="_blank" rel="noopener"><span class="n">05</span>FDA PMA：OrganOx metra 灌注系统</a>
+          <a href="https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?ID=P200031" target="_blank" rel="noopener"><span class="n">06</span>FDA PMA：TransMedics OCS Liver</a>
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12619412/pdf/12882_2025_Article_4576.pdf" target="_blank" rel="noopener"><span class="n">07</span>AI 驱动的肾器官分配系统综述</a>
+          <a href="https://literature.chinacdc.cn/xuekefuwu/gonggongweishengxueshuredianzhuiz/202512/t20251229_314312.html" target="_blank" rel="noopener"><span class="n">08</span>基于常规临床数据的全生命周期生物时钟（EHRFormer）</a>
+          <a href="https://egenesisbio.com/news-media/press-releases/egenesis-announces-ind-clearance-for-egen-2784-in-kidney-transplant-and-landmark-patient-updates-in-ongoing-expanded-access-study" target="_blank" rel="noopener"><span class="n">09</span>eGenesis EGEN-2784 获 IND 与临床更新</a>
+          <a href="https://ir.unither.com/press-releases/2025/11-03-2025-120022270" target="_blank" rel="noopener"><span class="n">10</span>United Therapeutics：UKidney EXPAND 首例移植</a>
+          <a href="https://www.lifebiosciences.com/life-biosciences-announces-first-in-human-data-from-ongoing-phase-1-trial-evaluating-er-100-in-optic-neuropathies/" target="_blank" rel="noopener"><span class="n">11</span>ER-100 首个人体安全性数据（I 期）</a>
+        </div>
+        <p class="note" style="margin-top:10px">以上来源用于说明行业现状与监管口径；本系统参数为示例估值，不取自这些统计，也不构成对任何在研疗法的疗效判断。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 10 方法与证据状态 ===== -->
+  <section class="section" id="methodSection">
+    <div class="sec-head">
+      <span class="sec-no">10</span>
+      <h2 class="sec-title">方法与证据状态：六条假设的可查清单</h2>
+      <p class="sec-desc">模型的可信度不取决于界面，而取决于下面六条假设。每条都写明判词与页面上的处置——未经外部校准的一律标注为假设，不写成结论；判词与独立评审报告一一对应。</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel-h"><span class="t">关键假设与界面处置</span><span class="s">自评 · 2026-11</span></div>
+      <div class="tblwrap" style="border:0">
+        <table class="tbl aclist" style="min-width:680px">
+          <colgroup><col style="width:26%"><col style="width:15%"><col style="width:59%"></colgroup>
+          <thead><tr><th>假设</th><th>判词</th><th>界面处置</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><b>H1</b> 器官亏欠可线性相加<span class="sub">权重 × 亏欠量</span></td>
+              <td><span class="vsc">假设</span></td>
+              <td>公式区标注「可加性为模型假设」，只给整体回补；03 章构成拆分仅示相对权重，不作分系统归因。</td>
+            </tr>
+            <tr>
+              <td><b>H2</b> 多系统协同 1.18<span class="sub">0.85–1.25 可调</span></td>
+              <td><span class="vsc">未标定</span></td>
+              <td>参数名加「未标定」；免疫负荷 ≥62 时弹出负向提示，可一键按 0.95 保守协同重算对照。</td>
+            </tr>
+            <tr>
+              <td><b>H3</b> 生理年龄可作统一输出<span class="sub">功能年龄 ≠ 生物学年龄</span></td>
+              <td><span class="vsc">部分成立</span></td>
+              <td>明示为功能性合成指标，不与甲基化时钟、EHRFormer 类模型或任何临床检验值互换。</td>
+            </tr>
+            <tr>
+              <td><b>H4</b> 可及性由制度与支付决定<span class="sub">非技术能力读数</span></td>
+              <td><span class="vsc is-pass">成立</span></td>
+              <td>按辖区差异赋值；制度依据常驻 08 章，来源与口径面板保留原始链接。</td>
+            </tr>
+            <tr>
+              <td><b>H5</b> 方案成本可横向比较<span class="sub">已由单次改为十年</span></td>
+              <td><span class="vsc is-pass">已改口径</span></td>
+              <td>统一为 10 年总成本：单次投入 + 年维持 ×10 + 并发症期望成本 + 翻修计提；补增量成本（万元/回补年）；成本效率按六路径最大十年成本归一（100−70×tco/最大），避免线性扣分触底；仍不含误工、照护与间接成本。</td>
+            </tr>
+            <tr>
+              <td><b>H6</b> 模型排序可替代经验排序<span class="sub">启发式排序</span></td>
+              <td><span class="vsc">部分成立</span></td>
+              <td>排序器定位为「约束内启发式」：输出是讨论起点，不构成分配建议，也不宣称预测个体结局。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="mcards">
+      <div class="mc"><div class="mch"><span class="code">H1</span><span class="nm">器官亏欠可线性相加</span><span class="vsc">假设</span></div><p><b>处置</b>：标注「可加性为模型假设」，只给整体回补；03 章构成拆分仅示相对权重，不作归因。</p></div>
+      <div class="mc"><div class="mch"><span class="code">H2</span><span class="nm">多系统协同 1.18</span><span class="vsc">未标定</span></div><p><b>处置</b>：参数名加「未标定」；免疫负荷 ≥62 时弹出负向提示，可一键按 0.95 保守协同重算对照。</p></div>
+      <div class="mc"><div class="mch"><span class="code">H3</span><span class="nm">生理年龄可作统一输出</span><span class="vsc">部分成立</span></div><p><b>处置</b>：明示为功能性合成指标，不与甲基化时钟、EHRFormer 类模型或临床检验值互换。</p></div>
+      <div class="mc"><div class="mch"><span class="code">H4</span><span class="nm">可及性由制度与支付决定</span><span class="vsc is-pass">成立</span></div><p><b>处置</b>：按辖区差异赋值，制度依据常驻 08 章，来源面板保留原始链接。</p></div>
+      <div class="mc"><div class="mch"><span class="code">H5</span><span class="nm">方案成本可横向比较</span><span class="vsc is-pass">已改口径</span></div><p><b>处置</b>：统一为 10 年总成本（单次 + 维持 + 并发症 + 翻修计提），补增量成本（万元/回补年）；成本效率按六条路径最大成本归一；仍不含误工、照护与间接成本。</p></div>
+      <div class="mc"><div class="mch"><span class="code">H6</span><span class="nm">模型排序可替代经验排序</span><span class="vsc">部分成立</span></div><p><b>处置</b>：排序器定位为「约束内启发式」，输出只作讨论起点，不作分配建议。</p></div>
+    </div>
+
+    <div class="panel" style="margin-top:14px">
+      <div class="panel-h"><span class="t">验证状态</span><span class="s">三阶段，逐级放行</span></div>
+      <div class="vstat">
+        <div class="vs"><span class="vsc is-pass">P1 已通过</span><p>内部一致性：量纲闭合、极值单调、参数敏感性可复现（固定种子 20261117）。</p></div>
+        <div class="vs"><span class="vsc">P2 未启动</span><p>专家盲评：8–12 名专家对 3 套方案独立排序，首选一致率 ≥70% 才算通过。</p></div>
+        <div class="vs"><span class="vsc">P3 未启动</span><p>病例回溯：20–30 例、12 个月随访，方向正确率 ≥80%、误差 ≤±3 年。</p></div>
+      </div>
+    </div>
+
+    <details class="g-faq vlog" style="margin-top:14px">
+      <summary>版本记录（v3.0 → v3.7）</summary>
+      <ul>
+        <li><b>v3.7</b><span>术语与符号统一：方案表与快照卡片的「回补」取正值，与顶部读数一致，仅读数板「相对基线」保留负号；打印页同步。</span></li>
+        <li><b>v3.6</b><span>平台层：页面元信息与检索策略、图表库 CDN 兜底与运行状态、数据与隐私声明及一键清除、快照导入导出、版本记录、图表无障碍标注。</span></li>
+        <li><b>v3.5</b><span>用户层：章节导航、一句话结论、术语速查、方案适用人群、两处打印入口。</span></li>
+        <li><b>v3.4</b><span>回补构成拆分、单因素敏感性、打印页头、首年兑现系数单列。</span></li>
+        <li><b>v3.3</b><span>A/B/C 预设、增量成本、3 槽快照、打印样式、成本效率归一、P1 校验脚本。</span></li>
+        <li><b>v3.2</b><span>十年总成本口径、k_c 标注未标定并给负向提示、方法与证据章。</span></li>
+        <li><b>v3.1</b><span>使用指南、08 章监管口径、09 章 AI 能力层、蒙特卡洛 500 次区间。</span></li>
+        <li><b>v3.0</b><span>单文件初版：12 器官 × 6 路径、轨迹与风险读数。</span></li>
+      </ul>
+    </details>
+
+    <p class="note">对外表述约束：本页任何读数不称「疗效」，不进入病历、伦理申请或监管申报；参数为示例估值，可随新证据替换，替换后需重跑 P1 一致性检查。</p>
+  </section>
+
+  <div class="pfoot">
+    <span>ORCS · 器官替代与功能补偿推演系统 v3.7 · 档案 SUB-0117 / D4</span>
+    <span>模型常量 CA 58 / K 60 / D_REF 0.18 / EPI 3.6 · 器官系统 12 · 替代路径 6</span>
+    <span>决策支持原型，非医疗器械，不替代临床判断</span>
+    <span>本地计算 · 无上传 · 无埋点</span>
+    <span><button class="btn is-ghost" type="button" data-print>打印 / 存 PDF</button></span>
+    <div class="systemline">
+      <span class="schip" id="sysChart">图表库 · 待检</span>
+      <span class="schip" id="sysStore">本机存储 · 待检</span>
+      <span class="schip ok">计算 · 本地</span>
+      <span>构建 2026-11-22 · 单文件交付 · 变更记录见 10 章</span>
+    </div>
+  </div>
+<!-- ===== 结尾：使用边界声明与页脚 ===== -->
+</div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script defer src="https://fastly.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js" onerror="window.__ecFail=1"></script>
+<script>
+/* ============================================================
+   ORCS v3.7 — 平台层（元信息 / CDN 兜底 / 隐私与清除 / 快照导入导出 / 版本记录 / 无障碍）+ 用户层
+   数据：12 器官系统 × 6 替代路径适配矩阵（示例参数）
+   ============================================================ */
+(function () {
+  'use strict';
+
+  var CA = 58, K = 60, DREF = 0.18, EPI = 3.6;
+
+  var ORGANS = [
+    {id:'heart',    name:'心脏',           area:'循环',      w:0.14, F:68, rate:0.9, pri:80,  key:'LVEF 52%'},
+    {id:'lung',     name:'肺',             area:'呼吸',      w:0.09, F:74, rate:0.7, pri:38,  key:'FEV1 78% 预计值'},
+    {id:'liver',    name:'肝',             area:'代谢',      w:0.10, F:82, rate:0.5, pri:26,  key:'白蛋白 41 g/L'},
+    {id:'kidney',   name:'肾',             area:'滤过与排泄', w:0.12, F:61, rate:1.1, pri:91,  key:'eGFR 68'},
+    {id:'pancreas', name:'胰腺（内分泌）',   area:'代谢调控',   w:0.08, F:70, rate:1.3, pri:50,  key:'HbA1c 6.3%'},
+    {id:'gut',      name:'肠道与菌群',      area:'屏障与吸收', w:0.06, F:66, rate:0.8, pri:35,  key:'菌群多样性下降'},
+    {id:'immune',   name:'骨髓与免疫',      area:'免疫监视',   w:0.11, F:58, rate:1.4, pri:100, key:'naive T 22%'},
+    {id:'muscle',   name:'骨骼肌',          area:'运动与代谢', w:0.09, F:63, rate:1.0, pri:62,  key:'握力 32 kg'},
+    {id:'skin',     name:'皮肤与屏障',      area:'屏障',      w:0.04, F:55, rate:1.2, pri:36,  key:'经皮失水升高'},
+    {id:'neuro',    name:'神经与认知',      area:'中枢',      w:0.10, F:78, rate:0.6, pri:34,  key:'MoCA 27'},
+    {id:'retina',   name:'视网膜',          area:'感觉',      w:0.03, F:71, rate:0.7, pri:14,  key:'RNFL 88 μm'},
+    {id:'endocrine',name:'内分泌轴',        area:'内分泌',    w:0.04, F:64, rate:0.9, pri:26,  key:'游离睾酮偏低'}
+  ];
+
+  var MODS = [
+    {id:'m1', code:'M1', name:'同种异体移植',        mech:'血管吻合后整器官置换，需终身免疫抑制。', rec:0.92, imm:82, avail:32, cost:85,  dur:12, ev:92, evL:'A', maint:12, comp:45},
+    {id:'m2', code:'M2', name:'基因编辑异种移植',    mech:'多基因编辑供体，强免疫抑制加病原监测。', rec:0.88, imm:88, avail:88, cost:120, dur:9,  ev:74, evL:'B', maint:15, comp:55},
+    {id:'m3', code:'M3', name:'脱细胞基质再细胞化',  mech:'去细胞支架接种自体细胞，保留血管床。',   rec:0.76, imm:38, avail:70, cost:180, dur:10, ev:74, evL:'B', maint:6,  comp:28},
+    {id:'m4', code:'M4', name:'3D 生物打印自体器官', mech:'影像建模逐层打印，自体细胞构建薄壁结构。', rec:0.70, imm:30, avail:62, cost:150, dur:8,  ev:52, evL:'C', maint:5,  comp:30},
+    {id:'m5', code:'M5', name:'机械与血流辅助',      mech:'旁路或持续辅助，功能替代而非解剖置换。',   rec:0.58, imm:26, avail:85, cost:65,  dur:6,  ev:92, evL:'A', maint:9,  comp:35},
+    {id:'m6', code:'M6', name:'自体细胞重编程',      mech:'部分重编程与衰老细胞清除，恢复内源修复。', rec:0.52, imm:12, avail:90, cost:35,  dur:15, ev:26, evL:'D', maint:4,  comp:10}
+  ];
+
+  var RATING = {
+    heart:    [88,74,46,42,82,38],
+    lung:     [76,62,40,36,58,34],
+    liver:    [92,78,68,62,30,48],
+    kidney:   [90,76,72,66,80,40],
+    pancreas: [72,66,78,74,36,56],
+    gut:      [64,40,70,66,24,52],
+    immune:   [78,34,62,48,18,84],
+    muscle:   [36,20,48,44,52,76],
+    skin:     [58,46,78,82,30,70],
+    neuro:    [22,14,30,28,26,54],
+    retina:   [44,38,52,46,34,62],
+    endocrine:[70,58,66,62,28,58]
+  };
+
+  var PRESET_A = [{o:'kidney', m:'m3'}];
+  var PRESET_B = [
+    {o:'kidney', m:'m3'}, {o:'immune', m:'m6'}, {o:'muscle', m:'m6'},
+    {o:'pancreas', m:'m3'}, {o:'skin', m:'m4'}, {o:'gut', m:'m3'}
+  ];
+  var PRESET_C = PRESET_B.concat([{o:'heart', m:'m1'}, {o:'liver', m:'m3'}, {o:'lung', m:'m1'}]);
+
+  var PLANS = [
+    {id:'A', name:'单器官优先',        desc:'只解决优先级最高的一个系统', list:PRESET_A, win:'6–9 月',
+     fit:'适合：先解决最紧的一项，预算压在 300 万内'},
+    {id:'B', name:'多系统稳态（推荐）', desc:'六系统叠加，协同增益生效',   list:PRESET_B, win:'12–18 月',
+     fit:'适合：多数情况的默认，六个系统一起走'},
+    {id:'C', name:'全系统年轻化',      desc:'九系统覆盖并纳入重编程',     list:PRESET_C, win:'24–36 月',
+     fit:'适合：能承担高免疫负荷、追求最大回补'}
+  ];
+
+  var state = {organ:'kidney', mod:'m3', basket:PRESET_B.slice(), adh:0.95, syn:1.18, epi:true, budget:300, tol:45};
+
+  /* ---------- 工具函数 ---------- */
+  function byOrg(id){ return ORGANS.filter(function(o){ return o.id === id; })[0]; }
+  function byMod(id){ return MODS.filter(function(m){ return m.id === id; })[0]; }
+  function midx(id){ return MODS.map(function(m){ return m.id; }).indexOf(id); }
+  function rating(o, m){ return RATING[o][midx(m)]; }
+  function deficit(o){ return 1 - o.F/100; }
+  function r1(v){ return (Math.round(v*10)/10).toFixed(1); }
+  function r4(v){ return v.toFixed(4); }
+  function pctOf(v){ return Math.max(0, Math.min(100, (v - 30)/50*100)); }
+  function evLabel(v){ return v >= 88 ? 'A' : v >= 70 ? 'B' : v >= 46 ? 'C' : 'D'; }
+  function riskLabel(v){ return v < 30 ? '低' : v < 45 ? '中低' : v < 62 ? '中' : '高'; }
+  function evRange(list){
+    var hi = 0, lo = 100;
+    list.forEach(function(it){
+      var e = byMod(it.m).ev;
+      hi = Math.max(hi, e); lo = Math.min(lo, e);
+    });
+    return hi === lo ? evLabel(hi) + ' 级' : evLabel(hi) + '–' + evLabel(lo) + ' 级';
+  }
+  function moneyTxt(v){ return v.toLocaleString('zh-CN') + ' 万元'; }
+  /* 增量成本效果：十年总成本 ÷ 回补年数（万元/年），回补 ≤0 时不给值 */
+  function incTxt(g, cost){
+    if (!(g > 0)) return '—';
+    return Math.round(cost/g).toLocaleString('zh-CN') + ' 万元/年';
+  }
+
+  /* 10 年总成本：单次投入 + 年维持 ×10 + 并发症期望成本 + 翻修计提（10/dur−1 次，残值 85%） */
+  function tcoOf(m){
+    var revN = Math.max(0, 10/m.dur - 1);
+    return Math.round(m.cost + m.maint*10 + m.comp + revN*m.cost*0.85);
+  }
+  /* 成本效率：按六条路径的最大十年成本归一，避免线性扣分在高端触底 */
+  var MAX_TCO = Math.max.apply(null, MODS.map(function(m){ return tcoOf(m); }));
+  function costScore(m){ return Math.round(Math.max(20, 100 - 70*tcoOf(m)/MAX_TCO)); }
+
+  var D_ZERO = ORGANS.reduce(function(s, o){ return s + o.w*deficit(o); }, 0);
+
+  function calc(list, adh, syn, epi){
+    var n = list.length, dD = 0, costOne = 0, cost = 0, immSum = 0, immMax = 0, ev = 100;
+    list.forEach(function(it){
+      var o = byOrg(it.o), m = byMod(it.m);
+      var eff = rating(it.o, it.m)/100 * m.rec * adh;
+      dD += o.w * eff * deficit(o);
+      costOne += m.cost; cost += tcoOf(m);
+      immSum += m.imm; immMax = Math.max(immMax, m.imm);
+      ev = Math.min(ev, m.ev);
+    });
+    var kc = n > 1 ? syn : 1;
+    var gS = K * dD * kc;
+    var hasEpi = list.some(function(it){ return it.m === 'm6'; });
+    var gE = (n && epi && hasEpi) ? EPI : 0;
+    var gain = n ? gS + gE : 0;
+    var base = CA + K*(D_ZERO - DREF);
+    var ba = base - gain;
+    var imm = n ? immSum/n : 0;
+    return {n:n, dD:dD, kc:kc, gS:gS, gE:gE, gain:gain, base:base, ba:ba,
+            cost:cost, costOne:costOne, imm:imm, immMax:immMax,
+            risk:n ? Math.round(0.5*imm + 0.5*immMax) : 0, ev:n ? ev : 100};
+  }
+
+  /* ---------- 不确定性传播：蒙特卡洛（固定种子，结果可复现） ---------- */
+  function mulberry32(a){
+    return function(){
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      var t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function gauss(rnd){
+    var u = 0, v = 0;
+    while (!u) u = rnd();
+    while (!v) v = rnd();
+    return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+  }
+  function band(res, list, adh, syn, epi){
+    if (!list.length) return {p10: res.base, p50: res.base, p90: res.base};
+    var rnd = mulberry32(20261117), N = 500, vals = [];
+    for (var i = 0; i < N; i++){
+      var dD = 0, gE = 0;
+      var aA = Math.max(0.5, Math.min(1, adh + gauss(rnd) * 0.050));
+      list.forEach(function(it){
+        var o = byOrg(it.o), m = byMod(it.m);
+        var a = Math.max(0, Math.min(100, rating(it.o, it.m) + gauss(rnd) * 8));
+        var rec = Math.max(0.2, Math.min(1, m.rec * (1 + gauss(rnd) * 0.04)));
+        var wj = Math.max(0.7, 1 + gauss(rnd) * 0.08);
+        dD += o.w * wj * (a / 100) * rec * aA * deficit(o);
+      });
+      var kc = list.length > 1 ? Math.max(0.85, Math.min(1.25, syn + gauss(rnd) * 0.060)) : 1;
+      var hasEpi = list.some(function(it){ return it.m === 'm6'; });
+      if (list.length && epi && hasEpi) gE = Math.max(1.8, EPI + gauss(rnd) * 0.80);
+      vals.push(res.base - (K * dD * kc + gE));
+    }
+    vals.sort(function(x, y){ return x - y; });
+    function q(p){ return vals[Math.min(N - 1, Math.max(0, Math.round((N - 1) * p)))]; }
+    return {p10: q(0.10), p50: q(0.50), p90: q(0.90)};
+  }
+
+  function scores(o, m){
+    var a = rating(o, m), md = byMod(m);
+    return [
+      Math.round(a/100 * md.rec * 100),
+      100 - md.imm,
+      md.avail,
+      Math.round(Math.min(100, md.dur/15*100)),
+      costScore(md),
+      md.ev
+    ];
+  }
+  function composite(sc){
+    return Math.round(sc[0]*0.30 + sc[1]*0.20 + sc[2]*0.15 + sc[3]*0.10 + sc[4]*0.15 + sc[5]*0.10);
+  }
+  function grade(v){
+    if (v >= 80) return {label:'A', cls:''};
+    if (v >= 65) return {label:'B', cls:''};
+    if (v >= 50) return {label:'C', cls:'is-c'};
+    return {label:'D', cls:'is-d'};
+  }
+
+  /* ---------- 单因素敏感性内核（纯函数，供页面与校验脚本共用） ---------- */
+  function gainCalc(list, adh, syn, epi, opt){
+    opt = opt || {};
+    var rd = opt.rd || 0, rm = opt.rm || 1, wm = opt.wm || 1;
+    var aA = Math.max(0.5, Math.min(1, adh + (opt.da || 0)));
+    var dD = 0, hasEpi = false;
+    list.forEach(function(it){
+      var o = byOrg(it.o), m = byMod(it.m);
+      var a = Math.max(0, Math.min(100, rating(it.o, it.m) + rd));
+      var rec = Math.max(0.2, Math.min(1, m.rec * rm));
+      dD += o.w * wm * (a / 100) * rec * aA * deficit(o);
+      if (it.m === 'm6') hasEpi = true;
+    });
+    var n = list.length;
+    var kc = n > 1 ? Math.max(0.85, Math.min(1.25, syn + (opt.sd || 0))) : 1;
+    var gS = K * dD * kc;
+    var gE = (n && epi && hasEpi) ? Math.max(1.8, EPI + (opt.ed || 0)) : 0;
+    return gS + gE;
+  }
+  /* ---------- DOM ---------- */
+  function el(id){ return document.getElementById(id); }
+  var modsEl = el('mods'), basketEl = el('basket'), radarEl = el('radar'),
+      trajEl = el('traj'), planBody = el('planBody'), toastEl = el('toast');
+  var radarChart = null, trajChart = null, RES = null, toastTimer = null;
+
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('is-on'); }, 2200);
+  }
+
+  /* ---------- 目标器官 ---------- */
+  function renderTarget(){
+    var o = byOrg(state.organ);
+    el('tName').textContent = o.name;
+    el('tMeta').textContent = o.area + ' · 权重 ' + o.w.toFixed(2) + ' · 年衰损 ' + o.rate.toFixed(1) + ' pp/年';
+    el('tTags').innerHTML =
+      '<span class="tg">关键指标 <b>' + o.key + '</b></span>' +
+      '<span class="tg">优先级 <b>' + o.pri + '</b></span>' +
+      '<span class="tg">可接路径 <b>' + MODS.length + ' 条</b></span>';
+    var rv = el('tReserve');
+    rv.textContent = o.F + '%';
+    rv.className = 'v' + (o.F < 60 ? ' low' : '');
+  }
+
+  /* ---------- 替代路径卡片 ---------- */
+  function renderMods(){
+    var o = byOrg(state.organ);
+    modsEl.innerHTML = MODS.map(function(m){
+      var fit = rating(o.id, m.id), g = grade(fit), sc = scores(o.id, m.id), comp = composite(sc);
+      var on = (m.id === state.mod);
+      return '<button class="mod" type="button" data-mod="' + m.id + '" aria-pressed="' + on + '">' +
+        '<span class="mod-h"><span><span class="mod-name">' + m.name + '</span><br>' +
+        '<span class="mod-code">' + m.code + ' · ' + m.evL + ' 级证据</span></span>' +
+        '<span class="fit ' + g.cls + '">' + g.label + ' ' + fit + '</span></span>' +
+        '<span class="mod-mech">' + m.mech + '</span>' +
+        '<span class="mod-stats">' +
+          '<span class="st">功能恢复<span class="sv">' + Math.round(fit/100*m.rec*100) + '%</span></span>' +
+          '<span class="st">免疫负荷<span class="sv">' + m.imm + ' / 100</span></span>' +
+          '<span class="st">十年总成本<span class="sv">' + tcoOf(m) + ' 万</span></span>' +
+          '<span class="st">耐久<span class="sv">' + m.dur + ' 年</span></span>' +
+        '</span>' +
+        '<span class="composite"><span class="lb">综合分</span>' +
+        '<span class="bar-track"><span class="bar-fill" style="width:' + comp + '%"></span></span>' +
+        '<span class="vv">' + comp + '</span></span>' +
+        '</button>';
+    }).join('');
+  }
+
+  /* ---------- 单项推演 ---------- */
+  function renderSingle(){
+    var o = byOrg(state.organ), m = byMod(state.mod);
+    var one = calc([{o:o.id, m:m.id}], state.adh, state.syn, false);
+    var dF = one.dD / o.w;
+    el('oRec').innerHTML = r1(dF*100) + '<small>pp</small>';
+    el('oAge').innerHTML = r1(one.gain) + '<small>年</small>';
+    el('oCost').innerHTML = tcoOf(m) + '<small>万元</small>';
+    el('oImm').innerHTML = m.imm + '<small>/100</small>';
+    el('radarSub').textContent = o.name + ' · ' + m.name;
+  }
+
+  /* ---------- 雷达 ---------- */
+  function updateRadar(){
+    if (!radarChart) return;
+    radarChart.setOption({
+      radar:{
+        center:['50%','52%'], radius:'63%', splitNumber:4,
+        indicator:[
+          {name:'功能恢复', max:100},{name:'免疫安全', max:100},{name:'可及性', max:100},
+          {name:'耐久', max:100},{name:'成本效率', max:100},{name:'证据成熟度', max:100}
+        ],
+        axisName:{color:'#45606A', fontSize:11},
+        splitLine:{lineStyle:{color:'#DFE8EA'}},
+        splitArea:{show:false},
+        axisLine:{lineStyle:{color:'#E7EEF0'}}
+      },
+      series:[{
+        type:'radar', symbol:'circle', symbolSize:5,
+        data:[{value:scores(state.organ, state.mod), name:'适配评分'}],
+        lineStyle:{color:'#0A6A72', width:1.5},
+        itemStyle:{color:'#0A6A72'},
+        areaStyle:{color:'rgba(10,106,114,0.16)'}
+      }]
+    }, true);
+  }
+
+  /* ---------- 组合篮子 ---------- */
+  function renderBasket(){
+    if (!state.basket.length){
+      basketEl.innerHTML = '<div class="empty">组合为空：当前按未干预路径推演。</div>';
+      return;
+    }
+    basketEl.innerHTML = state.basket.map(function(it, i){
+      var o = byOrg(it.o), m = byMod(it.m);
+      return '<span class="bitem"><span class="nm">' + o.name + '</span>' +
+        '<span class="mk">' + m.code + '</span>' +
+        '<button class="x" type="button" data-i="' + i + '" aria-label="移除 ' + o.name + ' ' + m.name + '">×</button></span>';
+    }).join('');
+  }
+
+  /* ---------- 读数板 / KPI ---------- */
+  function updateReadout(){
+    el('baNum').textContent = r1(RES.ba);
+    el('baDelta').textContent = RES.gain > 0 ? '−' + r1(RES.gain) + ' 年' : '未干预';
+    el('baBase').textContent = r1(RES.base);
+    var diff = CA - RES.ba;
+    el('baVs').textContent = (diff >= 0 ? '年轻 ' : '偏老 ') + r1(Math.abs(diff));
+    el('baBand').textContent = RES.n ? (r1(RES.band.p10) + ' – ' + r1(RES.band.p90) + ' 岁') : '—';
+    el('planTag').textContent = '组合方案 · ' + RES.n + ' 项';
+
+    var pb = pctOf(RES.base), pn = pctOf(RES.ba);
+    el('rulerBase').style.width = pb + '%';
+    el('rulerNow').style.width = pn + '%';
+    el('markBase').style.left = pb + '%';
+    el('markNow').style.left = pn + '%';
+    el('labBase').style.left = pb + '%';
+    el('labNow').style.left = pn + '%';
+    el('labBase').textContent = r1(RES.base);
+    el('labNow').textContent = r1(RES.ba);
+    el('labBase').style.opacity = Math.abs(pb - pn) < 9 ? '0' : '1';
+
+    el('kpiGain').innerHTML = r1(RES.gain) + '<small>年</small>';
+    el('kpiGainNote').textContent = r1(RES.base) + ' → ' + r1(RES.ba) + ' 岁';
+
+    el('kpiCost').innerHTML = RES.cost.toLocaleString('zh-CN') + '<small>万元</small>';
+    el('kpiCostNote').textContent = RES.n ? ('10 年总成本 · 单次 ' + RES.costOne.toLocaleString('zh-CN') + ' 万') : '方案为空';
+    el('kpiImm').innerHTML = RES.n ? RES.risk + '<small>/100</small>' : '—<small></small>';
+    el('kpiImmNote').textContent = RES.n ? riskLabel(RES.risk) + '，峰值 ' + RES.immMax + ' / 100' : '方案为空';
+
+    el('kpiEv').innerHTML = RES.n ? evLabel(RES.ev) + '<small>级</small>' : '—<small></small>';
+    el('kpiEvNote').textContent = RES.n ? '短板项决定等级，重编程为 D' : '尚无干预项';
+
+    el('basketSub').textContent = RES.n + ' 项 · ' + moneyTxt(RES.cost);
+  }
+
+  /* ---------- 公式 ---------- */
+  function updateFormula(){
+    el('fD').textContent = r4(D_ZERO);
+    el('fDD').textContent = r4(RES.dD);
+    el('fGain').textContent = r1(RES.gain);
+    el('fBA').textContent = r1(RES.ba);
+    el('eLoad').innerHTML = r4(D_ZERO) + '<small></small>';
+    el('eCut').innerHTML = r4(RES.dD) + '<small></small>';
+    el('eKc').innerHTML = RES.kc.toFixed(2) + '<small></small>';
+    el('eEpi').innerHTML = r1(RES.gE) + '<small>年</small>';
+  }
+
+  /* ---------- 回补构成（可加性假设下的份额拆分） ---------- */
+  function compRows(list, res){
+    if (!list.length || !(res.gS > 0)) return [];
+    var dD = 0, rows = [];
+    list.forEach(function(it){
+      var o = byOrg(it.o), m = byMod(it.m);
+      var c = o.w * (rating(it.o, it.m)/100) * m.rec * state.adh * deficit(o);
+      dD += c; rows.push({o:o, m:m, c:c, nm:o.name.replace(/（.*?）/g, '')});
+    });
+    if (!(dD > 0)) return [];
+    rows.forEach(function(r){ r.y = res.gS * r.c / dD; });
+    rows.sort(function(a, b){ return b.y - a.y; });
+    return rows;
+  }
+  function renderComp(){
+    var box = el('compList'); if (!box) return;
+    var rows = compRows(state.basket, RES), sumEl = el('compSum');
+    if (!rows.length){
+      box.innerHTML = '<p class="sens-note" style="margin:0">方案为空，回补为 0。选择器官与路径后加入方案，这里会按各项在模型里的权重拆出份额。</p>';
+      if (sumEl) sumEl.textContent = '0.0';
+      return;
+    }
+    var gE = RES.gE || 0;
+    var maxY = Math.max(Math.max.apply(null, rows.map(function(r){ return r.y; })), gE);
+    var g = RES.gain || 1;
+    var html = rows.map(function(r){
+      var w = maxY > 0 ? Math.max(2, r.y / maxY * 100) : 0;
+      var pct = Math.round(r.y / g * 100);
+      return '<div class="crow">' +
+        '<span class="cn" title="' + r.o.name + ' · ' + r.m.code + ' · 权重占 ' + pct + '%">' + r.nm + ' · ' + r.m.code + '</span>' +
+        '<span class="cb"><i style="width:' + w.toFixed(1) + '%"></i></span>' +
+        '<span class="cv">' + r1(r.y) + '<small>年</small></span></div>';
+    }).join('');
+    if (gE > 0){
+      html += '<div class="crow"><span class="cn" title="实验性增益 · 自体细胞重编程（D 级证据）">重编程增益 G</span>' +
+        '<span class="cb"><i class="is-g" style="width:' + Math.max(2, gE / maxY * 100).toFixed(1) + '%"></i></span>' +
+        '<span class="cv">' + r1(gE) + '<small>年</small></span></div>';
+    }
+    box.innerHTML = html;
+    if (sumEl) sumEl.textContent = r1(RES.gain);
+  }
+
+  function sensRows(){
+    var list = state.basket; if (!list.length) return { base:0, rows:[] };
+    var adh = state.adh, syn = state.syn, epi = state.epi;
+    var base = gainCalc(list, adh, syn, epi, {});
+    var hasEpi = list.some(function(it){ return it.m === 'm6'; });
+    function m(opt){ return gainCalc(list, adh, syn, epi, opt) - base; }
+    var rows = [
+      {n:'依从性', s:'±0.05', a:m({da:-0.050}), b:m({da:0.050})},
+      {n:'适配度', s:'±8 分', a:m({rd:-8}), b:m({rd:8})},
+      {n:'恢复率', s:'±4%', a:m({rm:0.96}), b:m({rm:1.04})},
+      {n:'器官权重', s:'±8%', a:m({wm:0.92}), b:m({wm:1.08})}
+    ];
+    if (list.length > 1) rows.splice(1, 0, {n:'协同系数 k<sub>c</sub>', s:'±0.06', a:m({sd:-0.06}), b:m({sd:0.06})});
+    if (epi && hasEpi) rows.push({n:'实验性增益 G', s:'±0.80 年', a:m({ed:-0.80}), b:m({ed:0.80})});
+    return {base:base, rows:rows.filter(function(r){ return Math.abs(r.a) > 1e-9 || Math.abs(r.b) > 1e-9; })};
+  }
+  function renderSens(){
+    var box = el('sensList'); if (!box) return;
+    var d = sensRows();
+    if (!d.rows.length){
+      box.innerHTML = '<p class="sens-note" style="margin:0">方案为空，参数扰动没有可观测的读数。</p>';
+      return;
+    }
+    var maxAbs = Math.max.apply(null, d.rows.map(function(r){ return Math.max(Math.abs(r.a), Math.abs(r.b)); })) || 1;
+    box.innerHTML = d.rows.map(function(r){
+      var up = Math.max(r.a, r.b, 0), dn = Math.max(-r.a, -r.b, 0);
+      var wl = up / maxAbs * 50, wr = dn / maxAbs * 50;
+      return '<div class="srow">' +
+        '<span class="sl">' + r.n + '<em>' + r.s + '</em></span>' +
+        '<span class="st"><i class="b l" style="width:' + Math.max(wl, 0.8).toFixed(1) + '%"></i>' +
+          '<i class="b r" style="width:' + Math.max(wr, 0.8).toFixed(1) + '%"></i></span>' +
+        '<span class="sv">±<b>' + (Math.max(Math.abs(r.a), Math.abs(r.b)).toFixed(1)) + '</b> 年</span></div>';
+    }).join('');
+  }
+
+  /* ---------- 实施节奏读数（随当前参数联动） ---------- */
+  var RAMP1 = 0.34; /* 首年兑现系数：建模假设，未标定 */
+  function updateTimeline(){
+    if (!RES) return;
+    if (el('tlImm')) el('tlImm').textContent = RES.n ? RES.risk + ' / 100' : '—';
+    if (el('tlG1')) el('tlG1').textContent = r1(RES.gain * RAMP1);
+    if (el('tlG2')) el('tlG2').textContent = r1(RES.gain);
+    if (el('tlKc')) el('tlKc').textContent = RES.kc.toFixed(2);
+    if (el('tlN1')) el('tlN1').textContent = Math.min(2, RES.n);
+    if (el('tlN2')) el('tlN2').textContent = RES.n;
+  }
+
+  /* ---------- 一句话结论（讲人话，随参数联动） ---------- */
+  function renderVerdict(){
+    var q = el('vdNow'); if (!q) return;
+    var r = RES, bd = r.band || {p10: r.ba, p90: r.ba}, AGE = 58;
+    if (!r.n){
+      q.innerHTML = '当前方案为空，读数回到未干预基线 <b>' + r1(r.base) + '</b> 岁。到第 02 章选一个器官与路径，加入方案后再回来看结论。';
+      if (el('vdCost')) el('vdCost').innerHTML = '暂无投入项。';
+      if (el('vdRisk')) el('vdRisk').innerHTML = '暂无干预项，免疫负荷为 0。';
+      return;
+    }
+    var gap = r.ba - AGE;
+    q.innerHTML = '按当前 <b>' + r.n + ' 项</b>组合，生理年龄 <b>' + r1(r.base) + ' → ' + r1(r.ba) + '</b> 岁，回补 <b>' +
+      r1(r.gain) + '</b> 年（80% 区间 ' + r1(bd.p10) + '–' + r1(bd.p90) + '）；' +
+      (gap < 0 ? ('比实际年龄 ' + AGE + ' 岁年轻 <b>' + r1(-gap) + '</b> 岁')
+               : ('仍比实际年龄 ' + AGE + ' 岁高 <b>' + r1(gap) + '</b> 岁')) + '。';
+    if (el('vdCost')) el('vdCost').innerHTML = '十年总成本 <b>' + r.cost.toLocaleString('zh-CN') +
+      '</b> 万元（单次 ' + r.costOne.toLocaleString('zh-CN') + ' 万元），增量成本 ' +
+      (r.gain > 0 ? Math.round(r.cost / r.gain) + ' 万元/回补年' : '—') + '。';
+    var weak = null;
+    state.basket.forEach(function(it){
+      var m = byMod(it.m);
+      if (!weak || m.ev < weak.m.ev) weak = {m: m, o: byOrg(it.o)};
+    });
+    if (el('vdRisk')) el('vdRisk').innerHTML = '免疫负荷 <b>' + r.risk + '</b>/100（' + riskLabel(r.risk) + '），证据 <b>' +
+      evRange(state.basket) + '</b>，短板是 ' + (weak ? (weak.o.name.replace(/（.*?）/g, '') + ' · ' + weak.m.code + '（' + evLabel(weak.m.ev) + ' 级）') : '—') + '。';
+  }
+
+  /* ---------- 章节导航跟随 ---------- */
+  function initNav(){
+    var nav = el('chnav'); if (!nav || !('IntersectionObserver' in window)) return;
+    var links = Array.prototype.slice.call(nav.querySelectorAll('[data-nv]'));
+    var map = {};
+    links.forEach(function(a){ map[a.getAttribute('data-nv')] = a; });
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        links.forEach(function(a){ a.classList.remove('is-on'); a.removeAttribute('aria-current'); });
+        var a = map[en.target.id];
+        if (a){
+          a.classList.add('is-on'); a.setAttribute('aria-current','true');
+          if (nav.scrollWidth > nav.clientWidth && a.offsetLeft > nav.clientWidth - 90){
+            nav.scrollLeft = a.offsetLeft - nav.clientWidth / 2;
+          }
+        }
+      });
+    }, {rootMargin: '-60px 0px -62% 0px', threshold: 0.01});
+    links.forEach(function(a){ var t = el(a.getAttribute('data-nv')); if (t) obs.observe(t); });
+    if (links[0]) links[0].classList.add('is-on');
+  }
+
+  /* ---------- 打印页头 ---------- */
+  function pad2(v){ return (v < 10 ? '0' : '') + v; }
+  function fillPrintHead(){
+    if (!RES) return;
+    if (el('phParams')){
+      el('phParams').textContent = '方案 ' + RES.n + ' 项 · 生理年龄 ' + r1(RES.ba) + ' 岁（' + r1(RES.base) + ' → ' +
+        r1(RES.ba) + '）· 十年总成本 ' + moneyTxt(RES.cost) + ' · k_c ' + RES.kc.toFixed(2) + ' · 依从性 ' + state.adh.toFixed(2);
+    }
+    if (el('phDate')){
+      var now = new Date();
+      el('phDate').textContent = '打印于 ' + now.getFullYear() + '-' + pad2(now.getMonth()+1) + '-' + pad2(now.getDate());
+    }
+  }
+  window.addEventListener('beforeprint', fillPrintHead);
+
+  /* ---------- 轨迹 ---------- */
+  function trajOption(res){
+    var b = [], p = [], lo = [], hi = [];
+    var bd = res.band || {p10: res.ba, p90: res.ba};
+    for (var t = 0; t <= 120; t += 3){
+      var dec = 1 - Math.exp(-t/6), drift = 0.62*t/12;
+      b.push([t, +(res.base + 0.92*t/12).toFixed(2)]);
+      p.push([t, +(res.base + (res.ba - res.base)*dec + drift).toFixed(2)]);
+      var lv = res.base + (bd.p10 - res.base)*dec + drift;
+      lo.push([t, +lv.toFixed(2)]);
+      hi.push([t, +(res.base + (bd.p90 - res.base)*dec + drift).toFixed(2)]);
+    }
+    var endPlan = Number(p[p.length - 1][1]).toFixed(1);
+    var endNat = Number(b[b.length - 1][1]).toFixed(1);
+    var narrow = (el('traj') ? el('traj').clientWidth : 900) < 560;
+    return {
+      animationDuration:650,
+      grid:{left:8, right:narrow ? 66 : 84, top:22, bottom:28, containLabel:true},
+      xAxis:{
+        type:'value', min:0, max:120, interval:narrow ? 24 : 12,
+        axisLine:{lineStyle:{color:'#C9D7DA'}}, axisTick:{show:false},
+        splitLine:{lineStyle:{color:'#F1F5F6'}},
+        axisLabel:{color:'#7B9099', fontSize:narrow ? 10 : 11, margin:12,
+          formatter:function(v){ return v === 0 ? '起始' : (v % 12 === 0 ? (v/12) + ' 年' : ''); }}
+      },
+      yAxis:{
+        type:'value', min:40, max:80, interval:10,
+        axisLine:{show:false}, axisTick:{show:false},
+        splitLine:{lineStyle:{color:'#E7EEF0'}},
+        axisLabel:{color:'#7B9099', fontSize:narrow ? 10 : 11}
+      },
+      tooltip:{
+        trigger:'axis',
+        axisPointer:{type:'line', lineStyle:{color:'#9FB3B9'}},
+        backgroundColor:'#0B1A20', borderWidth:0, padding:[7, 10],
+        textStyle:{color:'#E6F1F1', fontSize:11.5},
+        formatter:function(ps){
+          var y = Math.round(ps[0].value[0]/12*10)/10;
+          var s = '第 ' + y + ' 年';
+          ps.forEach(function(o){
+            if (o.seriesName.indexOf('区间') === 0) return;
+            s += '<br>' + o.marker + o.seriesName + '　<b>' + o.value[1] + ' 岁</b>';
+          });
+          if (res.n) s += '<br><span style="color:#9FB3B9">80% 区间 ' + r1(bd.p10) + ' – ' + r1(bd.p90) + ' 岁</span>';
+          return s;
+        }
+      },
+      series:[
+        {
+          name:'80% 区间', type:'custom', coordinateSystem:'cartesian2d', z:0, silent:true, data:[0],
+          renderItem:function(params, api){
+            var pts = [];
+            lo.forEach(function(v){ pts.push(api.coord([v[0], v[1]])); });
+            for (var k = hi.length - 1; k >= 0; k--){ pts.push(api.coord([hi[k][0], hi[k][1]])); }
+            return {type:'polygon', shape:{points:pts, smooth:0.2},
+                    style:{fill:'rgba(10,106,114,0.14)', stroke:'rgba(10,106,114,0.18)', lineWidth:1}, silent:true};
+          }
+        },
+        {
+          name:'自然老化', type:'line', data:b, symbol:'none', z:1,
+          lineStyle:{color:'#8FA6AD', width:1, type:'dashed'},
+          endLabel:{show:true, formatter:'自然 ' + endNat + ' 岁', color:'#45606A', fontSize:10.5, distance:5},
+          emphasis:{focus:'series'}
+        },
+        {
+          name:'当前方案', type:'line', data:p, symbol:'none', z:3,
+          lineStyle:{color:'#0A6A72', width:2},
+          endLabel:{show:true, formatter:'方案 ' + endPlan + ' 岁', color:'#07484E', fontSize:10.5, distance:5},
+          markArea:{silent:true, itemStyle:{color:'rgba(10,106,114,0.07)'}, label:{show:false},
+            data:[[{xAxis:0}, {xAxis:18}]]},
+          markLine:{silent:true, symbol:'none',
+            lineStyle:{color:'#A2402A', type:'dashed', width:1},
+            label:{formatter:'实际年龄 58', position:'insideStartTop', color:'#A2402A', fontSize:10},
+            data:[{yAxis:CA}]},
+          emphasis:{focus:'series'}
+        }
+      ]
+    };
+  }
+
+  function updateChart(){
+    if (!trajChart) return;
+    trajChart.setOption(trajOption(RES));
+  }
+
+  /* ---------- 方案载入 / 快照 / 状态持久化 ---------- */
+  var STATE_KEY = 'orcs.v33.state', SNAP_KEY = 'orcs.v33.snap';
+
+  function store(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+  function load(k){ try{ var raw = localStorage.getItem(k); return raw ? JSON.parse(raw) : null; }catch(e){ return null; } }
+
+  function cleanBasket(list){
+    if (!list || !list.length) return [];
+    return list.filter(function(it){ return it && byOrg(it.o) && byMod(it.m); })
+               .map(function(it){ return {o:it.o, m:it.m}; });
+  }
+
+  function syncOrganUI(){
+    Array.prototype.forEach.call(document.querySelectorAll('.bus-row'), function(r){
+      r.setAttribute('aria-pressed', String(r.getAttribute('data-organ') === state.organ));
+    });
+  }
+
+  function syncControls(){
+    el('adh').value = state.adh; el('adhV').textContent = Math.round(state.adh*100) + '%';
+    el('syn').value = state.syn; el('synV').textContent = state.syn.toFixed(2);
+    el('epi').checked = state.epi;
+    el('rkBudget').value = state.budget; el('rkBudgetV').textContent = state.budget + ' 万元';
+    el('rkTolV').textContent = tolLabel(state.tol);
+    Array.prototype.forEach.call(el('rkTol').querySelectorAll('button'), function(x){
+      x.setAttribute('aria-pressed', String(parseInt(x.getAttribute('data-tol'), 10) === state.tol));
+    });
+    syncOrganUI();
+  }
+
+  function saveState(){
+    store(STATE_KEY, {organ:state.organ, mod:state.mod, basket:state.basket,
+      adh:state.adh, syn:state.syn, epi:state.epi, budget:state.budget, tol:state.tol});
+  }
+  function restoreState(){
+    var d = load(STATE_KEY);
+    if (!d || typeof d !== 'object') return false;
+    if (!byOrg(d.organ) && !byMod(d.mod) && !cleanBasket(d.basket).length) return false;
+    if (byOrg(d.organ)) state.organ = d.organ;
+    if (byMod(d.mod)) state.mod = d.mod;
+    state.basket = cleanBasket(d.basket);
+    if (typeof d.adh === 'number') state.adh = Math.max(0.5, Math.min(1, d.adh));
+    if (typeof d.syn === 'number') state.syn = Math.max(0.85, Math.min(1.25, d.syn));
+    if (typeof d.epi === 'boolean') state.epi = d.epi;
+    if (typeof d.budget === 'number') state.budget = Math.max(0, Math.min(600, Math.round(d.budget/10)*10));
+    if ([45, 62, 101].indexOf(d.tol) >= 0) state.tol = d.tol;
+    return true;
+  }
+
+  function loadPlan(id){
+    var p = null;
+    PLANS.forEach(function(x){ if (x.id === id) p = x; });
+    if (!p) return;
+    state.basket = p.list.map(function(it){ return {o:it.o, m:it.m}; });
+    if (state.basket.length){
+      state.organ = state.basket[0].o;
+      state.mod = state.basket[0].m;
+    }
+    syncOrganUI(); renderBasket(); refreshSelection(); refresh();
+    toast('已载入方案 ' + p.id + ' · ' + p.name + '（' + p.list.length + ' 项）');
+  }
+
+  if (planBody){
+    planBody.addEventListener('click', function(e){
+      var b = e.target.closest('[data-plan]');
+      if (b) loadPlan(b.getAttribute('data-plan'));
+    });
+  }
+
+  /* ---------- 快照 ---------- */
+  var snaps = [];
+
+  function snapTime(t){
+    var d = new Date(t), p2 = function(n){ return (n < 10 ? '0' : '') + n; };
+    return (d.getMonth()+1) + '-' + p2(d.getDate()) + ' ' + p2(d.getHours()) + ':' + p2(d.getMinutes());
+  }
+  function loadSnaps(){
+    var d = load(SNAP_KEY);
+    snaps = (Array.isArray(d) ? d : []).filter(function(s){
+      return s && typeof s.t === 'number' && typeof s.adh === 'number' &&
+             typeof s.syn === 'number' && cleanBasket(s.basket).length;
+    }).slice(0, 3);
+  }
+  function saveSnaps(){ store(SNAP_KEY, snaps); }
+
+  function renderSnaps(){
+    var empty = el('snapEmpty'), body = el('snapBody'), list = el('snapList');
+    if (!body) return;
+    var wrap = el('snapTableWrap');
+    if (!snaps.length){
+      body.innerHTML = ''; list.innerHTML = '';
+      if (empty) empty.style.display = 'block';
+      if (wrap) wrap.style.display = 'none';
+      return;
+    }
+    if (empty) empty.style.display = 'none';
+    if (wrap) wrap.style.display = 'block';
+    body.innerHTML = snaps.map(function(sn, i){
+      var r = calc(cleanBasket(sn.basket), sn.adh, sn.syn, sn.epi);
+      return '<tr><td><b>' + (sn.name || ('快照 ' + (i+1))) + '</b><span class="sub">快照 ' + (i+1) + ' · ' + snapTime(sn.t) + (sn.name ? '' : ' · ' + r.n + ' 项') + '</span></td>' +
+        '<td class="num"><b>' + r1(r.ba) + '</b></td>' +
+        '<td class="num">' + r1(r.gain) + ' 年</td>' +
+        '<td class="num">' + moneyTxt(r.cost) + '</td>' +
+        '<td class="num">' + incTxt(r.gain, r.cost) + '</td>' +
+        '<td>' + riskLabel(r.risk) + '</td>' +
+        '<td><button class="pick" type="button" data-act="load" data-i="' + i + '">恢复</button> ' +
+            '<button class="pick" type="button" data-act="del" data-i="' + i + '">删除</button></td></tr>';
+    }).join('');
+    list.innerHTML = snaps.map(function(sn, i){
+      var r = calc(cleanBasket(sn.basket), sn.adh, sn.syn, sn.epi);
+      return '<div class="sc"><div class="h"><b>' + (sn.name || ('快照 ' + (i+1))) + ' · ' + r.n + ' 项</b><span>' + snapTime(sn.t) + '</span></div>' +
+        '<div class="kv"><span>生理年龄 <b>' + r1(r.ba) + '</b></span>' +
+        '<span>回补 <b>' + r1(r.gain) + ' 年</b></span>' +
+        '<span>十年 <b>' + moneyTxt(r.cost) + '</b></span>' +
+        '<span>增量 <b>' + incTxt(r.gain, r.cost) + '</b></span>' +
+        '<span>风险 <b>' + riskLabel(r.risk) + '</b></span></div>' +
+        '<div class="act"><button class="pick" type="button" data-act="load" data-i="' + i + '">恢复</button>' +
+        '<button class="pick" type="button" data-act="del" data-i="' + i + '">删除</button></div></div>';
+    }).join('');
+  }
+
+  if (el('snapPanel')){
+    el('snapPanel').addEventListener('click', function(e){
+      var b = e.target.closest('[data-act]');
+      if (!b) return;
+      var i = parseInt(b.getAttribute('data-i'), 10), sn = snaps[i];
+      if (!sn) return;
+      if (b.getAttribute('data-act') === 'del'){
+        snaps.splice(i, 1); saveSnaps(); renderSnaps();
+        toast('已删除快照 ' + (i+1));
+        return;
+      }
+      state.basket = cleanBasket(sn.basket);
+      state.adh = sn.adh; state.syn = sn.syn;
+      if (typeof sn.epi === 'boolean') state.epi = sn.epi;
+      if (byOrg(sn.organ)) state.organ = sn.organ;
+      if (byMod(sn.mod)) state.mod = sn.mod;
+      syncControls(); renderBasket(); refreshSelection(); refresh();
+      toast('已恢复快照 ' + (i+1) + '，参数一并还原');
+    });
+    el('snapSave').addEventListener('click', function(){
+      if (snaps.length >= 3){ toast('最多 3 个快照，请先删除一个'); return; }
+      var nm = state.basket.length === 1
+        ? (byOrg(state.basket[0].o).name + ' ' + byMod(state.basket[0].m).code + ' 单项')
+        : state.basket.length
+          ? ('以' + byOrg(state.basket[0].o).name + '起 · ' + state.basket.length + ' 项')
+          : '空方案（未干预）';
+      snaps.push({t: Date.now(), name: nm, 
+        basket: state.basket.map(function(it){ return {o:it.o, m:it.m}; }),
+        adh: state.adh, syn: state.syn, epi: state.epi, organ: state.organ, mod: state.mod});
+      saveSnaps(); renderSnaps();
+      toast('已保存快照 ' + snaps.length + '：' + nm + ' · ' + (state.basket.length ? moneyTxt(RES.cost) : '未干预'));
+    });
+  }
+
+  /* ---------- 平台层：快照导入导出 / 本机数据清除 ---------- */
+  function snapPayload(){
+    return {
+      app: 'ORCS', version: 'v3.7', exportedAt: new Date().toISOString(),
+      note: '示例参数，非临床决策依据；快照只存参数组合，导入后按当前模型重算。',
+      state: {organ: state.organ, mod: state.mod, basket: state.basket,
+        adh: state.adh, syn: state.syn, epi: state.epi, budget: state.budget, tol: state.tol},
+      snaps: snaps
+    };
+  }
+  if (el('snapExport')) el('snapExport').addEventListener('click', function(){
+    var txt = JSON.stringify(snapPayload(), null, 2);
+    var blob = new Blob([txt], {type: 'application/json'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'orcs-snapshots-' + new Date().toISOString().slice(0, 10) + '.json';
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 600);
+    toast('已导出 ' + snaps.length + ' 个快照与当前参数');
+  });
+  if (el('snapImportBtn')) el('snapImportBtn').addEventListener('click', function(){ el('snapImport').click(); });
+  if (el('snapImport')) el('snapImport').addEventListener('change', function(e){
+    var f = e.target.files && e.target.files[0]; if (!f) return;
+    var rd = new FileReader();
+    rd.onload = function(){
+      var d = null;
+      try { d = JSON.parse(String(rd.result)); } catch(err){ d = null; }
+      if (!d || typeof d !== 'object' || (!Array.isArray(d.snaps) && !d.state)){
+        toast('文件格式不对：需要本页「导出 .json」生成的文件'); e.target.value = ''; return;
+      }
+      if (!window.confirm('导入会覆盖本机现有快照与当前参数，继续？')){ e.target.value = ''; return; }
+      if (Array.isArray(d.snaps)){
+        snaps = d.snaps.filter(function(sn1){
+          return sn1 && typeof sn1.t === 'number' && typeof sn1.adh === 'number' &&
+                 typeof sn1.syn === 'number' && cleanBasket(sn1.basket).length;
+        }).map(function(sn1){
+          return {t: sn1.t, name: String(sn1.name || '导入快照').slice(0, 24),
+            basket: cleanBasket(sn1.basket).map(function(i){ return {o:i.o, m:i.m}; }),
+            adh: sn1.adh, syn: sn1.syn, epi: sn1.epi, organ: sn1.organ, mod: sn1.mod};
+        }).slice(0, 3);
+        saveSnaps(); renderSnaps();
+      }
+      if (d.state && typeof d.state === 'object'){
+        var st = d.state;
+        if (byOrg(st.organ)) state.organ = st.organ;
+        if (byMod(st.mod)) state.mod = st.mod;
+        if (Array.isArray(st.basket)) state.basket = cleanBasket(st.basket);
+        if (typeof st.adh === 'number') state.adh = Math.max(0.5, Math.min(1, st.adh));
+        if (typeof st.syn === 'number') state.syn = Math.max(0.85, Math.min(1.25, st.syn));
+        if (typeof st.epi === 'boolean') state.epi = st.epi;
+        if (typeof st.budget === 'number') state.budget = Math.max(0, Math.min(600, Math.round(st.budget / 10) * 10));
+        if ([45, 62, 101].indexOf(st.tol) >= 0) state.tol = st.tol;
+        saveState(); syncControls(); renderBasket(); refreshSelection(); refresh();
+      }
+      toast('已导入 ' + snaps.length + ' 个快照' + (d.state ? '与参数' : ''));
+      e.target.value = '';
+    };
+    rd.readAsText(f);
+  });
+  if (el('wipeBtn')) el('wipeBtn').addEventListener('click', function(){
+    if (!window.confirm('将清除本机的参数记忆与全部快照，并回到默认组合。继续？')) return;
+    try { localStorage.removeItem(STATE_KEY); localStorage.removeItem(SNAP_KEY); } catch(e){}
+    toast('已清除，正在回到默认状态');
+    setTimeout(function(){ location.reload(); }, 280);
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-print]'), function(b){
+    b.addEventListener('click', function(){ window.print(); });
+  });
+
+  /* ---------- 方案对比 ---------- */
+  function planKey(list){ return list.map(function(i){ return i.o + i.m; }).join('|'); }
+
+  function renderPlans(){
+    var curKey = planKey(state.basket);
+    planBody.innerHTML = PLANS.map(function(p){
+      var r = calc(p.list, state.adh, state.syn, state.epi);
+      var isCur = planKey(p.list) === curKey;
+      return '<tr' + (isCur ? ' class="is-cur"' : '') + '>' +
+        '<td><span class="pname"><b>' + p.id + ' · ' + p.name + '</b>' +
+          (isCur ? '<span class="pick is-cur">当前</span>'
+                 : '<button class="pick" type="button" data-plan="' + p.id + '">载入</button>') +
+        '</span><span class="sub">' + p.desc + '</span><span class="planfit">' + p.fit + '</span></td>' +
+        '<td>' + r.n + ' 项<span class="sub">' + p.win + '</span></td>' +
+        '<td class="num"><b>' + r1(r.ba) + '</b></td>' +
+        '<td class="num">' + r1(r.gain) + ' 年</td>' +
+        '<td class="num">' + moneyTxt(r.cost) + '</td>' +
+        '<td class="num">' + incTxt(r.gain, r.cost) + '</td>' +
+        '<td>' + riskLabel(r.risk) + '</td>' +
+        '<td>' + evRange(p.list) + '</td>' +
+        '</tr>';
+    }).join('');
+    if (el('planList')){
+      el('planList').innerHTML = PLANS.map(function(p){
+        var r = calc(p.list, state.adh, state.syn, state.epi);
+        var isCur = planKey(p.list) === curKey;
+        return '<div class="pc"><div class="h"><span><b>' + p.id + ' · ' + p.name + '</b>' +
+          '<span class="ds">' + p.desc + ' · ' + p.win + '</span></span>' +
+          (isCur ? '<span class="pick is-cur">当前</span>'
+                 : '<button class="pick" type="button" data-plan="' + p.id + '">载入</button>') +
+        '</div><div class="planfit">' + p.fit + '</div><div class="kv">' +
+          '<span>覆盖 <b>' + r.n + ' 项</b></span>' +
+          '<span>生理年龄 <b>' + r1(r.ba) + ' 岁</b></span>' +
+          '<span>回补 <b>' + r1(r.gain) + ' 年</b></span>' +
+          '<span>十年 <b>' + moneyTxt(r.cost) + '</b></span>' +
+          '<span>增量 <b>' + incTxt(r.gain, r.cost) + '</b></span>' +
+          '<span>风险 <b>' + riskLabel(r.risk) + '</b></span>' +
+          '<span>证据 <b>' + evRange(p.list) + '</b></span>' +
+        '</div></div>';
+      }).join('');
+    }
+  }
+
+  /* ---------- 排序器（约束内按下界排序） ---------- */
+  function tolLabel(v){ return v < 50 ? '低 · <45' : v < 100 ? '中 · <62' : '高 · 不限'; }
+
+  function rankRows(){
+    var o = byOrg(state.organ);
+    var adhLo = Math.max(0.55, state.adh - 0.08);
+    var rows = MODS.map(function(m){
+      var a = rating(o.id, m.id);
+      var gLo = K * o.w * (Math.max(0, a - 6) / 100) * m.rec * 0.95 * adhLo * deficit(o);
+      var tco = tcoOf(m);
+      return {m:m, a:a, gLo:gLo, cost:tco, risk:m.imm,
+              inc: gLo > 0 ? Math.round(tco/gLo) : null,
+              okCost: tco <= state.budget, okRisk: m.imm <= state.tol};
+    });
+    rows.sort(function(x, y){ return y.gLo - x.gLo; });
+    return rows;
+  }
+
+  function renderRanker(){
+    if (!el('rankBody')) return;
+    var rows = rankRows(), best = null, feas = 0;
+    rows.forEach(function(r){
+      if (!r.okCost){ r.v = '超预算'; r.cls = 'v-out'; }
+      else if (!r.okRisk){ r.v = '超风险'; r.cls = 'v-out'; }
+      else {
+        feas++;
+        if (!best){ best = r; r.v = '首选'; r.cls = 'v-go'; }
+        else { r.v = '可替代'; r.cls = 'v-alt'; }
+      }
+    });
+    el('rankBody').innerHTML = rows.map(function(r){
+      return '<tr' + (best === r ? ' class="is-cur"' : '') + '>' +
+        '<td><b>' + r.m.code + ' ' + r.m.name + '</b><span class="sub">' + r.m.mech + '</span></td>' +
+        '<td class="num">' + r.a + '</td>' +
+        '<td class="num"><b>' + r1(r.gLo) + '</b> 年</td>' +
+        '<td class="num">' + (r.inc ? r.inc.toLocaleString('zh-CN') + ' 万元/年' : '—') + '</td>' +
+        '<td class="num">' + r.cost + ' 万元<span class="sub">10 年 · 免疫 ' + r.risk + ' / 100</span></td>' +
+        '<td><span class="verdict ' + r.cls + '">' + r.v + '</span></td>' +
+        '</tr>';
+    }).join('');
+    el('rankList').innerHTML = rows.map(function(r){
+      return '<div class="row' + (best === r ? ' cur' : '') + '">' +
+        '<div class="top"><span class="nm">' + r.m.code + ' ' + r.m.name + '</span>' +
+        '<span class="verdict ' + r.cls + '">' + r.v + '</span></div>' +
+        '<div class="mt">' + r.m.mech + '</div>' +
+        '<div class="kv"><span>适配度 <b>' + r.a + '</b></span>' +
+        '<span>保守增益 <b>' + r1(r.gLo) + ' 年</b></span>' +
+        '<span>增量成本 <b>' + (r.inc ? r.inc.toLocaleString('zh-CN') + ' 万元/年' : '—') + '</b></span>' +
+        '<span>十年 <b>' + r.cost + ' 万元</b></span>' +
+        '<span>免疫 <b>' + r.risk + '</b> / 100</span></div>' +
+        '</div>';
+    }).join('');
+    el('rkSum').innerHTML = '当前器官为 <b>' + byOrg(state.organ).name + '</b>；预算 ' + state.budget +
+      ' 万元（10 年总成本）、风险容忍 ' + tolLabel(state.tol) + ' 下可行 <b>' + feas + ' / 6</b> 条。' +
+      (best ? '首选 <b>' + best.m.code + '</b>：保守 +' + r1(best.gLo) + ' 年，十年 ' + best.cost +
+              ' 万元（增量成本 ' + (best.inc ? best.inc.toLocaleString('zh-CN') : '—') + ' 万元/年），免疫负荷 ' + best.risk + ' / 100。'
+            : ' 没有路径同时满足预算与风险约束，需放宽其中一项。');
+  }
+
+  /* ---------- 汇总 ---------- */
+  function refresh(){
+    RES = calc(state.basket, state.adh, state.syn, state.epi);
+    RES.band = band(RES, state.basket, state.adh, state.syn, state.epi);
+    updateReadout();
+    updateFormula();
+    renderComp();
+    renderSens();
+    updateTimeline();
+    renderVerdict();
+    fillPrintHead();
+    updateChart();
+    renderPlans();
+    renderRanker();
+    var w = el('synWarn');
+    if (w){
+      var show = RES.n > 1 && RES.risk >= 62;
+      w.classList.toggle('is-on', show);
+      if (show) el('synWarnV').textContent = RES.risk;
+    }
+    saveState();
+  }
+  function refreshSelection(){
+    renderTarget();
+    renderMods();
+    renderSingle();
+    updateRadar();
+    renderRanker();
+    syncOrganUI();
+    saveState();
+  }
+
+  /* ---------- 交互 ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.bus-row'), function(row){
+    row.addEventListener('click', function(){
+      state.organ = row.getAttribute('data-organ');
+      syncOrganUI();
+      refreshSelection();
+      var o = byOrg(state.organ);
+      toast('已载入 ' + o.name + '，功能储备 ' + o.F + '%');
+      if (window.matchMedia('(max-width: 979px)').matches){
+        el('simSection').scrollIntoView({behavior:'smooth', block:'start'});
+      }
+    });
+  });
+
+  modsEl.addEventListener('click', function(e){
+    var b = e.target.closest('[data-mod]');
+    if (!b) return;
+    state.mod = b.getAttribute('data-mod');
+    refreshSelection();
+  });
+
+  el('addBtn').addEventListener('click', function(){
+    var exists = state.basket.some(function(i){ return i.o === state.organ && i.m === state.mod; });
+    if (exists){ toast('该组合已在方案中'); return; }
+    state.basket.push({o:state.organ, m:state.mod});
+    renderBasket();
+    refresh();
+    toast('已加入 ' + byOrg(state.organ).name + ' · ' + byMod(state.mod).name);
+  });
+
+  el('focusBtn').addEventListener('click', function(){
+    state.basket = [{o:state.organ, m:state.mod}];
+    renderBasket(); refresh();
+    toast('方案已切换为单项推演');
+  });
+
+  el('resetBtn').addEventListener('click', function(){
+    state.basket = PRESET_B.slice();
+    renderBasket(); refresh();
+    toast('已恢复推荐组合');
+  });
+
+  el('clearBtn').addEventListener('click', function(){
+    state.basket = [];
+    renderBasket(); refresh();
+    toast('组合已清空，回到未干预路径');
+  });
+
+  basketEl.addEventListener('click', function(e){
+    var b = e.target.closest('.x');
+    if (!b) return;
+    var i = parseInt(b.getAttribute('data-i'), 10), it = state.basket[i];
+    state.basket.splice(i, 1);
+    renderBasket(); refresh();
+    if (it) toast('已移除 ' + byOrg(it.o).name + ' · ' + byMod(it.m).code);
+  });
+
+  el('adh').addEventListener('input', function(){
+    state.adh = parseFloat(this.value);
+    el('adhV').textContent = Math.round(state.adh*100) + '%';
+    renderSingle(); refresh();
+  });
+
+  el('syn').addEventListener('input', function(){
+    state.syn = parseFloat(this.value);
+    el('synV').textContent = state.syn.toFixed(2);
+    renderSingle(); refresh();
+  });
+
+  if (el('synReset')){
+    el('synReset').addEventListener('click', function(){
+      state.syn = 0.95;
+      el('syn').value = '0.95';
+      el('synV').textContent = '0.95';
+      refresh();
+      toast('已按 0.95 保守协同重算，可对照读数变化');
+    });
+  }
+
+  el('epi').addEventListener('change', function(){
+    state.epi = this.checked;
+    refresh();
+    toast(state.epi ? '已纳入 D 级重编程增益' : '已剔除实验性增益');
+  });
+
+  el('rkBudget').addEventListener('input', function(){
+    state.budget = parseInt(this.value, 10);
+    el('rkBudgetV').textContent = state.budget + ' 万元';
+    renderRanker(); saveState();
+  });
+
+  el('rkTol').addEventListener('click', function(e){
+    var b = e.target.closest('[data-tol]');
+    if (!b) return;
+    state.tol = parseInt(b.getAttribute('data-tol'), 10);
+    el('rkTolV').textContent = tolLabel(state.tol);
+    Array.prototype.forEach.call(this.querySelectorAll('button'), function(x){
+      x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+    });
+    renderRanker(); saveState();
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-goto]'), function(b){
+    b.addEventListener('click', function(){
+      var t = el(this.getAttribute('data-goto'));
+      if (!t) return;
+      t.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+
+  /* ---------- 平台层：运行状态与图表兜底 ---------- */
+  function setChip(id, txt, ok){
+    var n = el(id); if (!n) return;
+    n.textContent = txt;
+    n.classList.toggle('ok', ok === true);
+    n.classList.toggle('bad', ok === false);
+  }
+  function markRuntime(){
+    setChip('sysChart', window.echarts ? '图表库 · 已加载' : '图表库 · 降级运行', !!window.echarts);
+    var st = true;
+    try { localStorage.setItem('orcs.probe', '1'); localStorage.removeItem('orcs.probe'); } catch(e){ st = false; }
+    setChip('sysStore', st ? '本机存储 · 可用' : '本机存储 · 受限', st);
+    if (!st) toast('本机存储不可用：快照与参数记忆本次不会保留');
+  }
+  function chartFallback(on){
+    var fb = el('radarFb');
+    if (on){
+      if (fb) fb.style.display = 'block';
+      radarEl.style.display = 'none';
+      trajEl.innerHTML = '<div data-fb="1" style="padding:26px 16px;font-size:12px;color:#7B9099">图表库未加载，轨迹结论见 05 章方案对比表。</div>';
+    } else {
+      if (fb) fb.style.display = 'none';
+      radarEl.style.display = '';
+      if (trajEl.querySelector('[data-fb]')) trajEl.innerHTML = '';
+    }
+  }
+  function initCharts(){
+    if (!window.echarts) return false;
+    chartFallback(false);
+    radarChart = window.echarts.init(radarEl);
+    trajChart = window.echarts.init(trajEl);
+    updateRadar(); updateChart();
+    return true;
+  }
+  function loadEchartsFallback(){
+    setChip('sysChart', '图表库 · 兜底加载中', null);
+    var sc = document.createElement('script');
+    sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.1/echarts.min.js';
+    sc.onload = function(){ if (initCharts()){ markRuntime(); toast('主源不可用，已切换到备用图表源'); } };
+    sc.onerror = function(){ setChip('sysChart', '图表库 · 未加载', false); };
+    document.head.appendChild(sc);
+  }
+
+  var rsz;
+  window.addEventListener('resize', function(){
+    clearTimeout(rsz);
+    rsz = setTimeout(function(){
+      if (radarChart) radarChart.resize();
+      if (trajChart) trajChart.resize();
+    }, 140);
+  });
+
+  /* ---------- 启动 ---------- */
+  function boot(){
+    var restored = restoreState();
+    loadSnaps(); syncControls(); renderSnaps();
+    renderBasket();
+    refreshSelection();
+    refresh();
+    initNav();
+    if (restored) toast('已恢复上次的组合与参数');
+    if (!initCharts()){
+      chartFallback(true);
+      if (window.__ecFail) loadEchartsFallback();
+    }
+    markRuntime();
+  }
+
+  if (document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+})();
+</script>
+</body>
+</html>

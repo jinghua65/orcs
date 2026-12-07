@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ORCS · 上架物料包 v1.2</title>
+<meta name="description" content="ORCS 器官替代推演台的上架物料包：路径判定、名称与定位、商店文案、视觉资产、隐私与免责、审核问答、发布清单、版本回滚。">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ORCS 上架物料包 v1.2 · 路径、文案、视觉、合规与清单">
+<meta property="og:description" content="三条发布路径的准入条件、六段可复制文案、9 件视觉资产、隐私八条与数据安全表单、8 条审核问答、14 项发布清单、7 天观察指标。">
+<meta property="og:image" content="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HRVNbnrwvoo9h0xYdsXchaJ9nGe">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+:root{
+  --bg:#EDF1F2; --bg2:#E3EAEC; --surface:#FBFCFC; --surface2:#F4F8F8;
+  --ink:#0B1A20; --ink2:#45606A; --ink3:#7B9099;
+  --line:#C9D7DA; --line2:#DFE8EA;
+  --accent:#0A6A72; --accent-deep:#07484E; --accent-soft:#DAE9EA;
+  --alert:#A2402A; --alert-soft:#F2E2DC;
+  --serif:"Noto Serif SC","Songti SC",serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --maxw:1140px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:400;font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--line)}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(251,252,252,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.tbin{display:flex;align-items:center;gap:12px;height:58px}
+.brand{display:flex;align-items:center;gap:9px;font-size:14px;letter-spacing:.02em}
+.brand svg{width:22px;height:22px;flex:none}
+.brand b{font-weight:500}
+.brand em{font-style:normal;color:var(--ink3);font-size:12px;letter-spacing:.06em}
+.tbright{margin-left:auto;display:flex;gap:16px;font-size:12px;color:var(--ink2)}
+.tbright span{display:flex;align-items:center;gap:6px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block}
+.chnav{position:sticky;top:58px;z-index:19;background:var(--bg2);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.chnav::-webkit-scrollbar{height:0}
+.chin{display:flex;gap:2px;max-width:var(--maxw);margin:0 auto;padding:0 28px;white-space:nowrap}
+.chin a{display:block;padding:9px 11px;font-size:12.5px;color:var(--ink2);border:0;border-bottom:2px solid transparent}
+.chin a:hover{color:var(--accent)}
+.chin a.on{color:var(--accent);border-bottom-color:var(--accent);font-weight:500}
+
+/* hero */
+.hero{padding-top:52px;padding-bottom:40px}
+.kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);margin-bottom:16px}
+h1{font-family:var(--serif);font-weight:700;font-size:44px;line-height:1.3;letter-spacing:-.01em;margin:0 0 18px}
+h1 i{font-style:normal;color:var(--accent)}
+.lead{max-width:62ch;color:var(--ink2);font-size:16.5px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;padding:4px 10px;border:1px solid var(--line);background:var(--surface);color:var(--ink2);white-space:nowrap}
+.chip.ok{background:var(--accent-soft);border-color:#B9D6D8;color:var(--accent-deep)}
+.chip.bad{background:var(--alert-soft);border-color:#E2C4BA;color:var(--alert)}
+.chip.mute{color:var(--ink3)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:36px}
+.kpi{background:var(--surface);padding:18px 20px 16px}
+.kpi .n{font-family:var(--serif);font-size:30px;line-height:1.2;font-weight:600}
+.kpi .n small{font-size:14px;font-weight:400;color:var(--ink2);margin-left:4px}
+.kpi .t{font-size:12px;color:var(--ink3);margin-top:4px;letter-spacing:.06em}
+
+/* section */
+.sec{padding-top:46px;padding-bottom:8px;border-top:1px solid var(--line)}
+.sec h2{font-family:var(--serif);font-size:27px;font-weight:700;margin:0 0 6px;display:flex;gap:14px;align-items:baseline;letter-spacing:-.01em}
+.sec h2 b{font-family:var(--sans);font-size:12px;font-weight:500;color:var(--accent);letter-spacing:.1em;padding-top:2px}
+.sub{color:var(--ink2);font-size:14.5px;max-width:74ch;margin:0 0 26px}
+h3{font-family:var(--serif);font-size:19px;font-weight:600;margin:34px 0 10px;letter-spacing:.01em}
+h3 span{font-family:var(--sans);font-size:12px;color:var(--ink3);font-weight:400;margin-left:10px;letter-spacing:.04em}
+
+/* tables */
+.tw{border-top:1px solid var(--ink3);margin:14px 0 6px;font-size:14px}
+.hrow{display:grid;grid-template-columns:var(--cols);gap:0}
+.tw .row,.tw .hrow{display:grid;grid-template-columns:var(--cols)}
+.tw .row{border-bottom:1px solid var(--line2);background:var(--surface)}
+.tw .hrow{background:transparent;border-bottom:1px solid var(--line)}
+.tw .hrow span{font-size:11.5px;letter-spacing:.1em;color:var(--ink3);padding:8px 12px;text-transform:uppercase}
+.tw .cell{padding:13px 12px;border-left:1px solid var(--line2);min-width:0}
+.tw .cell:first-child{border-left:0}
+.tw .cell .k{display:none}
+.tw .cell b{font-weight:500}
+.tw .cell .sm{display:block;font-size:12px;color:var(--ink3);margin-top:2px}
+.tw .cell.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;color:var(--ink2)}
+.twfoot{font-size:12.5px;color:var(--ink3);margin:10px 0 0}
+.fn{display:block;font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--ink3);margin-top:3px;word-break:break-all;line-height:1.4}
+
+/* callout */
+.note{border-left:3px solid var(--accent);background:var(--surface2);padding:16px 20px;margin:22px 0;font-size:14.5px;color:var(--ink2)}
+.note strong{color:var(--ink);font-weight:500}
+.warnbox{border:1px solid #E2C4BA;background:var(--alert-soft);padding:16px 20px;font-size:14px;color:#6E2A1B}
+.warnbox b{color:var(--alert)}
+
+/* gaps */
+.gaps{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:18px}
+.gap{background:var(--surface);padding:18px 20px}
+.gap .g1{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.gap .gt{font-weight:500;font-size:15px}
+.gap p{margin:8px 0 0;font-size:13.5px;color:var(--ink2)}
+
+/* copy blocks */
+.copyblk{background:var(--surface);border:1px solid var(--line);margin:14px 0 22px}
+.copyhd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 16px;border-bottom:1px solid var(--line2);background:var(--surface2)}
+.copyhd span{font-size:12px;letter-spacing:.08em;color:var(--ink2)}
+.copyhd .n{color:var(--ink3);font-size:11.5px;letter-spacing:.02em}
+.cbtn{font:inherit;font-size:12px;padding:4px 12px;border:1px solid var(--line);background:var(--surface);color:var(--accent);cursor:pointer;white-space:nowrap}
+.cbtn:hover{background:var(--accent-soft);border-color:#B9D6D8}
+.cbtn.ok{color:var(--accent-deep);background:var(--accent-soft)}
+.body{padding:15px 18px 17px;border-left:3px solid var(--accent-soft)}
+.body .ln{font-size:11.5px;color:var(--ink3);font-variant-numeric:tabular-nums;line-height:2.05}
+.body .tx{font-size:14.5px;line-height:2.05;color:var(--ink);white-space:pre-wrap;word-break:break-word}
+.body .tx .h{display:block;font-weight:500;color:var(--accent-deep);margin:14px 0 3px}
+.body .tx .h:first-child{margin-top:0}
+
+/* shots */
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+figure{margin:0;background:var(--surface);border:1px solid var(--line)}
+figure .im{border-bottom:1px solid var(--line2);background:var(--bg2)}
+figure figcaption{padding:11px 14px;font-size:12.5px;color:var(--ink2);display:flex;justify-content:space-between;gap:10px}
+figure figcaption b{font-weight:500;color:var(--ink)}
+figure figcaption em{font-style:normal;color:var(--ink3);font-family:ui-monospace,Menlo,monospace;font-size:11.5px;white-space:nowrap}
+.assets{display:grid;grid-template-columns:1.55fr 1fr;gap:18px;margin-top:18px}
+  .shop{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:16px}
+  .shop figure{margin:0}
+  .shop .im{padding:0;background:var(--bg);border:1px solid var(--line)}
+  .shop img{width:100%;display:block}
+  .shop figcaption{font-size:11.5px;padding:6px 1px 0;line-height:1.5}
+  @media(max-width:760px){.shop{grid-template-columns:repeat(3,1fr)}}
+.mobrow{display:grid;grid-template-columns:236px 1fr;gap:26px;align-items:center;margin-top:18px;padding:20px;background:var(--surface);border:1px solid var(--line)}
+.mobrow .ph{background:var(--bg2);padding:12px;display:flex;justify-content:center}
+.mobrow .ph img{width:212px;border:1px solid var(--line2)}
+.mobtx .k{font-size:11.5px;letter-spacing:.12em;color:var(--ink3)}
+.mobtx h4{font-family:var(--serif);font-size:18px;font-weight:600;margin:6px 0 8px}
+.mobtx p{font-size:14px;color:var(--ink2);margin:0 0 8px;max-width:60ch}
+.mobtx .mnote{font-size:12.5px;color:var(--ink3);border-left:2px solid var(--accent-soft);padding-left:10px}
+.band{margin-top:18px}
+.band img{width:100%}
+.band.fg{max-width:1024px}
+.band.fg .im{padding:0}
+.band.fg img{width:100%}
+.ispec{display:flex;flex-wrap:wrap;gap:10px;padding:0 14px 13px;font-size:11.5px;color:var(--ink3);font-family:ui-monospace,Menlo,monospace}
+figure.mob .im{display:flex;justify-content:center;padding:19px 0;background:var(--bg2)}
+figure.mob img{width:auto;max-height:442px}
+
+/* checklist */
+.chk{background:var(--surface);border:1px solid var(--line);margin-top:18px}
+.chkhead{padding:14px 18px;border-bottom:1px solid var(--line2);display:flex;align-items:center;gap:16px}
+.bar{flex:1;height:3px;background:var(--bg2);position:relative}
+.bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--accent);transition:width .18s}
+.chkhead .num{font-size:13px;color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.chklist{padding:6px 18px 14px}
+.ck{display:grid;grid-template-columns:26px 26px 1fr;align-items:start;gap:10px;padding:12px 0;border-bottom:1px dashed var(--line2)}
+.ck:last-child{border-bottom:0}
+.ck .i{font-size:11.5px;color:var(--ink3);font-variant-numeric:tabular-nums;padding-top:2px}
+.ck input{appearance:none;width:17px;height:17px;margin:3px 0 0;border:1px solid var(--line);background:var(--bg);cursor:pointer;position:relative}
+.ck input:checked{background:var(--accent);border-color:var(--accent)}
+.ck input:checked::after{content:"";position:absolute;left:5px;top:1px;width:5px;height:9px;border:solid #FBFCFC;border-width:0 2px 2px 0;transform:rotate(40deg)}
+.ck label{cursor:pointer}
+.ck label b{font-weight:500;font-size:14.5px}
+.ck label .d{display:block;font-size:12.5px;color:var(--ink3);margin-top:2px}
+.chk input:checked + span b,.ck input:checked ~ label b{color:var(--ink3);text-decoration:line-through}
+.chkfoot{padding:10px 18px;border-top:1px solid var(--line2);font-size:12px;color:var(--ink3);display:flex;justify-content:space-between;gap:10px}
+.lnk{font:inherit;font-size:12px;background:none;border:0;color:var(--ink3);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.lnk:hover{color:var(--alert)}
+
+/* qa */
+details{border-bottom:1px solid var(--line2);background:var(--surface)}
+details summary{cursor:pointer;padding:15px 18px;font-size:14.5px;font-weight:500;display:flex;gap:12px;align-items:baseline;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary .qn{font-family:var(--serif);font-size:13px;color:var(--accent);min-width:22px}
+details summary::after{content:"展开";margin-left:auto;font-size:11.5px;color:var(--ink3);font-weight:400}
+details[open] summary::after{content:"收起"}
+details .ans{padding:0 18px 18px 52px;font-size:14px;color:var(--ink2)}
+details .ans p{margin:0 0 8px}
+details .ans .say{color:var(--ink);background:var(--surface2);border-left:2px solid var(--accent-soft);padding:8px 12px;margin:10px 0}
+
+/* steps + footer */
+ol.steps{margin:14px 0 0;padding-left:0;list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line2);font-size:14px;color:var(--ink2)}
+ol.steps li::before{content:counter(s,decimal-leading-zero);font-family:var(--serif);font-size:13px;color:var(--accent);padding-top:1px}
+ol.steps b{color:var(--ink);font-weight:500}
+ol.steps span{display:block;min-width:0}
+.pfoot{border-top:1px solid var(--line);margin-top:46px;padding-top:26px;padding-bottom:40px;font-size:12px;color:var(--ink3);display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between}
+.pfoot .st{display:flex;gap:14px;flex-wrap:wrap}
+.pfoot .st span{display:flex;align-items:center;gap:5px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:820px){
+  h1{font-size:31px}
+  .kpis{grid-template-columns:1fr}
+  .gaps,.shots,.assets,.mobrow{grid-template-columns:1fr}
+  .mobrow .ph img{width:180px}
+  .tbright{display:none}
+  .tw .hrow{display:none}
+  .tw .row{grid-template-columns:1fr;border-bottom:1px solid var(--line)}
+  .tw .cell{border-left:0;padding:10px 12px 12px}
+  .tw .cell .k{display:block;font-size:11px;letter-spacing:.1em;color:var(--ink3);margin-bottom:2px}
+  .body .tx{font-size:14px}
+  details .ans{padding-left:18px}
+}
+@media print{
+  .topbar,.chnav,.cbtn,.chkhead .bar,.lnk,.pfoot{display:none}
+  body{background:#fff}
+  .sec{break-inside:avoid-page}
+  details{display:block}
+  details .ans{display:block!important}
+  details summary::after{content:""}
+  .band,figure{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap tbin">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#0A6A72"/><path d="M4.5 19V5M4.5 12h6.5a3.5 3.5 0 0 1 7-3.5" fill="none" stroke="#EDF1F2" stroke-width="2"/></svg>
+      <b>ORCS 上架物料包</b><em>v1.2</em>
+    </div>
+    <div class="tbright">
+      <span><i class="dot"></i>全部在本地生成</span>
+      <span>档案 SUB-0117 / D4</span>
+      <span>示例参数 · 非医疗器械</span>
+    </div>
+  </div>
+</div>
+
+<nav class="chnav" aria-label="章节目录">
+  <div class="chin">
+    <a href="#s0" class="on">00 路径判定</a>
+    <a href="#s1">01 名称与定位</a>
+    <a href="#s2">02 商店文案</a>
+    <a href="#s3">03 视觉资产</a>
+    <a href="#s4">04 隐私与免责</a>
+    <a href="#s5">05 审核问答</a>
+    <a href="#s6">06 发布清单</a>
+    <a href="#s7">07 版本与回滚</a>
+  </div>
+</nav>
+
+<header class="wrap hero">
+  <div class="kicker">Launch Kit · 对外发布用物料</div>
+  <h1>把一份能算的东西，<br>包装成<i>别人敢用</i>的东西</h1>
+  <p class="lead">推演台已经能算出结果，但「能算」和「能上」是两件事。这份物料包里没有一句承诺效果的文案：它给的是名称、说法、图、合规条款、审核口径，以及一份诚实的缺口清单——哪些今天就能发，哪些必须等资质。</p>
+  <div class="meta">
+    <span class="chip ok">物料 8 件已就位</span>
+    <span class="chip">缺口 4 项待补</span>
+    <span class="chip mute">文案可直接复制</span>
+    <span class="chip mute">14 项清单可勾选</span>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><div class="n">3<small>条路径</small></div><div class="t">私链 / 内网 / 商店</div></div>
+    <div class="kpi"><div class="n"><span id="kchars">—</span><small>字</small></div><div class="t">可复制的商店双描述</div></div>
+    <div class="kpi"><div class="n">0<small>句</small></div><div class="t">效果承诺类表述</div></div>
+  </div>
+</header>
+
+<!-- ===== 00 路径判定 ===== -->
+<section class="sec wrap" id="s0">
+  <h2><b>00</b>先定身份，再写物料</h2>
+  <p class="sub">上架不是一件物料，而是一条路径。三条路径的准入条件完全不同；没选定路径就先写商店文案，等于先印名片、后决定开不开公司。下表把三条路摊开，只回答一个问题：现在能不能上。</p>
+
+  <div class="tw" style="--cols:1.1fr 1fr 1.35fr .85fr 1fr">
+    <div class="hrow"><span>路径</span><span>谁能打开</span><span>需要什么</span><span>时间 / 成本</span><span>现在能否上</span></div>
+    <div class="row">
+      <div class="cell"><span class="k">路径</span><b>A · 豆包私链演示</b><span class="sm">单文件网页</span></div>
+      <div class="cell"><span class="k">谁能打开</span>创建者与被授权的个别人</div>
+      <div class="cell"><span class="k">需要什么</span>一次发布；不需备案、不需主体资质</div>
+      <div class="cell"><span class="k">时间 / 成本</span>半天 · 0 元</div>
+      <div class="cell"><span class="k">现在能否上</span><span class="chip ok">能 · 今天</span></div>
+    </div>
+    <div class="row">
+      <div class="cell"><span class="k">路径</span><b>B · 单位内网门户</b><span class="sm">静态托管</span></div>
+      <div class="cell"><span class="k">谁能打开</span>内网用户（评审、同事、上级）</div>
+      <div class="cell"><span class="k">需要什么</span>一台静态服务器、一个目录、一次版本归档</div>
+      <div class="cell"><span class="k">时间 / 成本</span>1–2 天 · 用既有服务器</div>
+      <div class="cell"><span class="k">现在能否上</span><span class="chip ok">有服务器即可</span></div>
+    </div>
+    <div class="row">
+      <div class="cell"><span class="k">路径</span><b>C · 应用商店 / 小程序</b><span class="sm">面向公众</span></div>
+      <div class="cell"><span class="k">谁能打开</span>任何下载安装的人</div>
+      <div class="cell"><span class="k">需要什么</span>企业主体、软著、可访问的隐私政策 URL、类目资质；涉医疗宣称还需器械资质</div>
+      <div class="cell"><span class="k">时间 / 成本</span>3–6 个月 · 软著 30–60 工作日</div>
+      <div class="cell"><span class="k">现在能否上</span><span class="chip bad">不具备</span></div>
+    </div>
+  </div>
+
+  <p class="twfoot">判定依据是「受众拿它做什么」，不是「你想让它看起来多正式」。</p>
+
+</section>
+
+<!-- ===== 01 名称与定位 ===== -->
+<section class="sec wrap" id="s1">
+  <h2><b>01</b>名称与定位</h2>
+  <p class="sub">名称决定第一眼的类目判断：叫「逆龄系统」，审核员先想到保健品；叫「推演台」，先想到工具。定位句只做一件事——把“它算什么”说清，把“它不做什么”说死。</p>
+
+  <div class="tw" style="--cols:.9fr 1.6fr 1.4fr">
+    <div class="hrow"><span>字段</span><span>建议值</span><span>备注</span></div>
+    <div class="row">
+      <div class="cell"><span class="k">字段</span>产品名</div>
+      <div class="cell"><span class="k">建议值</span><b>ORCS 器官替代推演台</b></div>
+      <div class="cell"><span class="k">备注</span>对外主用。短、可记、不带效果暗示</div>
+    </div>
+    <div class="row">
+      <div class="cell"><span class="k">字段</span>全称</div>
+      <div class="cell"><span class="k">建议值</span>器官替代与功能补偿推演系统</div>
+      <div class="cell"><span class="k">备注</span>文档、评审、软著说明书用</div>
+    </div>
+    <div class="row">
+      <div class="cell"><span class="k">字段</span>英文名</div>
+      <div class="cell"><span class="k">建议值</span>Organ Replacement Compensation Simulator</div>
+      <div class="cell"><span class="k">备注</span>缩写即 ORCS，与产品名同源</div>
+    </div>
+    <div class="row">
+      <div class="cell"><span class="k">字段</span>档案号</div>
+      <div class="cell"><span class="k">建议值</span>SUB-0117 / D4</div>
+      <div class="cell"><span class="k">备注</span>写进页脚与截图角标，便于溯源</div>
+    </div>
+    <div class="row">
+      <div class="cell"><span class="k">字段</span>一句话</div>
+      <div class="cell"><span class="k">建议值</span>把“换哪些器官、按什么顺序换、能恢复多少功能、十年要花多少钱”拆成可调参数与区间，在本地一次算清。</div>
+      <div class="cell"><span class="k">备注</span>回答“是什么”，不回答“有多好”</div>
+    </div>
+  </div>
+
+  <h3>上架前的三项初筛<span>不做完不要定名</span></h3>
+  <div class="tw" style="--cols:1fr 2fr .9fr">
+    <div class="hrow"><span>检查</span><span>怎么做</span><span>结论</span></div>
+    <div class="row"><div class="cell"><span class="k">检查</span><b>商标初筛</b></div><div class="cell"><span class="k">怎么做</span>在第 9 类（软件）与第 44 类（医疗）检索「ORCS」与中文名；只做初筛，不构成法律意见</div><div class="cell"><span class="k">结论</span><span class="chip">待办</span></div></div>
+    <div class="row"><div class="cell"><span class="k">检查</span><b>商店同名</b></div><div class="cell"><span class="k">怎么做</span>在目标商店搜「ORCS」「器官替代」，确认同类目无同名产品</div><div class="cell"><span class="k">结论</span><span class="chip">待办</span></div></div>
+    <div class="row"><div class="cell"><span class="k">检查</span><b>缩写歧义</b></div><div class="cell"><span class="k">怎么做</span>ORCS 在通信领域另有含义，对外文案首次出现时先写全称再给缩写</div><div class="cell"><span class="k">结论</span><span class="chip ok">已处理</span></div></div>
+  </div>
+  <p class="twfoot">三项都便宜且能提前做；等商店驳回再改名，成本是重做全部物料。</p>
+
+  <h3>三个「不是」<span>写在首屏，也写进每份文案</span></h3>
+  <div class="tw" style="--cols:1fr 1.9fr">
+    <div class="hrow"><span>表述</span><span>为什么必须写</span></div>
+    <div class="row"><div class="cell"><span class="k">表述</span><b>不是诊断工具</b></div><div class="cell"><span class="k">为什么必须写</span>输入是示例参数，输出是模型区间，不针对任何具体的人</div></div>
+    <div class="row"><div class="cell"><span class="k">表述</span><b>不是治疗方案</b></div><div class="cell"><span class="k">为什么必须写</span>它排的是“先做哪一项”，不排“该不该做”，后者属于临床与伦理</div></div>
+    <div class="row"><div class="cell"><span class="k">表述</span><b>不是医疗器械</b></div><div class="cell"><span class="k">为什么必须写</span>没有注册、没有临床验证、没有质量体系，一旦被当成器械就是合规事故</div></div>
+  </div>
+
+  <h3>禁用词与替代表述<span>照这张表改，改完再发</span></h3>
+  <div class="tw" style="--cols:1fr 1.7fr 1.5fr">
+    <div class="hrow"><span>禁用</span><span>为什么</span><span>改成</span></div>
+    <div class="row"><div class="cell"><span class="k">禁用</span><b>返老还童</b></div><div class="cell"><span class="k">为什么</span>承诺一个模型给不出的效果，直接构成虚假宣传</div><div class="cell"><span class="k">改成</span>回补（模型估算的功能恢复量）</div></div>
+    <div class="row"><div class="cell"><span class="k">禁用</span><b>逆转衰老</b></div><div class="cell"><span class="k">为什么</span>暗示生物学年龄可被改写，超出证据</div><div class="cell"><span class="k">改成</span>功能合成指标下降</div></div>
+    <div class="row"><div class="cell"><span class="k">禁用</span><b>延寿</b></div><div class="cell"><span class="k">为什么</span>本模型不含死亡风险，推不出寿命</div><div class="cell"><span class="k">改成</span>十年成本与风险敞口</div></div>
+    <div class="row"><div class="cell"><span class="k">禁用</span><b>疗效 / 有效</b></div><div class="cell"><span class="k">为什么</span>属器械或药品宣称用语</div><div class="cell"><span class="k">改成</span>参数输出的方向与区间</div></div>
+    <div class="row"><div class="cell"><span class="k">禁用</span><b>治愈</b></div><div class="cell"><span class="k">为什么</span>替代不是治愈，且并发症不在模型内</div><div class="cell"><span class="k">改成</span>不适用（删除该句）</div></div>
+    <div class="row"><div class="cell"><span class="k">禁用</span><b>可替代医生</b></div><div class="cell"><span class="k">为什么</span>越界，且会引发专业群体抵制</div><div class="cell"><span class="k">改成</span>沟通与推演辅助</div></div>
+  </div>
+</section>
+
+<!-- ===== 02 商店文案 ===== -->
+<section class="sec wrap" id="s2">
+  <h2><b>02</b>商店文案</h2>
+  <p class="sub">六个字段，全部可直接复制。口径先说清：App Store 的副标题按「字符」计、Google Play 的短描述按「字符」计、国内商店按「汉字」计——三个平台上限不同，别拿一套文案硬套。原则只描述输入、方法与边界，不描述结果好坏；凡是数字都标「示例参数」。</p>
+
+  <div class="tw" style="--cols:1fr 1.25fr .95fr 1.1fr">
+    <div class="hrow"><span>字段</span><span>平台</span><span>上限</span><span>本包版本</span></div>
+    <div class="row"><div class="cell"><span class="k">字段</span><b>副标题</b></div><div class="cell"><span class="k">平台</span>App Store</div><div class="cell"><span class="k">上限</span>30 字符</div><div class="cell"><span class="k">本包版本</span>13 字符</div></div>
+    <div class="row"><div class="cell"><span class="k">字段</span><b>短描述</b></div><div class="cell"><span class="k">平台</span>Google Play</div><div class="cell"><span class="k">上限</span>80 字符</div><div class="cell"><span class="k">本包版本</span>78 字符</div></div>
+    <div class="row"><div class="cell"><span class="k">字段</span><b>简介</b></div><div class="cell"><span class="k">平台</span>国内商店</div><div class="cell"><span class="k">上限</span>80–100 字</div><div class="cell"><span class="k">本包版本</span>78 字（与短描述同文）</div></div>
+    <div class="row"><div class="cell"><span class="k">字段</span><b>长描述</b></div><div class="cell"><span class="k">平台</span>通用</div><div class="cell"><span class="k">上限</span>无硬限</div><div class="cell"><span class="k">本包版本</span>310 字</div></div>
+    <div class="row"><div class="cell"><span class="k">字段</span><b>关键词</b></div><div class="cell"><span class="k">平台</span>App Store</div><div class="cell"><span class="k">上限</span>100 字符</div><div class="cell"><span class="k">本包版本</span>34 字符</div></div>
+    <div class="row"><div class="cell"><span class="k">字段</span><b>更新说明</b></div><div class="cell"><span class="k">平台</span>通用</div><div class="cell"><span class="k">上限</span>无硬限</div><div class="cell"><span class="k">本包版本</span>81 字</div></div>
+  </div>
+  <p class="twfoot">字符≠字节：中文在 UTF-8 下 3 字节，按「字符」计的字段不要按字节估算；App Store 关键词不重复标题与副标题已含的词，用半角逗号最省字符。</p>
+
+  <div class="copyblk">
+    <div class="copyhd"><span>副标题 · 上限 30 字符（现 13）</span><span class="n" data-count="#d0">—</span><button class="cbtn" data-copy="#d0">复制</button></div>
+    <div class="body"><div class="tx" id="d0">把器官替代拆成可复算的参数</div></div>
+  </div>
+
+  <div class="copyblk">
+    <div class="copyhd"><span>短描述 · 上限 80 字符（现 78）</span><span class="n" data-count="#d1">—</span><button class="cbtn" data-copy="#d1">复制</button></div>
+    <div class="body"><div class="tx" id="d1">以 12 个器官的功能储备为输入，把每种替代路径折算成可核算的功能恢复量与十年成本，给出区间而非点值。本地计算，参数可改、结论可复算。示例参数，非临床依据。</div></div>
+  </div>
+
+  <div class="copyblk">
+    <div class="copyhd"><span>长描述 · 三段</span><span class="n" data-count="#d2">—</span><button class="cbtn" data-copy="#d2">复制</button></div>
+    <div class="body"><div class="tx" id="d2"><span class="h">问题不在“做不做”，在“做完剩下多少”。</span>器官替代的讨论常被压成一个手术决定，却很少回答剩下的问题：功能能恢复多少、这些功能折成多少年、钱花在哪一段、风险堆在哪个器官上。
+<span class="h">它做的事：把每一步都摊成参数。</span>12 个器官 × 6 类替代路径的适配矩阵、六维评分（适配度、免疫负荷、可及性、耐久、成本效率、证据成熟度）、多系统之间的协同系数、蒙特卡洛区间、十年总成本与增量成本。改一个滑杆，全部读数同步重算；同一套参数，任何时候都能复算出同一个结果。
+<span class="h">它不做的事。</span>不针对具体个人、不做诊断、不预测寿命、不含急性并发症与移植物失功；协同系数目前未标定，证据成熟度最高只到 D 级。所有数值为示例参数下的模型输出，不构成临床决策依据。</div>
+    </div>
+  </div>
+
+  <div class="copyblk">
+    <div class="copyhd"><span>关键词 · 上限 100 字符（半角逗号，现 34）</span><span class="n" data-count="#d3">—</span><button class="cbtn" data-copy="#d3">复制</button></div>
+    <div class="body"><div class="tx" id="d3">器官替代,功能补偿,参数推演,成本模型,决策支持,蒙特卡洛,情景对比</div></div>
+  </div>
+
+  <div class="copyblk">
+    <div class="copyhd"><span>更新说明 · v3.6</span><span class="n" data-count="#d4">—</span><button class="cbtn" data-copy="#d4">复制</button></div>
+    <div class="body"><div class="tx" id="d4">① 新增数据与隐私说明，支持一键清除本机快照。
+② 方案快照可导出 / 导入 .json，便于评审留痕与跨机对比。
+③ 图表增加无障碍描述，页脚增加运行状态自检。</div></div>
+  </div>
+
+  <div class="copyblk">
+    <div class="copyhd"><span>按钮与空状态 · 界面用语</span><span class="n" data-count="#d5">—</span><button class="cbtn" data-copy="#d5">复制</button></div>
+    <div class="body"><div class="tx" id="d5">主按钮：开始推演
+次按钮：看推荐组合
+存档：打印 / 存 PDF
+空状态：还没有快照。调整方案后点「保存方案」，即可在同一台机器上跨刷新对比。</div></div>
+  </div>
+
+  <p class="twfoot">以上字数按字符实时统计（含标点）。国内商店若按汉字计，与字符口径相同；若按字节计，请以平台表单的实时计数为准，不要用本页数字替代。</p>
+</section>
+
+<!-- ===== 03 视觉资产 ===== -->
+<section class="sec wrap" id="s3">
+  <h2><b>03</b>视觉资产<span style="font-family:var(--sans);font-size:12px;color:var(--ink3)">真截图，不改数字</span></h2>
+  <p class="sub">图标、分享卡、四张真机截图全部来自同一个页面、同一套参数（B 预设）。截图不做后期改数，只做裁边与等比缩放：一旦改了数字，物料与产品就对不上，评审一开页面就会穿。</p>
+
+  <div class="tw" style="--cols:1.6fr .8fr .55fr 1.3fr .85fr">
+    <div class="hrow"><span>文件</span><span>尺寸</span><span>格式</span><span>用途</span><span>状态</span></div>
+    <div class="row">
+      <div class="cell mono"><span class="k">文件</span>图标-1024.png</div><div class="cell"><span class="k">尺寸</span>1024×1024</div><div class="cell"><span class="k">格式</span>PNG</div><div class="cell"><span class="k">用途</span>商店图标 / 头像 / 应用入口</div><div class="cell"><span class="k">状态</span><span class="chip ok">就位</span></div>
+    </div>
+    <div class="row">
+      <div class="cell mono"><span class="k">文件</span>图标-512.png</div><div class="cell"><span class="k">尺寸</span>512×512</div><div class="cell"><span class="k">格式</span>PNG</div><div class="cell"><span class="k">用途</span>站点图标 / 文档封面</div><div class="cell"><span class="k">状态</span><span class="chip ok">就位</span></div>
+    </div>
+    <div class="row">
+      <div class="cell mono"><span class="k">文件</span>分享卡-1200x630.png</div><div class="cell"><span class="k">尺寸</span>1200×630</div><div class="cell"><span class="k">格式</span>PNG</div><div class="cell"><span class="k">用途</span>链接预览 / 群分享 / 汇报头图</div><div class="cell"><span class="k">状态</span><span class="chip ok">就位</span></div>
+    </div>
+    <div class="row">
+      <div class="cell mono"><span class="k">文件</span>截图-桌面-01-首屏</div><div class="cell"><span class="k">尺寸</span>1440×880</div><div class="cell"><span class="k">格式</span>PNG</div><div class="cell"><span class="k">用途</span>商店首图 / 落地页</div><div class="cell"><span class="k">状态</span><span class="chip ok">就位</span></div>
+    </div>
+    <div class="row">
+      <div class="cell mono"><span class="k">文件</span>截图-桌面-02-核算引擎</div><div class="cell"><span class="k">尺寸</span>1440×880</div><div class="cell"><span class="k">格式</span>PNG</div><div class="cell"><span class="k">用途</span>说明“怎么算”</div><div class="cell"><span class="k">状态</span><span class="chip ok">就位</span></div>
+    </div>
+    <div class="row">
+      <div class="cell mono"><span class="k">文件</span>截图-桌面-03-方案对比</div><div class="cell"><span class="k">尺寸</span>1440×880</div><div class="cell"><span class="k">格式</span>PNG</div><div class="cell"><span class="k">用途</span>说明“三种组织方式”</div><div class="cell"><span class="k">状态</span><span class="chip ok">就位</span></div>
+    </div>
+    <div class="row">
+      <div class="cell mono"><span class="k">文件</span>截图-移动-01-首屏</div><div class="cell"><span class="k">尺寸</span>390×820</div><div class="cell"><span class="k">格式</span>PNG</div><div class="cell"><span class="k">用途</span>移动端预览 / 微信内打开</div><div class="cell"><span class="k">状态</span><span class="chip ok">就位</span></div>
+    </div>
+    <div class="row">
+      <div class="cell mono"><span class="k">文件</span>图标-蒙版预览-1080x420</div><div class="cell"><span class="k">尺寸</span>1080×420</div><div class="cell"><span class="k">格式</span>PNG</div><div class="cell"><span class="k">用途</span>三种蒙版下的裁切与安全区检查</div><div class="cell"><span class="k">状态</span><span class="chip ok">就位</span></div>
+    </div>
+    <div class="row">
+      <div class="cell mono"><span class="k">文件</span>商店组图-01-一眼看清代价-1080x1920.png</div><div class="cell"><span class="k">尺寸</span>1080×1920</div><div class="cell"><span class="k">格式</span>PNG</div><div class="cell"><span class="k">用途</span>商店截图位 01 · 首图位</div><div class="cell"><span class="k">状态</span><span class="chip ok">就位</span></div>
+    </div>
+    <div class="row">
+      <div class="cell mono"><span class="k">文件</span>商店组图-02-每个数字都能追-1080x1920.png</div><div class="cell"><span class="k">尺寸</span>1080×1920</div><div class="cell"><span class="k">格式</span>PNG</div><div class="cell"><span class="k">用途</span>商店截图位 02 · 怎么算</div><div class="cell"><span class="k">状态</span><span class="chip ok">就位</span></div>
+    </div>
+    <div class="row">
+      <div class="cell mono"><span class="k">文件</span>商店组图-03-三种做法摆一起-1080x1920.png</div><div class="cell"><span class="k">尺寸</span>1080×1920</div><div class="cell"><span class="k">格式</span>PNG</div><div class="cell"><span class="k">用途</span>商店截图位 03 · 方案对比</div><div class="cell"><span class="k">状态</span><span class="chip ok">就位</span></div>
+    </div>
+    <div class="row">
+      <div class="cell mono"><span class="k">文件</span>商店组图-04-十年怎么走-1080x1920.png</div><div class="cell"><span class="k">尺寸</span>1080×1920</div><div class="cell"><span class="k">格式</span>PNG</div><div class="cell"><span class="k">用途</span>商店截图位 04 · 十年轨迹</div><div class="cell"><span class="k">状态</span><span class="chip ok">就位</span></div>
+    </div>
+    <div class="row">
+      <div class="cell mono"><span class="k">文件</span>商店组图-05-钱该先花在哪-1080x1920.png</div><div class="cell"><span class="k">尺寸</span>1080×1920</div><div class="cell"><span class="k">格式</span>PNG</div><div class="cell"><span class="k">用途</span>商店截图位 05 · 约束排序</div><div class="cell"><span class="k">状态</span><span class="chip ok">就位</span></div>
+    </div>
+    <div class="row">
+      <div class="cell mono"><span class="k">文件</span>商店组图-06-四步就能重算-1080x1920.png</div><div class="cell"><span class="k">尺寸</span>1080×1920</div><div class="cell"><span class="k">格式</span>PNG</div><div class="cell"><span class="k">用途</span>商店截图位 06 · 使用指南</div><div class="cell"><span class="k">状态</span><span class="chip ok">就位</span></div>
+    </div>
+    <div class="row">
+      <div class="cell mono"><span class="k">文件</span>特色图-feature-graphic-1024x500.png</div><div class="cell"><span class="k">尺寸</span>1024×500</div><div class="cell"><span class="k">格式</span>PNG</div><div class="cell"><span class="k">用途</span>商店特色图 / 推荐位横幅（无设备框、无箭头）</div><div class="cell"><span class="k">状态</span><span class="chip ok">就位</span></div>
+    </div>
+  </div>
+
+  <div class="shots">
+    <figure>
+      <div class="im"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/E2dMbSKc6oLkDmx7fmEcOBiQnVh" alt="ORCS 桌面首屏：标题、结论卡与四个关键读数" loading="lazy"></div>
+      <figcaption><span><b>桌面首屏</b> · 结论 + 四项读数</span><em>1440×880</em></figcaption>
+    </figure>
+    <figure>
+      <div class="im"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CvvMbds9fokzVsxmmbec9Jpxnkh" alt="补偿增益核算引擎：参数滑杆、公式推导与单因素敏感性" loading="lazy"></div>
+      <figcaption><span><b>核算引擎</b> · 滑杆同步与公式</span><em>1440×880</em></figcaption>
+    </figure>
+    <figure>
+      <div class="im"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ip5Oba2Juou0AMxyzuNcCtsQnKg" alt="三种组织方式对比：A/B/C 的覆盖、回补、成本与证据等级" loading="lazy"></div>
+      <figcaption><span><b>方案对比</b> · A/B/C 的成本</span><em>1440×880</em></figcaption>
+    </figure>
+  </div>
+
+  <div class="mobrow">
+    <div class="ph"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Jp75bqPM2oYLfgxK7ckchD1nnUc" alt="ORCS 移动端首屏：竖屏标题、标签与生理年龄结论卡" loading="lazy"></div>
+    <div class="mobtx">
+      <span class="k">390 × 820 · 单列</span>
+      <h4>小屏不是缩小的桌面，是另一套阅读顺序。</h4>
+      <p>标题不断词、结论卡上移到首屏、表格改卡片：移动端只保留「结论 → 参数 → 对比」三段，其余折叠。这张图用于微信内打开、群分享与移动端预览位，与桌面版同源同参数。</p>
+      <p class="mnote">拍摄时保持与桌面同一套 B 预设；不要为了“看起来更满”而放大字号或裁掉免责标签。</p>
+    </div>
+  </div>
+
+  <div class="assets">
+    <figure>
+      <div class="im"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HRVNbnrwvoo9h0xYdsXchaJ9nGe" alt="分享卡：左侧主张，右侧 B 方案三数（9.9 年 / 56.5 岁 / 1,236 万）" loading="lazy"></div>
+      <figcaption><span><b>分享卡</b> · 主张在左，读数在右</span><em>1200×630</em></figcaption>
+    </figure>
+    <figure>
+      <div class="im" style="padding:16px;background:var(--bg)"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JlGWbvBfboJmkrx59bycUvmbnoc" alt="ORCS 图标：深青底、冷瓷括弧钩、赤陶定位点" style="width:104px;margin:0 auto" loading="lazy"></div>
+      <figcaption><span><b>图标</b> · 矢量栅格化</span><em>1024 / 512</em></figcaption>
+      <div class="ispec"><span>深青 #0A6A72</span><span>冷瓷 #EDF1F2</span><span>赤陶 #A2402A</span></div>
+    </figure>
+  </div>
+
+  <figure class="band">
+    <div class="im"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZsFfbNFncoHvaYxitbWcVM1WnXB" alt="图标在圆形、圆角矩形与方图三种蒙版下的裁切预览" loading="lazy"></div>
+    <figcaption><span><b>图标蒙版预览</b> · 主体居中，落在中央 61% 安全区，三种蒙版都不切</span><em>1080×420</em></figcaption>
+  </figure>
+
+  <h3>截图拍摄 SOP<span>换机器、换版本时照这四步重拍</span></h3>
+  <ol class="steps">
+    <li><span><b>锁定同一状态。</b>打开页面后点「恢复推荐组合」，确认读数为 9.9 年 / 56.5 岁 / 1,236 万；不要手工拖过滑杆再拍。</span></li>
+    <li><span><b>清掉临时遮挡。</b>等自动提示条自行消失或在截图前移除，隐藏滚动条，避免截图里出现“已恢复上次的组合”这类弹层。</span></li>
+    <li><span><b>固定视口。</b>桌面 1440×880、移动 390×820；商店组图走 390×585 视口，按 2.77 倍放大后整帧截取，不用位图拉伸。</span></li>
+    <li><span><b>只裁不改。</b>裁掉多余留白与浏览器边框，等比缩放；禁止在图上加数字、改单位、加箭头标注。</span></li>
+  </ol>
+
+  <h3>六图叙事<span>商店截图位上，每张只讲一件事</span></h3>
+  <div class="tw" style="--cols:.5fr 1.3fr 1fr 1.25fr .7fr">
+    <div class="hrow"><span>位次</span><span>画面（文件名）</span><span>主文案（≤14 字）</span><span>副文案（≤24 字）</span><span>状态</span></div>
+    <div class="row"><div class="cell"><span class="k">位次</span>01</div><div class="cell"><span class="k">画面</span>结论卡 + 四项读数<span class="fn">商店组图-01-一眼看清代价</span></div><div class="cell"><span class="k">主文案</span>一眼看清代价</div><div class="cell"><span class="k">副文案</span>生理年龄、十年成本、免疫负荷、证据等级</div><div class="cell"><span class="k">状态</span><span class="chip ok">就位</span></div></div>
+    <div class="row"><div class="cell"><span class="k">位次</span>02</div><div class="cell"><span class="k">画面</span>补偿增益核算引擎<span class="fn">商店组图-02-每个数字都能追</span></div><div class="cell"><span class="k">主文案</span>每个数字都能追</div><div class="cell"><span class="k">副文案</span>滑杆改参数，公式与敏感性写明</div><div class="cell"><span class="k">状态</span><span class="chip ok">就位</span></div></div>
+    <div class="row"><div class="cell"><span class="k">位次</span>03</div><div class="cell"><span class="k">画面</span>A/B/C 方案对比<span class="fn">商店组图-03-三种做法摆一起</span></div><div class="cell"><span class="k">主文案</span>三种做法摆一起</div><div class="cell"><span class="k">副文案</span>A/B/C 的回补、成本与证据等级并列</div><div class="cell"><span class="k">状态</span><span class="chip ok">就位</span></div></div>
+    <div class="row"><div class="cell"><span class="k">位次</span>04</div><div class="cell"><span class="k">画面</span>十年生理年龄轨迹<span class="fn">商店组图-04-十年怎么走</span></div><div class="cell"><span class="k">主文案</span>十年怎么走</div><div class="cell"><span class="k">副文案</span>回补曲线、兑现系数与 80% 区间</div><div class="cell"><span class="k">状态</span><span class="chip ok">就位</span></div></div>
+    <div class="row"><div class="cell"><span class="k">位次</span>05</div><div class="cell"><span class="k">画面</span>路径排序器<span class="fn">商店组图-05-钱该先花在哪</span></div><div class="cell"><span class="k">主文案</span>钱该先花在哪</div><div class="cell"><span class="k">副文案</span>约束下排序，不用期望值拍板</div><div class="cell"><span class="k">状态</span><span class="chip ok">就位</span></div></div>
+    <div class="row"><div class="cell"><span class="k">位次</span>06</div><div class="cell"><span class="k">画面</span>使用指南四步<span class="fn">商店组图-06-四步就能重算</span></div><div class="cell"><span class="k">主文案</span>四步就能重算</div><div class="cell"><span class="k">副文案</span>换参数、存档、打印，都能复算</div><div class="cell"><span class="k">状态</span><span class="chip ok">就位</span></div></div>
+  </div>
+
+  <div class="shop">
+    <figure>
+      <div class="im"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SA9jb5QvqoqTznxHlc3caBpkn7Q" alt="商店组图 01：一眼看清代价 · ORCS 1080×1920" loading="lazy"></div>
+      <figcaption><b>01</b> · 一眼看清代价</figcaption>
+    </figure>
+    <figure>
+      <div class="im"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ft3ibLZoAoaloexXM8qcY4pPnsf" alt="商店组图 02：每个数字都能追 · ORCS 1080×1920" loading="lazy"></div>
+      <figcaption><b>02</b> · 每个数字都能追</figcaption>
+    </figure>
+    <figure>
+      <div class="im"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/V3dPbdwsdoQZsExHuXucYKXwnog" alt="商店组图 03：三种做法摆一起 · ORCS 1080×1920" loading="lazy"></div>
+      <figcaption><b>03</b> · 三种做法摆一起</figcaption>
+    </figure>
+    <figure>
+      <div class="im"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MjFZbhhDao72rvxLgNgcffcEn3g" alt="商店组图 04：十年怎么走 · ORCS 1080×1920" loading="lazy"></div>
+      <figcaption><b>04</b> · 十年怎么走</figcaption>
+    </figure>
+    <figure>
+      <div class="im"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RorIbbGxEonkyZxjTaScs5trngf" alt="商店组图 05：钱该先花在哪 · ORCS 1080×1920" loading="lazy"></div>
+      <figcaption><b>05</b> · 钱该先花在哪</figcaption>
+    </figure>
+    <figure>
+      <div class="im"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/O4wqbetwWo6sXIx8eRAc2cQOnF4" alt="商店组图 06：四步就能重算 · ORCS 1080×1920" loading="lazy"></div>
+      <figcaption><b>06</b> · 四步就能重算</figcaption>
+    </figure>
+  </div>
+
+  <figure class="band fg">
+    <div class="im"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JSMCbbw5foYyhJxQq18cd3jsnGb" alt="特色图：左侧主张与路径数，右侧 B 方案三数（56.5 岁 / 1,236 万 / D 级）" loading="lazy"></div>
+    <figcaption><span><b>特色图</b> · 主张在左、三数在右，深青页眉压一条边</span><em>1024×500</em></figcaption>
+  </figure>
+
+  <p class="twfoot">主文案写在图上，不写在截图说明里——商店里没有人读说明。六张都按同一套做法出：1080×1920 画布 = 顶部 300px 文案带（主文案 serif 64px + 副文案 28px + 右下「示例参数 · 非医疗器械」），下半 1080×1620 是 390×585 的真实页面按 2.77 倍整帧截取；放大走页面自身的矢量重排，文字不靠位图拉伸，1080 宽下仍锐利。</p>
+</section>
+
+<!-- ===== 04 隐私与免责 ===== -->
+<section class="sec wrap" id="s4">
+  <h2><b>04</b>隐私与免责</h2>
+  <p class="sub">本产品不上传数据，这让合规成本很低，但不能因此省掉条款页。下面两段可直接作为隐私政策与免责声明发布，替换末尾联系方式即可。</p>
+
+  <div class="copyblk">
+    <div class="copyhd"><span>隐私政策 · 八条（可发布版）</span><span class="n" data-count="#d6">—</span><button class="cbtn" data-copy="#d6">复制</button></div>
+    <div class="body"><div class="tx" id="d6">一、适用范围：本政策适用于「ORCS 器官替代推演台」网页及其导出的 PDF 存档。
+二、处理方式：全部计算在浏览器本地完成，不向任何服务器上传输入参数、方案或结果。
+三、不收集的信息：不收集姓名、身份证号、病历、影像、联系方式、设备标识；不接入第三方统计或广告 SDK。
+四、本机存储：方案快照写入浏览器 localStorage，仅本机可读；可在「数据与隐私 → 清除本机数据」一键删除，清除缓存或卸载即销毁。
+五、共享与转让：不共享、不转让、不出售任何数据（因为不持有数据）。
+六、未成年人：产品不面向 18 岁以下人群；如未成年人使用，需监护人陪同阅读免责声明。
+七、用户权利：查询、导出（快照可导出 .json）、删除（本机一键清除），均在页面内完成。
+八、变更与联系：政策变更在「版本记录」标注生效日期；联系方式：<填：邮箱 / 电话>。</div></div>
+  </div>
+
+  <div class="copyblk">
+    <div class="copyhd"><span>免责声明 · 五条，必挂在页面底部</span><span class="n" data-count="#d7">—</span><button class="cbtn" data-copy="#d7">复制</button></div>
+    <div class="body"><div class="tx" id="d7">本工具为参数化推演与沟通辅助，不是医疗器械，不构成诊断、治疗、用药或临床决策依据。
+所有数值均为示例参数下的模型输出，不代表任何具体个人的预后；实际决策须由具备资质的医师结合个体情况作出。
+模型不含急性并发症、移植物失功、感染与肿瘤等事件，协同系数尚未标定，证据成熟度最高为 D 级。
+如有急症或病情变化，请立即就医，不要依据本工具的任何输出延迟就诊。
+在适用法律允许的最大范围内，作者不对因使用本工具作出的决定承担责任。</div></div>
+  </div>
+
+  <h3>数据安全表单<span>Google Play Data safety / App Store App Privacy 的填法</span></h3>
+  <div class="tw" style="--cols:1.35fr .8fr 2fr">
+    <div class="hrow"><span>字段</span><span>填写</span><span>依据</span></div>
+    <div class="row"><div class="cell"><span class="k">字段</span><b>是否收集或共享数据</b></div><div class="cell"><span class="k">填写</span>否</div><div class="cell"><span class="k">依据</span>无账号、无上传、无统计 SDK，见隐私政策第二、三条</div></div>
+    <div class="row"><div class="cell"><span class="k">字段</span><b>传输是否加密</b></div><div class="cell"><span class="k">填写</span>不适用</div><div class="cell"><span class="k">依据</span>不存在数据传输；页面本身走 HTTPS</div></div>
+    <div class="row"><div class="cell"><span class="k">字段</span><b>能否请求删除</b></div><div class="cell"><span class="k">填写</span>是</div><div class="cell"><span class="k">依据</span>「清除本机数据」一键清除快照</div></div>
+    <div class="row"><div class="cell"><span class="k">字段</span><b>是否用于广告</b></div><div class="cell"><span class="k">填写</span>否</div><div class="cell"><span class="k">依据</span>无广告位、无归因 SDK</div></div>
+    <div class="row"><div class="cell"><span class="k">字段</span><b>第三方 SDK</b></div><div class="cell"><span class="k">填写</span>无</div><div class="cell"><span class="k">依据</span>仅字体与图表库 CDN，不采集任何事件</div></div>
+    <div class="row"><div class="cell"><span class="k">字段</span><b>是否面向儿童</b></div><div class="cell"><span class="k">填写</span>否</div><div class="cell"><span class="k">依据</span>面向成人决策者，分级 12+</div></div>
+  </div>
+  <p class="twfoot">表单必须与隐私政策逐条一致：一处写「不收集」、另一处出现统计 SDK，是审核驳回最典型的理由。</p>
+
+  <h3>分级与类目建议<span>用于填报，不构成平台承诺</span></h3>
+  <div class="meta" style="margin-top:12px">
+    <span class="chip ok">建议年龄分级 12+</span>
+    <span class="chip">无用户生成内容</span>
+    <span class="chip">无广告 · 无内购</span>
+    <span class="chip">无账号 · 无社交</span>
+    <span class="chip bad">类目：工具 / 效率（勿报医疗健康）</span>
+  </div>
+  <p class="twfoot">若平台仍要求按医疗健康类目提交，则回到 00 章的 C 路径缺口：先补主体与资质，不要试图用文案绕过类目判定——被判定为规避审核的后果比退回更重。</p>
+</section>
+
+<!-- ===== 05 审核问答 ===== -->
+<section class="sec wrap" id="s5">
+  <h2><b>05</b>审核与专家问答</h2>
+  <p class="sub">八条问答，覆盖商店审核、单位评审、临床专家三类提问者。答案的口径统一：先说它是什么，再说它不是什么，最后给出可核验的证据位置。</p>
+
+  <details open>
+    <summary><span class="qn">Q1</span>这是什么？一句话说清</summary>
+    <div class="ans"><p>一个参数化推演台：输入 12 个器官的功能储备与替代路径，输出功能恢复量、生理年龄合成指标、十年成本与风险敞口，全部带区间。</p><p class="say">“它不是查询工具，是一台推演器——每个数字都由你选的器官、路径和三个滑杆算出来，换参数就换结果。”</p></div>
+  </details>
+
+  <details>
+    <summary><span class="qn">Q2</span>和医疗器械软件（SaMD）什么关系？</summary>
+    <div class="ans"><p>不是。SaMD 的判定看“是否用于诊断、治疗、预防具体疾病并作出医疗决策”。本产品不针对个体、不输出诊断或治疗建议、不进入临床路径，输出的是示例参数下的模型区间。</p><p>如果未来要做成临床工具，路径是 S1 参数标定 → S2 专家盲评 → S3 病例回溯 → S5 注册合规，而不是改文案。</p></div>
+  </details>
+
+  <details>
+    <summary><span class="qn">Q3</span>这些数字可信吗？</summary>
+    <div class="ans"><p>分三层说：器官权重与路径参数来自公开文献与共识区间，可核验；协同系数 k_c 尚未标定，页面明确标“未标定”；证据成熟度最高 D 级，因为缺前瞻数据。</p><p>因此所有结论都以区间给出，主要结论用 80% 下界做保守排序，不用期望值。</p></div>
+  </details>
+
+  <details>
+    <summary><span class="qn">Q4</span>“生理年龄”是生物学年龄吗？</summary>
+    <div class="ans"><p>不是。它是功能合成指标：把各器官的功能储备折成一个等价的年数，再叠加到基线生理年龄上，用于同一条轴上的比较，不与甲基化时钟等生物学指标等价。</p></div>
+  </details>
+
+  <details>
+    <summary><span class="qn">Q5</span>为什么叫“回补”，不叫“延寿”？</summary>
+    <div class="ans"><p>因为模型算的是功能量的等价折算，不含死亡风险，推不出寿命。叫延寿就是超出模型能力的承诺，也是审核里最容易被驳回的一句。</p></div>
+  </details>
+
+  <details>
+    <summary><span class="qn">Q6</span>数据传到哪？有没有隐私风险？</summary>
+    <div class="ans"><p>不传。全部在本地浏览器计算，无账号、无统计 SDK；快照只存本机，可一键清除。页面本身不含任何真实患者数据。</p></div>
+  </details>
+
+  <details>
+    <summary><span class="qn">Q7</span>审核问“是否提供医疗建议”，怎么答？</summary>
+    <div class="ans"><p class="say">“不提供。工具处理的是费用与顺序这类非临床问题；所有涉及该不该做、做哪一项的判断，都留给医师与伦理审查。页面首屏与页脚均有此声明。”</p><p>同时给出可核验动作：打开页面 → 首屏标签“示例参数，不替代临床判断” → 页脚免责。</p></div>
+  </details>
+
+  <details>
+    <summary><span class="qn">Q8</span>为什么现在不建议上应用商店？</summary>
+    <div class="ans"><p>三个客观原因：医疗健康类目需企业主体与资质；软著未办；公开隐私政策地址未就位。加上产品证据等级只有 D，公开面向患者分发会把“示例”误读成“结论”。</p><p>更稳的顺序是：内网评审 → 专家盲评 → 病例回溯有结果 → 再谈公开。</p></div>
+  </details>
+</section>
+
+<!-- ===== 06 发布清单 ===== -->
+<section class="sec wrap" id="s6">
+  <h2><b>06</b>发布清单</h2>
+  <p class="sub">十四项，按「发之前必须为真」排列。勾选状态存在本机，关掉页面再打开仍在；打印时会带上勾选结果，可作为发布留痕。</p>
+
+  <div class="chk" id="chk">
+    <div class="chkhead">
+      <span class="num"><i id="cnum">0</i> / <i id="ctot">14</i></span>
+      <div class="bar"><i id="cbar"></i></div>
+      <span class="num" id="cpct">0%</span>
+    </div>
+    <div class="chklist" id="clist">
+      <div class="ck"><span class="i">01</span><input type="checkbox" id="c1"><label for="c1"><b>路径已选定</b><span class="d">A 私链 / B 内网 / C 商店，三者只选一条，写进发布记录</span></label></div>
+      <div class="ck"><span class="i">02</span><input type="checkbox" id="c2"><label for="c2"><b>访问地址可复现</b><span class="d">链接或内网路径能一次打开，不需要登录态</span></label></div>
+      <div class="ck"><span class="i">03</span><input type="checkbox" id="c3"><label for="c3"><b>P1 一致性自检通过</b><span class="d">18 项断言全过，退出码 0，读数与页面一致</span></label></div>
+      <div class="ck"><span class="i">04</span><input type="checkbox" id="c4"><label for="c4"><b>截图六张已替换</b><span class="d">与当前版本同参数、同界面，无临时弹层</span></label></div>
+      <div class="ck"><span class="i">05</span><input type="checkbox" id="c5"><label for="c5"><b>文案占位符已填</b><span class="d">&lt;填：邮箱 / 电话&gt; 等占位全部替换，无残留</span></label></div>
+      <div class="ck"><span class="i">06</span><input type="checkbox" id="c6"><label for="c6"><b>隐私政策可访问</b><span class="d">独立 URL 或页面内锚点，审核能直接打开</span></label></div>
+      <div class="ck"><span class="i">07</span><input type="checkbox" id="c7"><label for="c7"><b>免责声明在两处可见</b><span class="d">首屏标签 + 页脚，且不在折叠内容里</span></label></div>
+      <div class="ck"><span class="i">08</span><input type="checkbox" id="c8"><label for="c8"><b>禁用词全文清零</b><span class="d">返老还童 / 逆转衰老 / 延寿 / 疗效 / 治愈 逐一检索为 0</span></label></div>
+      <div class="ck"><span class="i">09</span><input type="checkbox" id="c9"><label for="c9"><b>390 窄屏复验</b><span class="d">无横向滚动，表格转卡片，按钮不堆叠错位</span></label></div>
+      <div class="ck"><span class="i">10</span><input type="checkbox" id="c10"><label for="c10"><b>打印 / PDF 可用</b><span class="d">打印时导航与按钮隐藏，图表与表格不截断</span></label></div>
+      <div class="ck"><span class="i">11</span><input type="checkbox" id="c11"><label for="c11"><b>版本号与日期已改</b><span class="d">页脚、分享卡、本物料包三处一致</span></label></div>
+      <div class="ck"><span class="i">12</span><input type="checkbox" id="c12"><label for="c12"><b>回滚演练已做过</b><span class="d">在测试目录换回上一版并成功打开，不是只留了备份</span></label></div>
+      <div class="ck"><span class="i">13</span><input type="checkbox" id="c13"><label for="c13"><b>三处版本号同日</b><span class="d">页脚、分享卡、本物料包的版本与日期完全一致</span></label></div>
+      <div class="ck"><span class="i">14</span><input type="checkbox" id="c14"><label for="c14"><b>首批用户已被告知</b><span class="d">发链接时明说「示例参数、非临床依据」，不是默认对方知道</span></label></div>
+    </div>
+    <div class="chkfoot"><span>勾选仅存本机，不上传</span><button class="lnk" id="creset" type="button">清空勾选</button></div>
+  </div>
+</section>
+
+<!-- ===== 07 版本与回滚 ===== -->
+<section class="sec wrap" id="s7">
+  <h2><b>07</b>版本与回滚</h2>
+  <p class="sub">物料和产品必须同号。产品改一次，物料里的三处数字（截图、分享卡、版本号）就要跟着改；改之前先归档，改坏了能退回去。</p>
+
+  <div class="tw" style="--cols:.9fr 1.1fr 1.5fr 1.6fr">
+    <div class="hrow"><span>对象</span><span>当前版本</span><span>本次变更</span><span>回滚方式</span></div>
+    <div class="row"><div class="cell"><span class="k">对象</span><b>推演台页面</b></div><div class="cell"><span class="k">当前版本</span>v3.7</div><div class="cell"><span class="k">本次变更</span>回补符号统一（方案表与快照卡取正号，与顶部读数一致），读数未变</div><div class="cell"><span class="k">回滚方式</span>_backup/ 内保留 v3.0–v3.6 快照</div></div>
+    <div class="row"><div class="cell"><span class="k">对象</span><b>H1 检验页</b></div><div class="cell"><span class="k">当前版本</span>v1.4</div><div class="cell"><span class="k">本次变更</span>未改动；其判词决定“证据 D 级”的口径</div><div class="cell"><span class="k">回滚方式</span>_backup/ 内 v1.0–v1.4 快照</div></div>
+    <div class="row"><div class="cell"><span class="k">对象</span><b>上架物料包</b></div><div class="cell"><span class="k">当前版本</span>v1.2</div><div class="cell"><span class="k">本次变更</span>三版：补齐 1080×1920 商店组图 6 张与 1024×500 特色图；六图叙事按实拍文案对齐；产品升至 v3.7</div><div class="cell"><span class="k">回滚方式</span>本页与 assets/ 一并归档，按日期留副本</div></div>
+  </div>
+
+  <h3>上线后 7 天看三个数<span>不是看「好不好」，是看有没有人在用</span></h3>
+  <div class="tw" style="--cols:1.2fr 1.7fr .9fr 1.75fr">
+    <div class="hrow"><span>指标</span><span>口径</span><span>7 天目标</span><span>没达到就做什么</span></div>
+    <div class="row"><div class="cell"><span class="k">指标</span><b>完成推演率</b></div><div class="cell"><span class="k">口径</span>打开链接的人里，走到 05 章并点过「保存方案」的比例</div><div class="cell"><span class="k">7 天目标</span>≥25%</div><div class="cell"><span class="k">没达到就做什么</span>低于 10%：首屏太重，砍掉 02 章的解释，把滑杆上移</div></div>
+    <div class="row"><div class="cell"><span class="k">指标</span><b>存档动作数</b></div><div class="cell"><span class="k">口径</span>「打印 / 存 PDF」与快照导出的次数</div><div class="cell"><span class="k">7 天目标</span>≥5 次</div><div class="cell"><span class="k">没达到就做什么</span>0 次说明没人拿它留痕，价值主张要改，不是加功能</div></div>
+    <div class="row"><div class="cell"><span class="k">指标</span><b>7 日回访</b></div><div class="cell"><span class="k">口径</span>同一浏览器 7 天内二次打开（无埋点，用访问日志或口头确认）</div><div class="cell"><span class="k">7 天目标</span>≥30%</div><div class="cell"><span class="k">没达到就做什么</span>低于 10%：它只是一次性演示，别再加功能</div></div>
+  </div>
+  <div class="note"><strong>停止规则：</strong>只要出现 2 例「把示例数值当成自己的结论」的反馈，立即在首屏加拦截提示、暂停分发、回收已发出的链接——这比任何指标都优先。</div>
+
+  <div class="warnbox"><b>发布前最后一遍：</b>把页面、截图、分享卡、文案里的版本号对齐到同一天；把「示例参数、非医疗器械、不替代临床判断」这三句话在三处确认可见。任何一处缺，都不要发——补齐只要十分钟，撤回要一周。</div>
+</section>
+
+<footer class="wrap pfoot">
+  <span>ORCS · 上架物料包 v1.2 · 2026-12-07 · 档案 SUB-0117 / D4</span>
+  <span class="st">
+    <span><i class="dot"></i>本机计算</span>
+    <span><i class="dot"></i>无上传</span>
+    <span><i class="dot"></i>示例参数 · 非医疗器械</span>
+  </span>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- 字数统计 ---------- */
+  var charCache = {};
+  Array.prototype.forEach.call(document.querySelectorAll("[data-count]"), function(el){
+    var t = document.querySelector(el.getAttribute("data-count"));
+    if(!t) return;
+    var s = t.textContent.replace(/\s+/g," ").trim();
+    var n = Array.from(s).length;
+    charCache[el.getAttribute("data-count")] = n;
+    el.textContent = n + " 字";
+  });
+  var kc = document.getElementById("kchars");
+  if(kc && charCache["#d1"] && charCache["#d2"]) kc.textContent = (charCache["#d1"] + charCache["#d2"]).toString();
+
+  /* ---------- 复制 ---------- */
+  function copyText(str, cb){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(str).then(function(){cb(true);}, function(){cb(false);});
+      return;
+    }
+    cb(false);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"), function(btn){
+    btn.addEventListener("click", function(){
+      var box = document.querySelector(btn.getAttribute("data-copy"));
+      if(!box) return;
+      var str = box.textContent.replace(/\n{3,}/g,"\n\n").trim();
+      var old = btn.textContent;
+      function done(ok){
+        btn.textContent = ok ? "已复制" : "已选中，按 Ctrl+C";
+        btn.classList.toggle("ok", ok);
+        setTimeout(function(){ btn.textContent = old; btn.classList.remove("ok"); }, 1600);
+        if(!ok){
+          var r = document.createRange(); r.selectNodeContents(box);
+          var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+        }
+      }
+      copyText(str, done);
+    });
+  });
+
+  /* ---------- 清单 ---------- */
+  var KEY = "orcs-kit-chk-v1";
+  var boxes = Array.prototype.slice.call(document.querySelectorAll("#clist input[type=checkbox]"));
+  var num = document.getElementById("cnum"), bar = document.getElementById("cbar"), pct = document.getElementById("cpct"), tot = document.getElementById("ctot");
+  if(tot) tot.textContent = boxes.length;
+  var reset = document.getElementById("creset");
+
+  function read(){
+    try{ return JSON.parse(localStorage.getItem(KEY) || "[]"); }catch(e){ return []; }
+  }
+  function write(){
+    try{ localStorage.setItem(KEY, JSON.stringify(boxes.map(function(b){return b.checked ? 1 : 0;}))); }catch(e){}
+  }
+  function paint(){
+    var done = boxes.filter(function(b){return b.checked;}).length;
+    num.textContent = done;
+    pct.textContent = Math.round(done / boxes.length * 100) + "%";
+    bar.style.width = (done / boxes.length * 100) + "%";
+  }
+  var saved = read();
+  boxes.forEach(function(b,i){ if(saved[i]) b.checked = true; b.addEventListener("change", function(){ write(); paint(); }); });
+  paint();
+  reset.addEventListener("click", function(){
+    boxes.forEach(function(b){ b.checked = false; });
+    write(); paint();
+  });
+
+  /* ---------- 章节高亮 ---------- */
+  var links = Array.prototype.slice.call(document.querySelectorAll(".chin a"));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute("href")); });
+  var ticking = false;
+  function syncNav(){
+    var idx = 0;
+    for(var i=0;i<secs.length;i++){
+      if(secs[i] && secs[i].getBoundingClientRect().top <= 150) idx = i;
+    }
+    links.forEach(function(a,j){ a.classList.toggle("on", j === idx); });
+  }
+  window.addEventListener("scroll", function(){
+    if(ticking) return; ticking = true;
+    requestAnimationFrame(function(){ syncNav(); ticking = false; });
+  }, {passive:true});
+  syncNav();
+})();
+</script>
+</body>
+</html>

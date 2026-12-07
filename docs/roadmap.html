@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ORCS 推进路径与预测模型 · 六道门</title>
+<meta name="description" content="把器官替代推演系统从原型推到可用，拆成 6 道阶段门：每道门给量化判据、工期、成本与失败处置，并用阶段门蒙特卡洛给出通过概率与工期/成本分布。">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#0A6A72">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230A6A72'/%3E%3Cpath d='M6 25 L6 7 M6 16 h9 a5 5 0 009-5' stroke='%23EDF1F2' stroke-width='2.6' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@600&amp;display=swap">
+<style>
+:root{
+  --bg:#EDF1F2; --surface:#FFFFFF; --surface-2:#F6F9F9;
+  --ink:#16292E; --ink-2:#445A61; --ink-3:#7B9099;
+  --line:#D3DCDE; --line-2:#E3EAEC;
+  --teal:#0A6A72; --teal-2:#0E7C85; --teal-w:#E4F0F1;
+  --terra:#A2402A; --terra-w:#F6E7E3;
+  --amber:#8A6A1F; --amber-w:#F5EEDC;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --serif:"Noto Serif SC","Songti SC",Georgia,serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.72;-webkit-font-smoothing:antialiased}
+a{color:var(--teal);text-decoration:none;border-bottom:1px solid rgba(10,106,114,.25)}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+
+.wrap{max-width:1120px;margin:0 auto;padding:0 26px}
+.topbar{border-bottom:1px solid var(--line);background:rgba(237,241,242,.92);backdrop-filter:blur(6px);position:sticky;top:0;z-index:20}
+.tb-in{max-width:1120px;margin:0 auto;padding:0 26px;height:56px;display:flex;align-items:center;gap:12px}
+.mark{width:26px;height:26px;flex:0 0 auto}
+.brand{font-size:14.5px;font-weight:500;letter-spacing:.01em}
+.brand span{color:var(--ink-3);font-weight:400;font-size:12px;margin-left:8px}
+.b-short{display:none}
+.tb-r{margin-left:auto;display:flex;gap:16px;align-items:center;font-size:11.5px;color:var(--ink-3)}
+.dot{width:6px;height:6px;background:var(--teal);border-radius:50%;display:inline-block;margin-right:6px;vertical-align:1px}
+.lv-s{display:none}
+
+.hero{padding:46px 0 10px}
+.eyebrow{font-size:11.5px;color:var(--ink-3);letter-spacing:.14em}
+h1{font-family:var(--serif);font-weight:600;font-size:38px;line-height:1.28;margin:14px 0 0;letter-spacing:-.01em;max-width:800px}
+h1 em{font-style:normal;color:var(--teal)}
+.lede{font-size:14.5px;color:var(--ink-2);max-width:720px;margin-top:16px}
+.pos{margin-top:22px;border:1px solid var(--line);background:var(--surface);padding:13px 16px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;font-size:12.5px;color:var(--ink-2)}
+.pos b{color:var(--ink);font-weight:500}
+.pos .tag{border:1px solid var(--teal);color:var(--teal);font-size:10.5px;padding:1px 7px;letter-spacing:.04em}
+
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin:26px 0 0}
+.kpi{background:var(--surface);padding:18px 18px 16px}
+.kpi .k{font-size:11px;color:var(--ink-3);letter-spacing:.08em;display:flex;justify-content:space-between;gap:8px}
+.kpi .v{font-family:var(--serif);font-size:30px;line-height:1.2;margin-top:8px;letter-spacing:-.01em}
+.kpi .v small{font-size:12.5px;font-family:var(--sans);color:var(--ink-2);margin-left:0;font-weight:400;letter-spacing:0}
+.kpi .d{font-size:11.5px;color:var(--ink-3);margin-top:8px;line-height:1.6}
+.kpi.p1 .v{color:var(--teal)}
+.kpi.p2 .v{color:var(--amber)}
+.kpi.p3 .v{color:var(--terra)}
+
+.section{margin:52px 0 0}
+.sec-head{display:flex;align-items:baseline;gap:12px;border-top:1px solid var(--line);padding-top:16px}
+.sec-no{font-size:11px;color:var(--ink-3);letter-spacing:.1em}
+h2{font-family:var(--serif);font-weight:600;font-size:23px;margin:0;letter-spacing:-.005em}
+.sec-desc{font-size:12.5px;color:var(--ink-2);margin-top:8px;max-width:820px}
+
+.note{font-size:11.5px;color:var(--ink-3);line-height:1.72;margin-top:12px}
+.note b{color:var(--ink-2);font-weight:500}
+
+.gates{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:18px}
+.gate{background:var(--surface);padding:16px 18px;display:grid;grid-template-columns:98px 1fr 210px;gap:18px;align-items:start}
+.gate .no{font-size:11px;color:var(--ink-3);letter-spacing:.06em}
+.gate .no b{display:block;font-size:18px;color:var(--teal);font-family:var(--serif);letter-spacing:0;margin-top:2px;white-space:nowrap}
+.gate h3{font-size:15px;font-weight:500;margin:0}
+.gate .crit{font-size:12.5px;color:var(--ink-2);margin-top:6px}
+.gate .crit b{font-weight:500;color:var(--ink)}
+.gate .fail{font-size:11.5px;color:var(--terra);margin-top:8px}
+.gate .metrics{font-size:11px;color:var(--ink-3);border-left:1px solid var(--line-2);padding-left:16px}
+.gate .metrics .row{display:flex;justify-content:space-between;gap:8px;padding:3px 0}
+.gate .metrics .row b{color:var(--ink);font-weight:500}
+
+.tblwrap{overflow-x:auto;border:1px solid var(--line);margin-top:18px;background:var(--surface)}
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:640px}
+.tbl th{background:var(--surface-2);text-align:left;font-weight:500;font-size:11px;color:var(--ink-3);letter-spacing:.06em;padding:10px 12px;border-bottom:1px solid var(--line)}
+.tbl td{padding:11px 12px;border-bottom:1px solid var(--line-2);vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td b{font-weight:500}
+
+.panel{border:1px solid var(--line);background:var(--surface);margin-top:18px}
+.panel-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line-2)}
+.panel-h .t{font-size:13px;font-weight:500}
+.panel-h .s{font-size:11px;color:var(--ink-3)}
+.panel-b{padding:16px}
+
+.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 18px}
+.ctl label{font-size:11.5px;color:var(--ink-3);display:flex;justify-content:space-between;gap:8px}
+.ctl label b{color:var(--ink);font-weight:500}
+.ctl input[type=range]{width:100%;margin:8px 0 0;accent-color:var(--teal)}
+.scen{display:flex;gap:1px;background:var(--line);border:1px solid var(--line);width:max-content;margin-bottom:16px}
+.scen button{border:0;background:var(--surface);padding:7px 14px;font-size:12px;color:var(--ink-2);cursor:pointer}
+.scen button[aria-pressed=true]{background:var(--teal);color:#fff}
+
+.out{margin-top:18px;border:1px solid var(--line)}
+.out table{width:100%;border-collapse:collapse;font-size:12px}
+.out th{background:var(--surface-2);font-size:10.5px;color:var(--ink-3);letter-spacing:.05em;font-weight:500;padding:9px 10px;text-align:right;border-bottom:1px solid var(--line)}
+.out th:first-child{text-align:left}
+.out td{padding:11px 10px;border-bottom:1px solid var(--line-2);text-align:right;font-variant-numeric:tabular-nums}
+.out td:first-child{text-align:left}
+.out tr:last-child td{border-bottom:0}
+.out td b{font-weight:500}
+.out .p{color:var(--teal);font-weight:500}
+
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;margin-top:18px}
+.chartbox{border:1px solid var(--line);background:var(--surface);padding:14px 16px}
+.cb-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:11.5px;color:var(--ink-3)}
+.cb-h b{font-size:12.5px;color:var(--ink);font-weight:500}
+.bars{margin-top:14px;display:flex;align-items:flex-end;gap:3px;height:132px;border-bottom:1px solid var(--line)}
+.bars i{flex:1 1 0;background:var(--teal-w);border-top:2px solid var(--teal);min-height:1px;position:relative}
+.bars i.hi{background:#CFE4E5}
+.bars i.sel{background:var(--teal);border-top-color:var(--teal)}
+.axis{display:flex;justify-content:space-between;font-size:10.5px;color:var(--ink-3);margin-top:6px}
+.qs{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px;font-size:11.5px;color:var(--ink-2)}
+.qs span b{font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
+
+.bn{margin-top:14px}
+.bn .row{display:grid;grid-template-columns:104px 1fr 74px;gap:10px;align-items:center;font-size:11.5px;color:var(--ink-2);padding:5px 0}
+.bn .row .tk{height:8px;background:var(--line-2);position:relative}
+.bn .row .tk i{position:absolute;left:0;top:0;bottom:0;background:var(--teal)}
+.bn .row b{text-align:right;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
+
+.kill{border:1px solid var(--line);background:var(--surface);margin-top:18px}
+.kill ol{margin:0;padding:6px 18px 14px 34px}
+.kill li{font-size:12.5px;color:var(--ink-2);padding:7px 0;border-bottom:1px solid var(--line-2)}
+.kill li:last-child{border-bottom:0}
+.kill li b{color:var(--ink);font-weight:500}
+
+.plan{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:18px}
+.q{background:var(--surface);padding:14px 16px}
+.q .t{font-size:10.5px;color:var(--ink-3);letter-spacing:.06em}
+.q h4{font-size:13.5px;font-weight:500;margin:6px 0 8px}
+.q ul{margin:0;padding-left:16px;font-size:11.5px;color:var(--ink-2)}
+.q li{margin-bottom:4px}
+.q .m{font-size:11px;color:var(--teal);margin-top:8px;font-variant-numeric:tabular-nums}
+
+.foot{border-top:1px solid var(--line);margin-top:48px;padding:16px 0 46px;display:flex;flex-wrap:wrap;gap:6px 22px;font-size:11px;color:var(--ink-3)}
+.foot .print{border:1px solid var(--line);background:var(--surface);padding:4px 10px;font-size:11px;color:var(--ink-2);cursor:pointer}
+
+@media(max-width:880px){
+  h1{font-size:30px}
+  .kpis{grid-template-columns:1fr}
+  .gate{grid-template-columns:1fr;gap:8px}
+  .gate .metrics{border-left:0;border-top:1px solid var(--line-2);padding:10px 0 0}
+  .controls{grid-template-columns:1fr}
+  .split{grid-template-columns:1fr}
+  .plan{grid-template-columns:1fr 1fr}
+  .out{overflow-x:auto}
+  .out table{min-width:560px}
+}
+@media(max-width:560px){
+  .wrap{padding:0 16px}
+  .tb-in{padding:0 16px}
+  .tb-r > span:not(.live){display:none}
+  h1{font-size:25px}
+  .gate .no b{font-size:17px}
+  .plan{grid-template-columns:1fr}
+  .scen{width:100%}
+  .scen button{flex:1 1 0;padding:8px 6px;font-size:11.5px}
+}
+@media(max-width:560px){
+  h1{font-size:22px;line-height:1.4}
+  h2{font-size:20px}
+  .out th{font-size:10px;letter-spacing:0;line-height:1.3}
+  .h1l2{display:block}
+  .br-d{display:none}
+  .b-long{display:none}
+  .b-short{display:inline}
+  .brand-meta{display:none}
+  .lv-l{display:none}
+  .lv-s{display:inline}
+  .tb-r{gap:10px;font-size:10.5px}
+  .out table{min-width:0}
+  .out th:nth-child(4),.out td:nth-child(4),
+  .out th:nth-child(5),.out td:nth-child(5),
+  .out th:nth-child(7),.out td:nth-child(7){display:none}
+  .out th,.out td{padding:9px 7px;font-size:11px}
+}
+@media print{
+  body{background:#fff}
+  .kpis{grid-template-columns:repeat(3,1fr)!important}
+  .gate{grid-template-columns:96px 1fr 182px!important}
+  .gate .metrics{border-left:1px solid var(--line-2)!important;border-top:0!important;padding:0 0 0 14px!important}
+  .plan{grid-template-columns:repeat(4,1fr)!important}
+  .split{grid-template-columns:1fr!important}
+  .topbar,.scen,.controls,.chartbox,.foot .print{display:none!important}
+  .section{page-break-inside:auto}
+  .panel,.kill,.tblwrap{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="tb-in">
+    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#0A6A72"/><path d="M6 25 L6 7 M6 16 h9 a5 5 0 009-5" stroke="#EDF1F2" stroke-width="2.6" fill="none"/></svg>
+    <div class="brand">ORCS <span class="b-long">推进路径与预测模型</span><span class="b-short">路径模型</span><span class="brand-meta">v1.0 · 档案 SUB-0117 / D4</span></div>
+    <div class="tb-r">
+      <span class="live"><span class="dot"></span><span class="lv-l">模型在线 · 本地计算</span><span class="lv-s">本地计算</span></span>
+      <span>口径 2026-11-24</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow">阶段门 · 量化判据 · 蒙特卡洛</div>
+    <h1>把「能不能做成」拆成<em>六道门</em>，<br class="br-d"><span class="h1l2">每道门都给出数字</span></h1>
+    <p class="lede">器官替代推演系统已经是一个能自证的模型工具（P1 18 项通过），但「能算」不等于「能用」。这一页把从原型到可引用的推进过程拆成可验收的六段，每段给出终点判据、工期、成本与失败处置，再用阶段门模型给出通过概率与工期／成本分布。</p>
+    <div class="pos">
+      <b>当前位置：S0 已完成</b>
+      <span class="tag">P1 18 项通过</span>
+      <span>S1 参数标定未启动 · k_c 仍标「未标定」</span>
+      <span>对外表述：示例参数，非临床决策依据</span>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi p1">
+        <div class="k"><span>内部工具路径</span><span>S1 → S2</span></div>
+        <div class="v" id="k1p">58.8<small>% 通过</small></div>
+        <div class="d" id="k1d">中位 12.7 个月 · 全口径成本 216 万</div>
+      </div>
+      <div class="kpi p2">
+        <div class="k"><span>对外可引用路径</span><span>S1 → S3</span></div>
+        <div class="v" id="k2p">39.8<small>% 通过</small></div>
+        <div class="d" id="k2d">中位 27.9 个月 · 全口径成本 522 万</div>
+      </div>
+      <div class="kpi p3">
+        <div class="k"><span>注册落地路径</span><span>S1 → S6</span></div>
+        <div class="v" id="k3p">5.2<small>% 通过</small></div>
+        <div class="d" id="k3d">中位 76.0 个月 · 成功者成本 2,860 万</div>
+      </div>
+    </div>
+    <p class="note">读法：通过概率 = 该路径所有门依次通过的概率（含一次重试机会）；工期为成功者的 P50；成本「全口径」含中途失败已花的钱。全部为规划假设，可在下方替换。</p>
+  </section>
+
+  <section class="section">
+    <div class="sec-head"><span class="sec-no">01</span><h2>六道门：终点判据与失败处置</h2></div>
+    <p class="sec-desc">每道门只回答一个问题：这一步能不能用一句话说清「通过了会怎样、没通过怎么办」。没写清失败处置的门，等于没有门。</p>
+
+    <div class="gates">
+      <div class="gate">
+        <div class="no">S1<b>参数标定</b></div>
+        <div>
+          <h3>把 k_c 与器官权重从假设变成估计值</h3>
+          <div class="crit">终点：<b>多系统回顾样本 60–120 例</b>，k_c 的 95% 置信区间宽度 <b>≤ ±0.12</b>；12 器官权重和仍为 1.00；P1 复跑 18 项仍全通过。</div>
+          <div class="fail">未通过：退回参数重建，不进入评审；对外继续使用 0.95 保守协同。</div>
+        </div>
+        <div class="metrics">
+          <div class="row"><span>工期</span><b>8 月</b></div>
+          <div class="row"><span>成本（中位）</span><b>160 万</b></div>
+          <div class="row"><span>一次通过率</span><b>72%</b></div>
+        </div>
+      </div>
+
+      <div class="gate">
+        <div class="no">S2<b>专家盲评</b></div>
+        <div>
+          <h3>让外部专家在不知道算法的情况下独立排序</h3>
+          <div class="crit">终点：<b>8–12 名专家 × 15 例</b>，对 3 套方案的首选一致率 <b>≥70%</b>，组内相关系数 <b>ICC ≥0.70</b>；争议例逐条留档。</div>
+          <div class="fail">未通过：只改表述与排序键，不宣称排序有效；重做一次仍不过即停在内部工具定位。</div>
+        </div>
+        <div class="metrics">
+          <div class="row"><span>工期</span><b>3.5 月</b></div>
+          <div class="row"><span>成本（中位）</span><b>45 万</b></div>
+          <div class="row"><span>一次通过率</span><b>55%</b></div>
+        </div>
+      </div>
+
+      <div class="gate">
+        <div class="no">S3<b>病例回溯</b></div>
+        <div>
+          <h3>用真实随访检验「方向」与「误差」</h3>
+          <div class="crit">终点：<b>20–30 例、12 个月随访</b>，回补方向正确率 <b>≥80%</b>，生理年龄误差 <b>MAE ≤3 年</b>；按 TRIPOD-AI 口径披露缺失与偏倚。</div>
+          <div class="fail">未通过：撤回「可引用」表述，降级为内部讨论工具；误差 &gt;5 年则停止对外使用。</div>
+        </div>
+        <div class="metrics">
+          <div class="row"><span>工期</span><b>13 月</b></div>
+          <div class="row"><span>成本（中位）</span><b>420 万</b></div>
+          <div class="row"><span>一次通过率</span><b>50%</b></div>
+        </div>
+      </div>
+
+      <div class="gate">
+        <div class="no">S4<b>前瞻观察</b></div>
+        <div>
+          <h3>从回顾走向前瞻，排除选择偏倚</h3>
+          <div class="crit">终点：<b>80–150 例、24 个月</b>，MAE ≤3 年且无严重安全事件；伦理审批与试验注册（ChiCTR）齐备。</div>
+          <div class="fail">未通过：不进入注册路径，保持「科研工具」定位。</div>
+        </div>
+        <div class="metrics">
+          <div class="row"><span>工期</span><b>22 月</b></div>
+          <div class="row"><span>成本（中位）</span><b>1,200 万</b></div>
+          <div class="row"><span>一次通过率</span><b>40%</b></div>
+        </div>
+      </div>
+
+      <div class="gate">
+        <div class="no">S5<b>注册合规</b></div>
+        <div>
+          <h3>只有宣称诊疗用途时才走这一步</h3>
+          <div class="crit">终点：按 NMPA 医疗器械软件指导原则完成<b>软件确认（IEC 62304）、风险管理（ISO 14971）与临床评价</b>；分类判定为二类或三类。</div>
+          <div class="fail">未通过：退回非医疗器械定位，删除一切临床用途表述。</div>
+        </div>
+        <div class="metrics">
+          <div class="row"><span>工期</span><b>15 月</b></div>
+          <div class="row"><span>成本（中位）</span><b>600 万</b></div>
+          <div class="row"><span>一次通过率</span><b>50%</b></div>
+        </div>
+      </div>
+
+      <div class="gate">
+        <div class="no">S6<b>落地准入</b></div>
+        <div>
+          <h3>让预算与运维接得住</h3>
+          <div class="crit">终点：院内预算或支付方准入；培训覆盖率 100%，运维 SLA 与版本更新流程落地；每 6 个月重估一次读数。</div>
+          <div class="fail">未通过：停在科研与评审用途，不做规模化部署。</div>
+        </div>
+        <div class="metrics">
+          <div class="row"><span>工期</span><b>8 月</b></div>
+          <div class="row"><span>成本（中位）</span><b>180 万</b></div>
+          <div class="row"><span>一次通过率</span><b>65%</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sec-head"><span class="sec-no">02</span><h2>全球实践对照：这些门不是自拟的</h2></div>
+    <p class="sec-desc">六道门的判据、文档与顺序，对应的是各国对「软件进入临床」的既有要求。差别只在：本系统尚未宣称诊疗用途，所以现在停在 S0–S1 之间。</p>
+    <div class="tblwrap">
+      <table class="tbl">
+        <thead><tr><th style="width:22%">实践</th><th style="width:39%">要求是什么</th><th style="width:39%">对本系统的含义</th></tr></thead>
+        <tbody>
+          <tr><td><b>FDA · SaMD</b><span class="sub"></span></td><td>按 IMDRF 风险分级，落在 510(k)／De Novo／PMA 三条通道之一；软件变更走 PCCP 预先变更方案。</td><td>一旦宣称辅助诊疗决策，S4–S5 必须补齐临床证据与软件确认；只做科研展示则不进入该通道。</td></tr>
+          <tr><td><b>欧盟 · MDR 2017/745</b></td><td>Rule 11：软件按其自身风险分级（IIa／IIb／III），需公告机构（NB）参与与临床评价。</td><td>若在欧洲投放，S3 的回顾数据不足以支撑，S4 前瞻与 PMCF 必须做。</td></tr>
+          <tr><td><b>中国 · NMPA</b></td><td>《医疗器械软件注册审查指导原则（2022）》与人工智能医疗器械审评要点：软件研究资料、算法更新、临床评价。</td><td>二类／三类判定取决于用途表述；「推演／示例参数」可降低被认定为诊疗软件的风险，但不能靠措辞规避。</td></tr>
+          <tr><td><b>临床证据规范</b></td><td>ISO 14155 临床试验管理；TRIPOD-AI／CONSORT-AI 要求预注册、样本量与缺失披露。</td><td>S2 盲评与 S3 回溯必须事先定好终点与统计口径，事后补报告等于没有证据。</td></tr>
+          <tr><td><b>卫生经济评价</b></td><td>成本效果（ICER）与预算影响分析，是预算准入的通行语言。</td><td>系统已给「增量成本 124 万元／回补年」，S6 应把它换成支付方口径的预算影响表，而不是继续讲技术指标。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">说明：以上为公开监管框架的通行要点，具体适用以属地监管口径与最新版本为准；本页不构成合规意见。</p>
+  </section>
+
+  <section class="section">
+    <div class="sec-head"><span class="sec-no">03</span><h2>预测模型：换参数，看结论怎么变</h2></div>
+    <p class="sec-desc">阶段门蒙特卡洛：每个阶段有通过率、成本（对数正态）与工期，失败后 S1–S3 允许一次重试（通过率 +15 个百分点、成本 0.65 倍、工期 0.7 倍）。固定随机种子，结果可复现。</p>
+
+    <div class="panel">
+      <div class="panel-h"><span class="t">参数面板</span><span class="s">N = 5,000 · 种子 20261124 · 拖动即重算</span></div>
+      <div class="panel-b">
+        <div class="scen" id="scen" role="group" aria-label="情景">
+          <button type="button" data-scen="cons" aria-pressed="false">保守</button>
+          <button type="button" data-scen="base" aria-pressed="true">基准</button>
+          <button type="button" data-scen="opt" aria-pressed="false">乐观</button>
+        </div>
+        <div class="controls">
+          <div class="ctl">
+            <label for="mp">通过率系数 <b id="mpv">1.00</b></label>
+            <input id="mp" type="range" min="0.7" max="1.3" step="0.05" value="1">
+          </div>
+          <div class="ctl">
+            <label for="mc">成本系数 <b id="mcv">1.00</b></label>
+            <input id="mc" type="range" min="0.8" max="1.4" step="0.05" value="1">
+          </div>
+          <div class="ctl">
+            <label for="md">工期系数 <b id="mdv">1.00</b></label>
+            <input id="md" type="range" min="0.8" max="1.3" step="0.05" value="1">
+          </div>
+        </div>
+
+        <div class="out">
+          <table>
+            <thead><tr><th>路径</th><th>通过率</th><th>工期 P50</th><th>工期 P80</th><th>成本 P50（含失败）</th><th>成本 P50（成功）</th><th>成本 P90（成功）</th></tr></thead>
+            <tbody id="outBody"></tbody>
+          </table>
+        </div>
+        <div class="note" id="seedNote">结果随参数即时变化；同参数同种子可复现。成本单位：万元人民币。「全口径」含失败沉没成本，可能低于成功者读数，两列不要混用。</div>
+      </div>
+    </div>
+
+    <div class="split">
+      <div class="chartbox">
+        <div class="cb-h"><b>工期分布</b><span id="histTitle">对外可引用路径 · 成功者</span></div>
+        <div class="bars" id="bars" aria-label="工期分布直方图"></div>
+        <div class="axis"><span id="ax0">0</span><span id="ax1"></span><span id="ax2"></span></div>
+        <div class="qs" id="qs"></div>
+      </div>
+      <div class="chartbox">
+        <div class="cb-h"><b>钱花在哪</b><span id="bnPath">对外可引用路径 · 阶段期望支出</span></div>
+        <div class="bn" id="bn"></div>
+        <div class="note">按 5,000 次模拟的阶段支出均值排序；重试与失败沉没成本计入发生阶段。</div>
+      </div>
+    </div>
+    <p class="note">模型局限：阶段之间视为条件独立，未建模「S1 质量高会抬高 S2 通过率」这类相关；成本分布用对数正态近似，未含人力机会成本。</p>
+  </section>
+
+  <section class="section">
+    <div class="sec-head"><span class="sec-no">04</span><h2>停止规则：什么情况下必须停下来</h2></div>
+    <p class="sec-desc">推进路径最容易出问题的地方不是走得慢，而是带着不合格的证据继续走。下面五条是硬停条件，触发即停，不进入下一道门。</p>
+    <div class="kill">
+      <ol>
+        <li><b>k_c 标定失败：</b>置信区间宽于 ±0.20，或估计值与 1.18 偏差超过 0.25 → 停止标定，永久回到 0.95 保守协同，不再声称协同增益。</li>
+        <li><b>盲评不成立：</b>首选一致率 &lt;60% 或 ICC &lt;0.60 → 停止一切对外排序表述，仅保留内部讨论用途。</li>
+        <li><b>回溯误差越界：</b>MAE &gt;5 年或方向正确率 &lt;70% → 撤回「可引用」结论，对外只展示方法与局限，不展示读数。</li>
+        <li><b>预算失控：</b>单阶段实际支出超过预算 1.5 倍且未过门 → 暂停该路径，重排优先级后再决定是否续投。</li>
+        <li><b>安全事件：</b>出现 2 例以上与使用相关的严重安全事件 → 立即停用工具输出，进入复盘，不带病迭代。</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sec-head"><span class="sec-no">05</span><h2>未来 12 个月：最小可行动作</h2></div>
+    <p class="sec-desc">不追求一次走完六道门。先花 12 个月、约 400 万，把 S1 与 S2 做实；这一步的产出决定后面要不要继续投。</p>
+    <div class="plan">
+      <div class="q">
+        <div class="t">Q1 · 0–3 月</div>
+        <h4>k_c 标定</h4>
+        <ul><li>回顾 60 例多系统病例</li><li>重估 12 器官权重</li><li>P1 回归复跑</li></ul>
+        <div class="m">预算 140 万 · 产出：标定报告</div>
+      </div>
+      <div class="q">
+        <div class="t">Q2 · 3–6 月</div>
+        <h4>专家盲评</h4>
+        <ul><li>10 名专家 × 15 例</li><li>一致率与 ICC 统计</li><li>争议例逐条留档</li></ul>
+        <div class="m">预算 40 万 · 产出：盲评报告</div>
+      </div>
+      <div class="q">
+        <div class="t">Q3 · 6–10 月</div>
+        <h4>回溯 12 例</h4>
+        <ul><li>12 个月随访数据</li><li>MAE 与方向正确率</li><li>误差分布图</li></ul>
+        <div class="m">预算 180 万 · 产出：回溯数据集</div>
+      </div>
+      <div class="q">
+        <div class="t">Q4 · 10–12 月</div>
+        <h4>闸门复核</h4>
+        <ul><li>三项判据合并评议</li><li>决定是否进 S3 全量</li><li>更新版本与口径</li></ul>
+        <div class="m">预算 30 万 · 产出：闸门决议</div>
+      </div>
+    </div>
+    <p class="note">合计约 390 万（含 10% 预备费）。按模型，这一段的内部工具路径通过概率约 60%，对外可引用路径约 39%；若三项判据只过两项，正确动作是停在内部工具，而不是加钱硬推。</p>
+  </section>
+
+  <section class="section">
+    <div class="sec-head"><span class="sec-no">06</span><h2>口径与假设</h2></div>
+    <div class="panel">
+      <div class="panel-h"><span class="t">可复现说明</span><span class="s">同参数同种子结果一致</span></div>
+      <div class="panel-b">
+        <p class="note" style="margin-top:0">
+          <b>模型：</b>阶段门蒙特卡洛，N = 5,000，种子 20261124；每阶段通过率 p、成本 C～对数正态（中位 C，σ 见代码）、工期 D～对数正态。<br>
+          <b>重试：</b>仅 S1–S3，失败后有 50% 概率重试一次，通过率 +0.15、成本 0.65×、工期 0.7×。<br>
+          <b>成本口径：</b>「全口径」含失败尝试的沉没成本；「成功者」只统计走完全程的样本。工期仅统计成功者。<br>
+          <b>假设：</b>六段参数为规划假设（依据公开监管框架的常见量级与本院既往项目经验整理），不是行业统计值；真实立项时应以报价、伦理周期与人力成本替换。<br>
+          <b>不做的事：</b>不预测个体疗效，不替代监管判定，不构成投资建议。
+        </p>
+      </div>
+    </div>
+    <div class="foot">
+      <span>ORCS · 推进路径与预测模型 v1.0 · 档案 SUB-0117 / D4</span>
+      <span>阶段 6 · 路径 3 · 模拟 5,000 次</span>
+      <span>规划假设，非监管结论</span>
+      <span><button class="print" type="button" data-print>打印 / 存 PDF</button></span>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+  'use strict';
+  var STAGES = {
+    S1:{name:'参数标定', p:0.72, cost:160, sc:0.35, dur:8,   sd:0.25, retry:true},
+    S2:{name:'专家盲评', p:0.55, cost:45,  sc:0.30, dur:3.5, sd:0.20, retry:true},
+    S3:{name:'病例回溯', p:0.50, cost:420, sc:0.40, dur:13,  sd:0.25, retry:true},
+    S4:{name:'前瞻观察', p:0.40, cost:1200,sc:0.45, dur:22,  sd:0.30, retry:false},
+    S5:{name:'注册合规', p:0.50, cost:600, sc:0.50, dur:15,  sd:0.30, retry:false},
+    S6:{name:'落地准入', p:0.65, cost:180, sc:0.40, dur:8,   sd:0.30, retry:false}
+  };
+  var PATHS = [
+    {id:'internal', name:'内部工具路径', stages:['S1','S2'], short:'S1 → S2'},
+    {id:'external', name:'对外可引用路径', stages:['S1','S2','S3'], short:'S1 → S3'},
+    {id:'register', name:'注册落地路径', stages:['S1','S2','S3','S4','S5','S6'], short:'S1 → S6'}
+  ];
+  var RETRY = {rate:0.5, bump:0.15, cost:0.65, dur:0.70};
+  var N = 5000, SEED = 20261124;
+
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+  function makeRng(seed){
+    var r = mulberry32(seed);
+    return { u:r, normal:function(){var u=0,v=0;while(!u)u=r();while(!v)v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)} };
+  }
+  function q(arr,p){
+    if(!arr.length) return null;
+    var a = arr.slice().sort(function(x,y){return x-y});
+    var i = Math.min(a.length-1, Math.max(0, Math.round(p*(a.length-1))));
+    return a[i];
+  }
+  function avg(arr){ if(!arr.length) return 0; var s=0; for(var i=0;i<arr.length;i++) s+=arr[i]; return s/arr.length; }
+
+  function simulate(cfg){
+    var rng = makeRng(SEED);
+    var res = {};
+    PATHS.forEach(function(path){
+      var runs = [], stageCost = {}, stageTime = {};
+      path.stages.forEach(function(k){ stageCost[k]=[]; stageTime[k]=[]; });
+      for (var n=0; n<N; n++){
+        var cost=0, dur=0, ok=true, spent={};
+        for (var si=0; si<path.stages.length; si++){
+          var key = path.stages[si], s = STAGES[key];
+          var p = Math.min(0.95, s.p*cfg.mp);
+          var c = s.cost*cfg.mc*Math.exp(s.sc*rng.normal());
+          var d = s.dur*cfg.md*Math.exp(s.sd*rng.normal());
+          cost += c; dur += d; spent[key] = (spent[key]||0) + c;
+          if (rng.u() < p) continue;
+          if (s.retry && rng.u() < RETRY.rate){
+            var p2 = Math.min(0.95, p + RETRY.bump);
+            var c2 = c*RETRY.cost, d2 = d*RETRY.dur;
+            cost += c2; dur += d2; spent[key] += c2;
+            if (rng.u() < p2) continue;
+          }
+          ok = false; break;
+        }
+        runs.push({ok:ok, cost:cost, dur:dur});
+        path.stages.forEach(function(k){ stageCost[k].push(spent[k]||0); });
+      }
+      var succ = runs.filter(function(r){return r.ok});
+      res[path.id] = {
+        runs: runs, succ: succ,
+        pass: succ.length/N,
+        dur50: q(succ.map(function(r){return r.dur}), .5),
+        dur80: q(succ.map(function(r){return r.dur}), .8),
+        dur90: q(succ.map(function(r){return r.dur}), .9),
+        cost50: q(runs.map(function(r){return r.cost}), .5),
+        cost90: q(runs.map(function(r){return r.cost}), .9),
+        costOk50: q(succ.map(function(r){return r.cost}), .5),
+        costOk90: q(succ.map(function(r){return r.cost}), .9),
+        stageCost: stageCost
+      };
+    });
+    return res;
+  }
+
+  function fmt(x, d){
+    if (x === null || x === undefined) return '—';
+    if (d === 0) return Math.round(x).toLocaleString('en-US');
+    return (Math.round(x*10)/10).toFixed(1);
+  }
+
+  var R = null, cfg = {mp:1, mc:1, md:1}, curPath = 'external';
+
+  function render(){
+    R = simulate(cfg);
+
+    // 顶部三卡
+    document.getElementById('k1p').innerHTML = fmt(R.internal.pass*100,0) + '<small>% 通过</small>';
+    document.getElementById('k1d').textContent = '中位 ' + fmt(R.internal.dur50,1) + ' 个月 · 全口径成本 ' + fmt(R.internal.cost50,0) + ' 万';
+    document.getElementById('k2p').innerHTML = fmt(R.external.pass*100,0) + '<small>% 通过</small>';
+    document.getElementById('k2d').textContent = '中位 ' + fmt(R.external.dur50,1) + ' 个月 · 全口径成本 ' + fmt(R.external.cost50,0) + ' 万';
+    document.getElementById('k3p').innerHTML = fmt(R.register.pass*100,0) + '<small>% 通过</small>';
+    document.getElementById('k3d').textContent = '中位 ' + fmt(R.register.dur50,1) + ' 个月 · 成功者成本 ' + fmt(R.register.costOk50,0) + ' 万';
+
+    // 结果表
+    var rows = '';
+    PATHS.forEach(function(p){
+      var r = R[p.id];
+      rows += '<tr><td><b>' + p.name + '</b><span class="sub" style="display:block;font-size:10.5px;color:#7B9099">' + p.short + '</span></td>' +
+        '<td class="p">' + fmt(r.pass*100,1) + '%</td>' +
+        '<td>' + fmt(r.dur50,1) + ' 月</td>' +
+        '<td>' + fmt(r.dur80,1) + ' 月</td>' +
+        '<td>' + fmt(r.cost50,0) + ' 万</td>' +
+        '<td>' + fmt(r.costOk50,0) + ' 万</td>' +
+        '<td>' + fmt(r.costOk90,0) + ' 万</td></tr>';
+    });
+    document.getElementById('outBody').innerHTML = rows;
+
+    renderHist();
+    renderBottleneck();
+  }
+
+  function renderHist(){
+    var r = R[curPath], ds = r.succ.map(function(x){return x.dur});
+    var bars = document.getElementById('bars');
+    var qs = document.getElementById('qs');
+    var title = document.getElementById('histTitle');
+    var names = {internal:'内部工具路径', external:'对外可引用路径', register:'注册落地路径'};
+    title.textContent = names[curPath] + ' · 成功者 ' + fmt(r.pass*100,0) + '%';
+    if (!ds.length){ bars.innerHTML=''; qs.textContent='当前参数下该路径无成功样本'; return; }
+    var lo = Math.floor(Math.min.apply(null, ds)), hi = Math.ceil(Math.max.apply(null, ds));
+    var span = Math.max(1, hi-lo), step = span <= 12 ? 2 : (span <= 30 ? 4 : (span <= 60 ? 6 : 12));
+    var bins = Math.ceil(span/step), counts = new Array(bins).fill(0);
+    ds.forEach(function(d){ var i = Math.min(bins-1, Math.floor((d-lo)/step)); counts[i]++; });
+    var mx = Math.max.apply(null, counts);
+    var p50 = r.dur50, p50bin = Math.min(bins-1, Math.floor((p50-lo)/step));
+    var html = '';
+    for (var i=0;i<bins;i++){
+      var h = Math.max(1, Math.round(counts[i]/mx*100));
+      html += '<i style="height:' + h + '%" class="' + (i===p50bin?'sel':'') + '" title="' + (lo+i*step) + '–' + (lo+(i+1)*step) + ' 月：' + counts[i] + ' 次"></i>';
+    }
+    bars.innerHTML = html;
+    document.getElementById('ax0').textContent = lo + ' 月';
+    document.getElementById('ax1').textContent = Math.round((lo+hi)/2) + ' 月';
+    document.getElementById('ax2').textContent = hi + ' 月';
+    qs.innerHTML = '<span>P50 <b>' + fmt(r.dur50,1) + ' 月</b></span>' +
+      '<span>P80 <b>' + fmt(r.dur80,1) + ' 月</b></span>' +
+      '<span>P90 <b>' + fmt(r.dur90,1) + ' 月</b></span>' +
+      '<span>样本 <b>' + ds.length.toLocaleString('en-US') + '</b> 次</span>';
+  }
+
+  function renderBottleneck(){
+    var path = null;
+    PATHS.forEach(function(p){ if (p.id===curPath) path = p; });
+    if (!path) return;
+    var total = {}, names = STAGES;
+    path.stages.forEach(function(k){ total[k] = avg(R[curPath].stageCost[k]); });
+    var nameMap = {internal:'内部工具路径', external:'对外可引用路径', register:'注册落地路径'};
+    var bp = document.getElementById('bnPath');
+    if (bp) bp.textContent = nameMap[curPath] + ' · 阶段期望支出';
+    var arr = Object.keys(total).map(function(k){ return {k:k, v: total[k]}; })
+      .sort(function(a,b){ return b.v-a.v; }).slice(0,5);
+    var mx = arr[0] ? arr[0].v : 1;
+    var html = '';
+    arr.forEach(function(o){
+      html += '<div class="row"><span>' + o.k + ' ' + names[o.k].name + '</span>' +
+        '<span class="tk"><i style="width:' + Math.round(o.v/mx*100) + '%"></i></span>' +
+        '<b>' + fmt(o.v,0) + ' 万</b></div>';
+    });
+    document.getElementById('bn').innerHTML = html;
+  }
+
+  // 情景按钮
+  var scenBtns = Array.prototype.slice.call(document.querySelectorAll('#scen button'));
+  scenBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      scenBtns.forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+      b.setAttribute('aria-pressed','true');
+      var v = b.getAttribute('data-scen');
+      var conf = v==='cons' ? {mp:0.85,mc:1.2,md:1.15} : v==='opt' ? {mp:1.2,mc:0.9,md:0.9} : {mp:1,mc:1,md:1};
+      ['mp','mc','md'].forEach(function(k){
+        document.getElementById(k).value = conf[k];
+        document.getElementById(k+'v').textContent = conf[k].toFixed(2);
+      });
+      cfg = conf; render();
+    });
+  });
+
+  ['mp','mc','md'].forEach(function(k){
+    var el = document.getElementById(k);
+    el.addEventListener('input', function(){
+      document.getElementById(k+'v').textContent = parseFloat(el.value).toFixed(2);
+      scenBtns.forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+      cfg[k] = parseFloat(el.value);
+      clearTimeout(el._t);
+      el._t = setTimeout(render, 160);
+    });
+  });
+
+  // 路径切换（点结果表第一列）
+  var outBody = document.getElementById('outBody');
+  outBody.addEventListener('click', function(e){
+    var tr = e.target.closest('tr'); if(!tr) return;
+    var i = Array.prototype.indexOf.call(outBody.children, tr);
+    if (i>=0){ curPath = PATHS[i].id; renderHist(); renderBottleneck(); }
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-print]'), function(b){
+    b.addEventListener('click', function(){ window.print(); });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

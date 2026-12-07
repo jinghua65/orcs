@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ORCS 系统作用与价值评审 · R-0117-01</title>
+<meta name="description" content="对器官替代与功能补偿推演系统（ORCS v3.1，处置跟进至 v3.6）的作用机制、价值结构、关键假设与验证路线做专业自评。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230A6A72'/%3E%3Cpath d='M9 8h14M9 16h9M9 24h12' stroke='%23EDF1F2' stroke-width='2.6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@600&amp;display=swap">
+<style>
+:root{
+  --bg:#EDF1F2; --bg-2:#E3EAEC; --surface:#FBFCFC; --surface-2:#F4F8F8;
+  --ink:#0B1A20; --ink-2:#45606A; --ink-3:#7B9099;
+  --line:#C9D7DA; --line-2:#DFE8EA;
+  --accent:#0A6A72; --accent-deep:#07484E; --accent-soft:#DAE9EA;
+  --alert:#A2402A; --alert-soft:#F2E2DC;
+  --serif:"Noto Serif SC","Songti SC","STSong",serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --maxw:1160px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.62;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{margin:0;font-weight:600;letter-spacing:.01em}
+p{margin:0}
+a{color:var(--accent-deep);text-decoration:none;border-bottom:1px solid var(--line)}
+a:hover{border-bottom-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 16px}
+@media(min-width:768px){.wrap{padding:0 28px}}
+
+/* 顶栏 */
+.topbar{border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;padding:12px 0}
+.brand{display:flex;align-items:center;gap:9px}
+.brand svg{flex:0 0 auto;width:22px;height:22px}
+.brand-name{font-family:var(--serif);font-size:15px;white-space:nowrap}
+.brand-sub{font-size:12.5px;color:var(--ink-3)}
+.topmeta{display:flex;flex-wrap:wrap;gap:5px 14px;font-size:12.5px;color:var(--ink-2)}
+.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:6px;vertical-align:1px}
+
+/* 抬头 */
+.hero{padding:30px 0 26px;display:grid;gap:24px}
+@media(min-width:900px){.hero{grid-template-columns:1.15fr .85fr;gap:40px;padding:44px 0 30px;align-items:start}}
+.eyebrow{font-size:12.5px;color:var(--ink-3);margin-bottom:12px}
+.hero h1{font-family:var(--serif);font-size:clamp(19.5px,calc((100vw - 30px)/17),40px);line-height:1.3}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.lede{margin-top:14px;font-size:14.5px;color:var(--ink-2);line-height:1.8;max-width:36em}
+.lede b{color:var(--ink);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.chip{font-size:12px;line-height:1.5;padding:3px 9px;border:1px solid var(--line);color:var(--ink-2);background:var(--surface)}
+.chip.is-warn{border-color:#E0C3BB;color:var(--alert);background:var(--alert-soft)}
+.chip.is-key{border-color:var(--accent);color:var(--accent-deep);background:var(--accent-soft)}
+
+/* 结论卡 */
+.verdict-card{background:var(--surface);border:1px solid var(--line);padding:18px 18px 16px}
+@media(min-width:768px){.verdict-card{padding:22px 22px 18px}}
+.vc-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:1px solid var(--line-2);padding-bottom:9px}
+.vc-head span{font-size:12px;color:var(--ink-3)}
+.vc-head b{font-size:11.5px;color:var(--alert);background:var(--alert-soft);border:1px solid #E0C3BB;padding:2px 7px;font-weight:500}
+.vc-big{display:flex;align-items:flex-end;gap:9px;margin-top:14px}
+@media(max-width:520px){.vc-big{flex-direction:column;align-items:flex-start;gap:5px}}
+.vc-big .n{font-family:var(--serif);font-size:34px;line-height:1;color:var(--accent-deep);letter-spacing:-.01em}
+.vc-big .t{font-size:12px;color:var(--ink-2);padding-bottom:3px;line-height:1.65}
+.vc-big .t b{color:var(--ink);font-weight:500}
+.vc-list{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.vc-list li{display:grid;grid-template-columns:52px 1fr;gap:10px;font-size:12px;color:var(--ink-2);line-height:1.7}
+.vc-list li .k{color:var(--ink-3);font-size:11.5px;padding-top:1px}
+.vc-list li .v b{color:var(--ink);font-weight:500}
+.vc-foot{margin-top:14px;padding-top:11px;border-top:1px dashed var(--line-2);font-size:11.5px;color:var(--ink-3);line-height:1.65}
+
+/* KPI */
+.kpis{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface)}
+@media(min-width:820px){.kpis{grid-template-columns:repeat(4,1fr)}}
+.kpi{padding:15px 14px 14px;border-right:1px solid var(--line-2);border-bottom:1px solid var(--line-2)}
+.kpi:last-child{border-right:0}
+@media(max-width:819px){.kpi:nth-child(2n){border-right:0}.kpi:nth-child(3),.kpi:nth-child(4){border-bottom:0}}
+.kpi .k{font-size:12px;color:var(--ink-3)}
+.kpi .v{font-size:24px;font-weight:500;margin-top:4px;line-height:1.2}
+.kpi .v small{font-size:12.5px;font-weight:400;color:var(--ink-2);margin-left:3px}
+.kpi .n{font-size:11.5px;color:var(--ink-3);margin-top:3px}
+
+/* 区块 */
+.section{padding:36px 0 8px}
+@media(min-width:768px){.section{padding:50px 0 12px}}
+.sec-head{display:grid;gap:4px 16px;margin-bottom:20px}
+@media(min-width:768px){.sec-head{grid-template-columns:auto 1fr;align-items:baseline}}
+.sec-no{font-family:var(--serif);font-size:13px;color:var(--accent)}
+.sec-title{font-family:var(--serif);font-size:clamp(19px,2.6vw,25px);line-height:1.3}
+.sec-desc{grid-column:1/-1;margin-top:6px;font-size:13.5px;color:var(--ink-2);line-height:1.75;max-width:58em}
+
+/* 数据流 */
+.flow{display:grid;gap:1px;background:var(--line-2);border:1px solid var(--line)}
+@media(min-width:820px){.flow{grid-template-columns:repeat(4,1fr)}}
+.flow .f{background:var(--surface);padding:14px 15px}
+.flow .f .n{font-size:10.5px;color:var(--accent);font-family:var(--serif)}
+.flow .f h4{font-size:12.5px;margin-top:5px;font-weight:500}
+.flow .f p{font-size:11.5px;color:var(--ink-2);line-height:1.7;margin-top:4px}
+.flow .f .o{margin-top:7px;padding-top:7px;border-top:1px dashed var(--line-2);font-size:11px;color:var(--ink-3)}
+
+/* 表格 */
+.tblwrap{overflow-x:auto;border:1px solid var(--line);background:var(--surface)}
+@media(max-width:759px){.tbl{min-width:620px}.panel-h .s{display:none}}
+.tbl{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed}
+.tbl th{text-align:left;font-weight:500;font-size:11px;color:var(--ink-3);padding:9px 10px;background:var(--surface-2);border-bottom:1px solid var(--line)}
+.tbl td{padding:10px;vertical-align:top;color:var(--ink-2);line-height:1.65;border-bottom:1px solid var(--line-2)}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td b{color:var(--ink);font-weight:500}
+.tbl .sub{display:block;font-size:10.5px;color:var(--ink-3);margin-top:2px;line-height:1.5}
+.tbl .num{text-align:right;font-variant-numeric:tabular-nums}
+
+/* 判词徽标 */
+.tagv{display:inline-block;font-size:10.5px;padding:2px 7px;border:1px solid var(--line);white-space:nowrap}
+.t-ok{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-deep)}
+.t-part{color:var(--ink-2);background:var(--surface-2)}
+.t-weak{border-color:#E0C3BB;background:var(--alert-soft);color:var(--alert)}
+
+/* 价值两张 */
+.vgrid{display:grid;gap:14px}
+#matrix{width:100%;height:330px}
+@media(min-width:900px){#matrix{height:352px}}
+.panel{background:var(--surface);border:1px solid var(--line)}
+.panel-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:11px 14px;border-bottom:1px solid var(--line-2)}
+.panel-h .t{font-size:12.5px;font-weight:500}
+.panel-h .s{font-size:11px;color:var(--ink-3)}
+
+/* 失效条件 */
+.cols2{display:grid;gap:1px;background:var(--line-2);border:1px solid var(--line)}
+@media(min-width:760px){.cols2{grid-template-columns:1fr 1fr}}
+.cols2 .c{background:var(--surface);padding:14px 15px}
+.cols2 .c h4{font-size:12.5px;font-weight:500}
+.cols2 .c ul{margin:8px 0 0;padding-left:16px;font-size:11.5px;color:var(--ink-2);line-height:1.75}
+.cols2 .c li{margin-bottom:7px}
+.cols2 .c li b{color:var(--ink);font-weight:500}
+
+/* 时间轴 */
+.tl{display:grid;gap:0;margin-top:4px}
+.tl .row{display:grid;grid-template-columns:12px 1fr;gap:14px;padding-bottom:16px}
+.tl .row:last-child{padding-bottom:0}
+.tl .axis{position:relative;display:flex;justify-content:center}
+.tl .axis::before{content:"";position:absolute;top:2px;bottom:-16px;width:1px;background:var(--line)}
+.tl .row:last-child .axis::before{display:none}
+.tl .node{position:relative;z-index:1;width:9px;height:9px;border-radius:50%;background:var(--accent);margin-top:3px}
+.tl .node.is-next{background:var(--surface);border:1px solid var(--accent)}
+.tl .body{display:grid;gap:4px}
+@media(min-width:760px){.tl .body{grid-template-columns:96px 1fr;gap:4px 18px;align-items:start}}
+.tl .ph{font-size:11.5px;color:var(--ink-3);white-space:nowrap}
+.tl h4{font-size:13px;font-weight:500}
+.tl p{font-size:11.5px;color:var(--ink-2);line-height:1.72}
+.tl .judge{margin-top:5px;font-size:11.5px;color:var(--ink-2);border-left:2px solid var(--accent-soft);padding-left:9px;grid-column:2/-1}
+@media(max-width:759px){.tl .judge{grid-column:1/-1;margin-top:7px}}
+.tl .judge b{color:var(--ink);font-weight:500}
+
+/* 引用块 */
+.cite{margin-top:12px;border:1px solid var(--line);background:var(--surface-2);padding:12px 14px}
+.cite .h{font-size:11px;color:var(--ink-3);margin-bottom:6px}
+.cite ul{margin:0;padding:0;list-style:none;display:grid;gap:3px;font-size:11px;line-height:1.7}
+.cite li .n{color:var(--ink-3);margin-right:6px}
+.cite a{border-bottom-color:var(--line-2)}
+
+.qx{display:flex;flex-wrap:wrap;gap:4px 16px;padding:0 14px 4px;font-size:10.5px;color:var(--ink-3)}
+.mkey{display:none;grid-template-columns:1fr 1fr;gap:3px 10px;padding:6px 14px 4px;font-size:10.5px;color:var(--ink-2)}
+@media(max-width:759px){.mkey{display:grid}}
+.thint{display:none;font-size:10.5px;color:var(--ink-3);margin-top:6px}
+@media(max-width:759px){.thint{display:block}}
+.note{font-size:11.5px;color:var(--ink-3);line-height:1.7;margin-top:10px}
+.pfoot{border-top:1px solid var(--line);margin-top:40px;padding:14px 0 38px;display:flex;flex-wrap:wrap;gap:5px 20px;justify-content:space-between;font-size:11px;color:var(--ink-3)}
+@media print{.topbar,.chips{display:none}.section{padding:16px 0}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#0A6A72"/><path d="M6 6h12M6 12h8M6 18h10" stroke="#EDF1F2" stroke-width="2"/></svg>
+      <span class="brand-name">ORCS · 系统评审</span>
+      <span class="brand-sub">R-0117-01 · 自评</span>
+    </div>
+    <div class="topmeta">
+      <span><span class="dot"></span>评审对象 v3.1 · 处置跟进 v3.6</span>
+      <span>口径：作用 · 价值 · 假设强度</span>
+      <span>2026-11-17</span>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <section class="hero">
+    <div>
+      <p class="eyebrow">系统评审 / 作用与价值 / 内部自评，非第三方评审</p>
+      <h1>它的价值在把判断<em>变成可讨论的</em>，<br>不在把判断变成正确的</h1>
+      <p class="lede">把「器官替代补偿」做成一台推演器后，最容易被误读的地方是：以为它给出了答案。实际发生的变化是——原本靠经验和话语权裁决的多系统取舍，变成一组可以复算、可以比较、可以被反驳的假设。<b>它提高的是判断的一致性与可追溯性，不是判断的正确率。</b></p>
+      <div class="chips">
+        <span class="chip is-key">结论：可用，限用途</span>
+        <span class="chip">证据状态：方法成立、参数未校准</span>
+        <span class="chip is-warn">不可用于个体医疗决策</span>
+      </div>
+    </div>
+
+    <div class="verdict-card">
+      <div class="vc-head"><span>评审结论</span><b>B− 可用但受限</b></div>
+      <div class="vc-big">
+        <span class="n">3/5</span>
+        <span class="t">作用机制成立<br><b>假设 6 条</b>：成立 2 · 部分 2 · 不成立 2</span>
+      </div>
+      <ul class="vc-list">
+        <li><span class="k">作用</span><span class="v">把离散手术事件折算成连续的功能—年龄轴，<b>让不同方案可比较</b>；在预算与风险约束内做<b>保守排序</b>。</span></li>
+        <li><span class="k">价值</span><span class="v">多学科共用一张表（沟通）、预算与风险同时可见（资源配置）、短板决定等级（风险治理）。</span></li>
+        <li><span class="k">上限</span><span class="v">不预测个体结局；不替代临床终点；<b>不含并发症与翻修成本</b>。</span></li>
+        <li><span class="k">下一步</span><span class="v">P2 专家盲评（8–12 人，目标排序一致率 ≥70%），未通过则不对外宣称预测能力。</span></li>
+      </ul>
+      <p class="vc-foot">判词依据见 02–04 节；每条假设均标注可检验方式，未检验项不计入「成立」。</p>
+    </div>
+  </section>
+
+  <div class="kpis">
+    <div class="kpi"><div class="k">作用机制</div><div class="v">5<small>条</small></div><div class="n">3 成立 / 1 部分 / 1 假设</div></div>
+    <div class="kpi"><div class="k">价值维度</div><div class="v">4<small>类</small></div><div class="n">认知 · 沟通 · 配置 · 治理</div></div>
+    <div class="kpi"><div class="k">关键假设</div><div class="v">6<small>条</small></div><div class="n">成立 2 / 部分 2 / 不成立 2</div></div>
+    <div class="kpi"><div class="k">验证阶段</div><div class="v">3<small>阶段</small></div><div class="n">已过 P1，P2 待启动</div></div>
+  </div>
+
+  <!-- 01 -->
+  <section class="section">
+    <div class="sec-head">
+      <span class="sec-no">01</span>
+      <h2 class="sec-title">系统在做什么：一条从储备率到决策动作的链路</h2>
+      <p class="sec-desc">它不是一个数据库，也不是一台预测器。它把 12 个器官系统的功能储备率、6 条替代路径的六维评分、三个全局参数，合成一个生理年龄读数与一组排序。链路上每一段的可解释性，决定了它的价值上限。</p>
+    </div>
+    <div class="flow">
+      <div class="f">
+        <div class="n">输入</div>
+        <h4>12 项功能储备率</h4>
+        <p>每项含权重、年衰减速率、当前储备百分比。基线取自示例受试者，不是人群统计值。</p>
+        <div class="o">输出：亏欠量 = 权重 × (100 − 储备)</div>
+      </div>
+      <div class="f">
+        <div class="n">折算</div>
+        <h4>六维评分 × 器官权重</h4>
+        <p>适配度、免疫负荷、可及性、耐久、成本效率、证据成熟度，合成该器官上该路径的有效恢复率。</p>
+        <div class="o">输出：单项功能恢复量</div>
+      </div>
+      <div class="f">
+        <div class="n">合成</div>
+        <h4>协同增益与多系统叠加</h4>
+        <p>多项干预相加后乘以协同系数，同时累加免疫负荷与单次成本；重编程增益可单独开关。</p>
+        <div class="o">输出：整体回补年数 + 风险 + 投入</div>
+      </div>
+      <div class="f">
+        <div class="n">决策</div>
+        <h4>约束下的排序与区间</h4>
+        <p>在预算与风险容忍内按 80% 下界排序，输出首选 / 可替代 / 超约束，并给出不确定区间。</p>
+        <div class="o">输出：可执行的动作序列</div>
+      </div>
+    </div>
+    <p class="note">这条链路里，<b>唯一被真实世界校准过的环节是「公共假设」——制度口径与行业进展</b>（02、04 节引用）；其余环节是模型内部一致性成立、外部有效性未验证。</p>
+  </section>
+
+  <!-- 02 -->
+  <section class="section">
+    <div class="sec-head">
+      <span class="sec-no">02</span>
+      <h2 class="sec-title">五项作用：它具体改变了哪一个判断动作</h2>
+      <p class="sec-desc">判断作用的标准不是「功能多」，而是「它替换掉了哪一个原本靠经验完成的动作」，以及这个替换是否可被检验。下表按此标准逐条给出判词。</p>
+    </div>
+    <div class="tblwrap">
+      <table class="tbl">
+        <colgroup><col style="width:19%"><col style="width:32%"><col style="width:18%"><col style="width:31%"></colgroup>
+        <thead><tr><th>作用机制</th><th>替换掉的经验动作</th><th>判词</th><th>可检验方式</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>事件 → 曲线</b><span class="sub">统一计量单位</span></td>
+            <td>「这台手术成功了吗」是二元判断，无法跨方案比较。系统把每次替代折算为「回补年数」，使 A 方案与 B 方案在同一轴上可排序。</td>
+            <td><span class="tagv t-ok">成立</span><span class="sub">方法成立，量纲自洽</span></td>
+            <td>同一病例由两位评审独立赋值，比较其方案排序；一致率高说明口径可共享，与预测准确性无关。</td>
+          </tr>
+          <tr>
+            <td><b>六维评分</b><span class="sub">分离「能否」与「值否」</span></td>
+            <td>原本由经验把可行性、风险、费用混在一个直觉里；评分把技术可行性与经济性、证据等级拆成并列维度。</td>
+            <td><span class="tagv t-ok">成立</span><span class="sub">维度取自移植评估惯例</span></td>
+            <td>与专家盲评做秩相关：若六维评分的排序与专家排序显著不一致，说明维度权重需要重设。</td>
+          </tr>
+          <tr>
+            <td><b>组合叠加</b><span class="sub">暴露边际递减与风险累积</span></td>
+            <td>原本倾向「能做几项做几项」；叠加后边际收益递减、免疫负荷与预算同步上升，取舍被迫显性化。</td>
+            <td><span class="tagv t-part">部分成立</span><span class="sub">协同系数为假设值</span></td>
+            <td>敏感性扫描：协同系数在 0.85–1.25 间变动时，首选方案是否发生翻转；翻转即说明结论不稳。</td>
+          </tr>
+          <tr>
+            <td><b>约束排序</b><span class="sub">从最大收益到最坏可接受</span></td>
+            <td>原本比较期望收益；排序改用保守增益（适配度 −6、恢复率 ×0.95、可及性 −8 个百分点），并先过预算与风险闸门。</td>
+            <td><span class="tagv t-ok">成立</span><span class="sub">方法成立，参数未校准</span></td>
+            <td>预算/风险扫描：约束边界移动时首选是否稳定；稳定说明排序不依赖单点参数。</td>
+          </tr>
+          <tr>
+            <td><b>区间披露</b><span class="sub">抑制单点确定性幻觉</span></td>
+            <td>原本只报一个数；现在并列 80% 区间（500 次参数扰动、固定种子可复现），读数从「结论」退为「范围」。</td>
+            <td><span class="tagv t-ok">成立</span><span class="sub">方法成立，扰动范围自设</span></td>
+            <td>区间覆盖率：若有真实随访，检验实际结果落入 80% 区间的比例是否接近 80%。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+<p class="note">五项中没有任何一项声称「预测个体结局」。把作用表述为「改变判断动作」，而不是「提高预测精度」，是这份评审与产品文案之间必须保持的界线。</p>
+  </section>
+
+  <!-- 03 -->
+  <section class="section">
+    <div class="sec-head">
+      <span class="sec-no">03</span>
+      <h2 class="sec-title">价值结构：四类价值与它们的证据强度</h2>
+      <p class="sec-desc">价值不按「听起来重要」排序，而按「决策影响 × 证据强度」定位。右下象限可直接采信，左上象限影响最大但证据最弱——那正是下一步必须验证的部分。</p>
+    </div>
+
+    <div class="vgrid">
+      <div class="tblwrap">
+        <table class="tbl">
+          <colgroup><col style="width:24%"><col style="width:26%"><col style="width:26%"><col style="width:24%"></colgroup>
+          <thead><tr><th>价值</th><th>受益方</th><th>可观测指标</th><th>当前证据</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><b>认知价值</b><span class="sub">把愿望型命题变成可反驳假设</span></td>
+              <td>项目发起方、科研合作方</td>
+              <td>是否产生可检验预测；被证伪时模型是否随之修改</td>
+              <td><span class="tagv t-ok">成立</span></td>
+            </tr>
+            <tr>
+              <td><b>沟通价值</b><span class="sub">跨学科共用一张表</span></td>
+              <td>外科、内科、伦理、财务</td>
+              <td>方案评审轮次、争议点数量、同一术语的解释分歧</td>
+              <td><span class="tagv t-part">部分成立</span><span class="sub">需实测</span></td>
+            </tr>
+            <tr>
+              <td><b>资源配置价值</b><span class="sub">预算与风险同屏</span></td>
+              <td>预算决策者、采购与项目办</td>
+              <td>预算超支率、被否决项的事前识别率</td>
+              <td><span class="tagv t-part">部分成立</span><span class="sub">成本口径待修</span></td>
+            </tr>
+            <tr>
+              <td><b>风险治理价值</b><span class="sub">短板定级、风险同权</span></td>
+              <td>伦理委员会、合规与对外发布</td>
+              <td>宣称与证据的落差、外部评审反对意见数</td>
+              <td><span class="tagv t-ok">成立</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel">
+        <div class="panel-h"><span class="t">价值主张 × 证据强度</span><span class="s">横轴：证据强度 →　纵轴：决策影响 ↑</span></div>
+        <div id="matrix" role="img" aria-label="九项价值主张在证据强度与决策影响上的四象限分布"></div>
+        <div class="qx"><span>左上：必须验证</span><span>右上：优先采信</span><span>左下：暂缓</span><span>右下：记录</span></div>
+        <div class="mkey"><span>1 统一口径</span><span>2 组合取舍</span><span>3 保守排序</span><span>4 区间披露</span><span>5 跨辖区准入</span><span>6 短板定级</span><span>7 协同增益</span><span>8 成本口径</span><span>9 个体预测</span></div>
+        <p class="note" style="padding:0 14px 13px">横轴证据强度（0–100）：越右越有外部依据；纵轴决策影响（0–100）：越上越能改变实际动作。点位为评审赋值，非统计数据。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 -->
+  <section class="section">
+    <div class="sec-head">
+      <span class="sec-no">04</span>
+      <h2 class="sec-title">专业审视：六条关键假设逐条判定</h2>
+      <p class="sec-desc">系统的可信度不取决于界面，而取决于这六条假设。判定标准：是否有外部证据、是否可被证伪、失效时会不会被使用者察觉。</p>
+    </div>
+    <div class="tblwrap">
+      <table class="tbl">
+        <colgroup><col style="width:22%"><col style="width:34%"><col style="width:14%"><col style="width:30%"></colgroup>
+        <thead><tr><th>假设</th><th>支持与反对</th><th>判词</th><th>处置</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>H1</b> 器官功能亏欠可线性折算为全身负荷<span class="sub">权重 × 亏欠量相加</span></td>
+            <td>器官交互是非线性的，存在阈值与代偿效应：肾功能下降早期可由高滤过代偿，心肌储备与肾灌注互为因果。线性叠加是工程近似，不是生理事实。</td>
+            <td><span class="tagv t-weak">存疑</span></td>
+            <td>保留线性结构以便复算，界面明示「可加性是模型假设」；后续用真实病例检验可加性偏差。<span class="sub">v3.4 已实施：03 章新增「回补构成」，把总回补按权重拆到各项，并标注只示相对权重、不作归因；实验性增益单列一行，避免与器官项混算。</span></td>
+          </tr>
+          <tr>
+            <td><b>H2</b> 多系统协同增益 1.18 可代表交叉改善<span class="sub">0.85–1.25 区间可调</span></td>
+            <td>方向可能相反：多系统干预同时抬高免疫抑制总量，感染与肿瘤风险上升，净效应在部分人群中为负。区间来自经验，无个体校准。</td>
+            <td><span class="tagv t-weak">存疑</span></td>
+            <td>把协同系数从「默认增益」改为「待标定参数」；对负向情形补一个敏感性提示，而不是只给增益。<span class="sub">v3.2 已实施：参数标注「未标定」，免疫负荷 ≥62 时提示并支持一键按 0.95 重算。</span></td>
+          </tr>
+          <tr>
+            <td><b>H3</b> 生理年龄可作为统一输出指标<span class="sub">功能年龄 ≠ 生物学年龄</span></td>
+            <td>方向上与生物年龄时钟一致：基于常规病历的 Transformer 模型可在约 968 万人、2463 万次就诊规模上估计生物学年龄；但本系统输出的是功能性合成指标，不能与甲基化或检验值互换。</td>
+            <td><span class="tagv t-part">部分成立</span></td>
+            <td>已在界面标注「功能性合成指标」；禁止把它写成临床终点或疗效指标。</td>
+          </tr>
+          <tr>
+            <td><b>H4</b> 可及性由制度与支付决定<span class="sub">不是技术能力读数</span></td>
+            <td>有直接外部依据：GODT 2024 年报显示全球移植 173,727 例、668,160 人等待、31,853 人在等待中死亡；中国以国务院令 767 建立统一分配系统；欧盟 SoHO 条例 2027 年适用；美国以 OPTN/UNOS 分配并保留现有评分。</td>
+            <td><span class="tagv t-ok">成立</span></td>
+            <td>维持按辖区差异赋值，引用来源常驻页面；辖区切换时同步改变可及性。</td>
+          </tr>
+          <tr>
+            <td><b>H5</b> 单次投入即可比较方案经济性<span class="sub">不含维持与翻修</span></td>
+            <td>不成立。移植后终身免疫抑制、感染与排斥处理、移植物失功后的再替代，都是主要成本项；只算单次投入会系统性低估高免疫负荷路径的真实代价。</td>
+            <td><span class="tagv t-weak">不成立</span></td>
+            <td>改为「10 年总成本」与「增量成本效果」两个字段；在改造完成前，界面保持「单次投入」表述并附警示。<span class="sub">v3.2–v3.3 已实施：成本、预算、排序键统一为 10 年总成本，单次投入降为次级读数；补增量成本（万元/回补年），成本效率改按六路径最大成本归一，避免线性扣分触底；v3.4 起术语统一为「十年总成本」，03 章补参数敏感性（单因素 ±1σ）与打印页头。</span></td>
+          </tr>
+          <tr>
+            <td><b>H6</b> 模型/AI 排序可替代经验排序<span class="sub">本系统为启发式排序</span></td>
+            <td>部分成立：系统性综述显示深度学习在移植物存活预测上优于 KDRI、EPTS 等传统评分（C-index 约 0.65–0.72），但多数研究止于模拟验证，尚未进入真实分配；本系统的排序是约束内的保守启发式，不宣称预测。</td>
+            <td><span class="tagv t-part">部分成立</span></td>
+            <td>排序结果定位为「讨论起点」，不作为分配建议；不对外宣称具备预测能力。<span class="sub">v3.5 已实施：加章节目录、一句话结论（结论／代价／风险三栏）、术语速查、方案适用人群提示与两处打印入口——这些是降低误读，不提升精度。</span><span class="sub">v3.6 平台层：元信息与检索策略、图表库双源兜底与运行状态、数据隐私声明与一键清除、快照 JSON 导入导出、版本记录——面向发布与长期维护，不改模型读数。</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="thint">窄屏下表格可横向滑动查看</p>
+    <div class="cite">
+      <div class="h">本节外部依据</div>
+      <ul>
+        <li><span class="n">01</span><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12908642/pdf/tpa-110-e655.pdf" target="_blank" rel="noopener">GODT 2024 年报：全球器官捐献与移植统计</a></li>
+        <li><span class="n">02</span><a href="https://www.gov.cn/zhengce/content/202312/content_6920195.htm" target="_blank" rel="noopener">《人体器官捐献和移植条例》（国务院令第 767 号）</a></li>
+        <li><span class="n">03</span><a href="https://health.ec.europa.eu/blood-tissues-cells-and-organs/overview/new-eu-rules-substances-human-origin_en" target="_blank" rel="noopener">欧盟 SoHO 新规概览</a></li>
+        <li><span class="n">04</span><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12619412/pdf/12882_2025_Article_4576.pdf" target="_blank" rel="noopener">AI 驱动的肾器官分配系统综述（C-index 与落地差距）</a></li>
+        <li><span class="n">05</span><a href="https://literature.chinacdc.cn/xuekefuwu/gonggongweishengxueshuredianzhuiz/202512/t20251229_314312.html" target="_blank" rel="noopener">基于常规临床数据的全生命周期生物时钟（EHRFormer）</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 05 -->
+  <section class="section">
+    <div class="sec-head">
+      <span class="sec-no">05</span>
+      <h2 class="sec-title">失效条件：什么时候它给出的结论一定不可用</h2>
+      <p class="sec-desc">失效条件比适用条件更需要写明。以下四类情形下，系统的输出只能作为讨论素材，不能进入任何决策记录。</p>
+    </div>
+    <div class="cols2">
+      <div class="c">
+        <h4>四类失效条件</h4>
+        <ul>
+          <li><b>急性事件叠加</b>：感染、排斥、肿瘤、移植物失功未建模；一旦发生，轨迹与区间同时失效。</li>
+          <li><b>缺乏个体基线</b>：用人群示例替代本人化验与影像数据时，亏欠量与权重都不可信。</li>
+          <li><b>跨辖区直接比较</b>：可及性按辖区赋值，跨国比较须先换算分配规则，否则读数不可比。</li>
+          <li><b>被当作临床终点</b>：「生理年龄下降 9.9 年」不是疗效，不能写入病历、伦理申请或对外宣传。</li>
+        </ul>
+      </div>
+      <div class="c">
+        <h4>不适用场景</h4>
+        <ul>
+          <li><b>个体手术决策</b>：不提供适应证判断，也不预测单例结局。</li>
+          <li><b>监管申报</b>：不构成 RMAT、PMA、IND 或伦理审查所需的任何证据。</li>
+          <li><b>费用结算</b>：单次投入口径不等于实际支付，不能用于报价或预算执行。</li>
+          <li><b>对外承诺</b>：任何「返老还童」「逆转衰老」表述都超出模型可支持的结论范围。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 -->
+  <section class="section">
+    <div class="sec-head">
+      <span class="sec-no">06</span>
+      <h2 class="sec-title">价值验证路线：三步证明它值得被用</h2>
+      <p class="sec-desc">价值不能靠叙述证明。三个阶段各有明确判据，未通过则下调对外表述，而不是调整指标。</p>
+    </div>
+    <div class="tl">
+      <div class="row">
+        <div class="axis"><span class="node"></span></div>
+        <div class="body">
+          <span class="ph">P1 · 已完成</span>
+          <div>
+            <h4>内部一致性</h4>
+            <p>量纲闭合、极值单调、参数敏感性（可及性、协同系数、重编程开关）逐一验证；空组合回落到基线 66.4 岁，区间显示为空。</p>
+          </div>
+          <p class="judge"><b>通过判据</b>：同一输入两次运行结果一致；单调性无反例；敏感性扫描可复现。<span class="tagv t-ok" style="margin-left:6px">已通过</span></p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="axis"><span class="node is-next"></span></div>
+        <div class="body">
+          <span class="ph">P2 · 4–8 周</span>
+          <div>
+            <h4>专家盲评校准</h4>
+            <p>8–12 名移植、老年医学与伦理专家，对同一批 3 套方案独立排序，与本系统排序比对；重大分歧须记录理由并回溯到某一维度权重。</p>
+          </div>
+          <p class="judge"><b>通过判据</b>：首选方案一致率 ≥ 70%；前十位排序的秩相关 ≥ 0.6。<b>不通过</b>：重设维度权重，仍不通过则撤销「决策支持」定位。</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="axis"><span class="node is-next"></span></div>
+        <div class="body">
+          <span class="ph">P3 · 3–6 月</span>
+          <div>
+            <h4>真实病例回溯</h4>
+            <p>20–30 例多病共存病例，用 12 个月后的功能状态检验回补方向与幅度；同时检验 80% 区间的实际覆盖率。</p>
+          </div>
+          <p class="judge"><b>通过判据</b>：方向正确率 ≥ 80%；幅度误差 ≤ ±3 年；区间覆盖率 70–90%。<b>不通过</b>：仅在内部评审使用，不发布。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <p class="note" style="margin-top:24px">全篇口径：本报告为系统内部自评，作者即系统设计者，存在确认偏误风险；结论以「可被检验的判据」替代「可信度声明」。所有行业数据均标注来源，模型参数为示例估值，不取自这些统计。</p>
+
+</div>
+</main>
+
+<div class="wrap">
+  <div class="pfoot">
+    <span>ORCS · 系统作用与价值评审 R-0117-01 · 自评</span>
+    <span>评审对象 v3.1 · 处置跟进 v3.6 · 档案 SUB-0117 / D4</span>
+    <span>不构成医疗建议、投资建议或监管证据</span>
+  </div>
+</div>
+
+<script src="https://fastly.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  if (!window.echarts) return;
+  var dom = document.getElementById('matrix');
+  if (!dom) return;
+
+  /* x 证据强度 / y 决策影响；c=已采信，w=待验证 */
+  var pts = [
+    {n:'统一计量口径', s:'统一口径', x:58, y:82, pos:'right'},
+    {n:'组合取舍显性化', s:'组合取舍', x:53, y:88, pos:'right'},
+    {n:'约束下保守排序', s:'保守排序', x:66, y:70, pos:'right'},
+    {n:'不确定区间披露', s:'区间披露', x:58, y:54, pos:'right'},
+    {n:'跨辖区准入口径', s:'跨辖区准入', x:90, y:64, pos:'left'},
+    {n:'短板定级与风险同权', s:'短板定级', x:78, y:76, pos:'top'},
+    {n:'协同增益 1.18', s:'协同增益', x:34, y:74, pos:'right'},
+    {n:'单次成本可比较', s:'成本口径', x:26, y:50, pos:'right'},
+    {n:'个体结局预测', s:'个体预测', x:18, y:92, pos:'right'}
+  ];
+  var POS = {right:'right', left:'left', top:'top'};
+
+  var narrow = dom.clientWidth < 760;
+  var chart = echarts.init(dom, null, {renderer:'canvas'});
+  chart.setOption({
+    animationDuration:420,
+    grid:{left:54, right:34, top:34, bottom:44},
+    xAxis:{
+      min:0, max:100, name:'',
+      axisLine:{lineStyle:{color:'#C9D7DA'}}, axisTick:{show:false},
+      splitLine:{lineStyle:{color:'#DFE8EA'}},
+      axisLabel:{color:'#7B9099', fontSize:10.5}
+    },
+    yAxis:{
+      min:0, max:100, name:'',
+      axisLine:{lineStyle:{color:'#C9D7DA'}}, axisTick:{show:false},
+      splitLine:{lineStyle:{color:'#DFE8EA'}},
+      axisLabel:{color:'#7B9099', fontSize:10.5}
+    },
+    tooltip:{
+      trigger:'item', backgroundColor:'#0B1A20', borderWidth:0, padding:[6,9],
+      textStyle:{color:'#E6F1F1', fontSize:11.5},
+      formatter:function(p){ return p.data.n + '<br>证据 ' + p.data.x + ' · 影响 ' + p.data.y; }
+    },
+    series:[{
+      type:'scatter',
+      symbolSize:11,
+      data:pts.map(function(p,i){
+        return {
+          value:[p.x, p.y], n:p.n, x:p.x, y:p.y,
+          itemStyle:{
+            color: p.x >= 50 ? '#0A6A72' : '#A2402A',
+            opacity: p.x >= 50 ? .84 : .8,
+            borderColor:'#FBFCFC', borderWidth:1
+          },
+          label:{
+            show:true, position: POS[p.pos], distance:6,
+            fontSize:10.5, color:'#45606A',
+            formatter:function(){ return narrow ? (i+1) : p.s; }
+          }
+        };
+      }),
+      emphasis:{scale:1.15, label:{fontWeight:'bold', color:'#0B1A20'}},
+      markArea:{
+        silent:true, itemStyle:{color:'rgba(10,106,114,0.05)'},
+        label:{show:false},
+        data:[[{xAxis:50, yAxis:50},{xAxis:100, yAxis:100}]]
+      },
+      markLine:{
+        silent:true, symbol:'none',
+        lineStyle:{color:'#C9D7DA', type:'dashed', width:1},
+        label:{show:false},
+        data:[{xAxis:50},{yAxis:50}]
+      }
+    }],
+    graphic: narrow ? [] : [
+      {type:'text', left:56, top:8, style:{text:'证据弱 · 影响大：必须验证', fill:'#A2402A', fontSize:10.5}},
+      {type:'text', right:36, top:8, style:{text:'证据强 · 影响大：优先采信', fill:'#07484E', fontSize:10.5}}
+    ]
+  });
+
+  var t;
+  window.addEventListener('resize', function(){
+    clearTimeout(t);
+    t = setTimeout(function(){
+      var now = dom.clientWidth < 760;
+      if (now !== narrow) { narrow = now; chart.setOption({series:[{data:pts.map(function(p,i){
+        return {value:[p.x,p.y], n:p.n, x:p.x, y:p.y,
+          itemStyle:{color:p.x>=50?'#0A6A72':'#A2402A', opacity:p.x>=50?.84:.8, borderColor:'#FBFCFC', borderWidth:1},
+          label:{show:true, position:POS[p.pos], distance:6, fontSize:10.5, color:'#45606A',
+            formatter:(function(i,p){return function(){return now?(i+1):p.s;};})(i,p)}
+        };
+      })}], graphic:narrow?[]:[
+        {type:'text', left:56, top:8, style:{text:'证据弱 · 影响大：必须验证', fill:'#A2402A', fontSize:10.5}},
+        {type:'text', right:36, top:8, style:{text:'证据强 · 影响大：优先采信', fill:'#07484E', fontSize:10.5}}
+      ]}); }
+      chart.resize();
+    }, 150);
+  });
+});
+</script>
+</body>
+</html>
