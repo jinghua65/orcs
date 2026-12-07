@@ -32,7 +32,7 @@
 <style>
 :root{
   --bg:#EDF1F2; --surface:#FFFFFF; --surface-2:#F6F9F9;
-  --ink:#16292E; --ink-2:#445A61; --ink-3:#7B9099;
+  --ink:#16292E; --ink-2:#445A61; --ink-3:#586D74;
   --line:#D3DCDE; --line-2:#E3EAEC;
   --teal:#0A6A72; --teal-w:#E4F0F1; --terra:#A2402A; --terra-w:#F6E7E3;
   --amber:#8A6A1F; --amber-w:#F5EEDC;
@@ -249,7 +249,7 @@ h2{font-family:var(--serif);font-weight:600;font-size:22px;margin:0}
 
     <div class="tblwrap">
       <table class="tbl">
-        <thead><tr><th style="width:42%">观测结果（95% CI）与判词</th><th style="width:58%">系统动作</th></tr></thead>
+        <thead><tr><th scope="col" style="width:42%">观测结果（95% CI）与判词</th><th scope="col" style="width:58%">系统动作</th></tr></thead>
         <tbody>
           <tr><td>下界 &gt; 1.05，点估计 ≥1.10<br><span class="tag t">协同成立</span></td><td>把「未标定」的 1.00 基准换成实测值，界面标注区间，并按实测值重跑 A/B/C 与排序器。</td></tr>
           <tr><td>异质性显著（Q p&lt;0.05 或 I²&gt;50%），且只有 ≥2 系统层满足「下界 &gt;1.05、点估计 ≥1.10」<br><span class="tag w">分层成立（仅 ≥2 系统）</span></td><td>单系统不启用乘数（按 1.00）；≥2 系统按该层实测值写回，界面同时标注层别与区间，不得对外称「全层协同」。</td></tr>
@@ -303,7 +303,7 @@ h2{font-family:var(--serif);font-weight:600;font-size:22px;margin:0}
       <div class="panel-b">
         <div class="out">
           <table>
-            <thead><tr><th>真实 k_c</th><th>成立</th><th>不足</th><th>反向</th><th>说明</th></tr></thead>
+            <thead><tr><th scope="col">真实 k_c</th><th scope="col">成立</th><th scope="col">不足</th><th scope="col">反向</th><th scope="col">说明</th></tr></thead>
             <tbody id="ocBody"></tbody>
           </table>
         </div>
@@ -350,7 +350,7 @@ h2{font-family:var(--serif);font-weight:600;font-size:22px;margin:0}
 
     <div class="tblwrap">
       <table class="tbl">
-        <thead><tr><th style="width:22%">字段</th><th style="width:40%">定义 / 时点</th><th style="width:38%">用途</th></tr></thead>
+        <thead><tr><th scope="col" style="width:22%">字段</th><th scope="col" style="width:40%">定义 / 时点</th><th scope="col" style="width:38%">用途</th></tr></thead>
         <tbody>
           <tr><td><b>SUBJ_ID</b></td><td>受试编号，脱敏后唯一</td><td>连接随访与事件表</td></tr>
           <tr><td><b>BASE_DATE</b></td><td>基线评估日（T0）</td><td>计算随访窗口</td></tr>
@@ -749,7 +749,7 @@ h2{font-family:var(--serif);font-weight:600;font-size:22px;margin:0}
         '<div><span>95% CI</span><b>' + f2(A.loR) + '–' + f2(A.hiR) + '</b></div>' +
       '</div>' +
       '<div class="verdict ' + cls + '"><div class="vh">判词：' + word + '</div><p>' + act + '</p></div>' +
-      '<table class="mini"><thead><tr><th>分层</th><th>n</th><th>k_c</th><th>95% CI</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+      '<table class="mini"><thead><tr><th scope="col">分层</th><th scope="col">n</th><th scope="col">k_c</th><th scope="col">95% CI</th></tr></thead><tbody>' + rows + '</tbody></table>' +
       '<p class="wbline">异质性：Q ' + A.Q.toFixed(2) + '（df ' + A.df + '，p ' + A.p.toFixed(3) + '）· I² ' + (A.I2*100).toFixed(1) +
         '% · τ² ' + A.tau2.toFixed(4) + ' · 固定合并 ' + f2(A.M) + '（' + f2(A.loF) + '–' + f2(A.hiF) + '）' +
         (res.hetero ? ' · <b>层间差异显著，全层合并值不作写回依据</b>' : ' · 层间同质，固定合并可用') + '。</p>' +
@@ -867,7 +867,7 @@ h2{font-family:var(--serif);font-weight:600;font-size:22px;margin:0}
   });
 })();
 </script>
-<footer style="max-width:1240px;margin:34px auto 0;padding:14px 22px 26px;border-top:1px solid #CBD6D9;font:400 12px/1.7 "Noto Sans SC",-apple-system,sans-serif;color:#7B9099;display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between">
+<footer style="max-width:1240px;margin:34px auto 0;padding:14px 22px 26px;border-top:1px solid #CBD6D9;font:400 12px/1.7 "Noto Sans SC",-apple-system,sans-serif;color:#586D74;display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between">
 <span>示例参数 · <b style="color:#A2402A;font-weight:600">非医疗器械</b> · 不替代临床判断 · 不构成诊断或治疗建议</span>
 <span>ORCS v3.7 · 本页随仓库 main 分支同步发布</span>
 </footer>

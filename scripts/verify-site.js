@@ -197,6 +197,68 @@ if (exists('sw.js')) {
   /serviceWorker/.test(read('docs/index.html')) ? ok('文档索引页已注册 Service Worker') : warn('文档索引页未注册 Service Worker');
 }
 
+/* ---------- 11. 可读性与语义（可量化的无障碍底线） ---------- */
+console.log('\n[11] 可读性与语义');
+const lum = (hex) => {
+  const c = hex.replace('#', '').match(/../g).map((h) => parseInt(h, 16) / 255)
+    .map((v) => (v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)));
+  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+};
+const ratio = (a, b) => {
+  const l1 = lum(a), l2 = lum(b);
+  return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+};
+// 次要文字色在四张浅色底上的最低对比度必须 ≥ 4.5（WCAG 2.1 AA 正文）
+const MUTED = '#586D74';
+const BACKS = ['#EDF1F2', '#FBFCFC', '#F4F8F8', '#F7F9FA'];
+const worst = Math.min(...BACKS.map((b) => ratio(MUTED, b)));
+if (worst >= 4.5) ok('次要文字 ' + MUTED + ' 最低对比度 ' + worst.toFixed(2) + ':1（≥4.5 AA）');
+else bad('次要文字对比度不足：' + worst.toFixed(2) + ':1');
+const regress = PAGES.filter((p) => /#7B9099/i.test(read(p)));
+if (regress.length === 0) ok('旧的低对比灰 #7B9099 已清零（此前 2.93:1）');
+else bad('仍在使用低对比灰：' + regress.join('、'));
+
+PAGES.forEach((p) => {
+  const s = read(p);
+  const ths = [...s.matchAll(/<th(?=[\s>])[^>]*>/g)].map((m) => m[0]);
+  const noScope = ths.filter((t) => !/scope=/.test(t));
+  if (ths.length === 0) ok(p + ' 无表格，跳过 th 检查');
+  else if (noScope.length === 0) ok(p + ' ' + ths.length + ' 个表头全部带 scope');
+  else bad(p + ' 有 ' + noScope.length + ' 个表头缺 scope');
+
+  const blanks = [...s.matchAll(/<a\b[^>]*target="_blank"[^>]*>/g)].map((m) => m[0]);
+  const badBlank = blanks.filter((t) => !/rel="[^"]*noopener/.test(t));
+  if (blanks.length === 0) ok(p + ' 无 target=_blank 外链');
+  else if (badBlank.length === 0) ok(p + ' ' + blanks.length + ' 个新窗口外链均带 noopener');
+  else bad(p + ' 有 ' + badBlank.length + ' 个新窗口外链缺 noopener');
+
+  const ranges = [...s.matchAll(/<input[^>]*type="range"[^>]*>/g)].map((m) => m[0]);
+  // 可读名称两种合法来源：自身 aria-label，或页面里存在 <label for="该 id">
+  const noLabel = ranges.filter((t) => {
+    if (/aria-label=/.test(t)) return false;
+    const id = (t.match(/id="([^"]+)"/) || [])[1];
+    return !(id && new RegExp('<label[^>]*for="' + id + '"').test(s));
+  });
+  if (ranges.length === 0) ok(p + ' 无滑杆输入');
+  else if (noLabel.length === 0) ok(p + ' ' + ranges.length + ' 个滑杆均有可读名称');
+  else bad(p + ' 有 ' + noLabel.length + ' 个滑杆缺可读名称（aria-label 或 label for）');
+});
+
+/* ---------- 12. 离线缓存一致性 ---------- */
+console.log('\n[12] 离线缓存');
+if (exists('sw.js')) {
+  const sw = read('sw.js');
+  const core = [...sw.matchAll(/'(\\?\/orcs[^']*)'/g)].map((m) => m[1].replace(/\\/g, ''));
+  const miss = core.filter((u) => {
+    const rel = u.replace(/^\/orcs\/?/, '').replace(/\/$/, '');
+    if (rel === '') return !exists('index.html');
+    if (u.endsWith('/')) return !exists(rel + '/index.html');
+    return !exists(rel);
+  });
+  if (miss.length === 0) ok('预缓存清单 ' + core.length + ' 项均存在');
+  else bad('预缓存指向不存在的文件：' + miss.join('、'));
+}
+
 /* ---------- 汇总 ---------- */
 console.log('\n================ 汇总 ================');
 console.log('PASS ' + pass + ' · FAIL ' + fails.length + ' · WARN ' + warns.length);

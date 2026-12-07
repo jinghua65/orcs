@@ -32,7 +32,7 @@
 <style>
 :root{
   --bg:#EDF1F2; --surface:#FFFFFF; --surface-2:#F6F9F9;
-  --ink:#16292E; --ink-2:#445A61; --ink-3:#7B9099;
+  --ink:#16292E; --ink-2:#445A61; --ink-3:#586D74;
   --line:#D3DCDE; --line-2:#E3EAEC;
   --teal:#0A6A72; --teal-2:#0E7C85; --teal-w:#E4F0F1;
   --terra:#A2402A; --terra-w:#F6E7E3;
@@ -363,7 +363,7 @@ h2{font-family:var(--serif);font-weight:600;font-size:23px;margin:0;letter-spaci
     <p class="sec-desc">六道门的判据、文档与顺序，对应的是各国对「软件进入临床」的既有要求。差别只在：本系统尚未宣称诊疗用途，所以现在停在 S0–S1 之间。</p>
     <div class="tblwrap">
       <table class="tbl">
-        <thead><tr><th style="width:22%">实践</th><th style="width:39%">要求是什么</th><th style="width:39%">对本系统的含义</th></tr></thead>
+        <thead><tr><th scope="col" style="width:22%">实践</th><th scope="col" style="width:39%">要求是什么</th><th scope="col" style="width:39%">对本系统的含义</th></tr></thead>
         <tbody>
           <tr><td><b>FDA · SaMD</b><span class="sub"></span></td><td>按 IMDRF 风险分级，落在 510(k)／De Novo／PMA 三条通道之一；软件变更走 PCCP 预先变更方案。</td><td>一旦宣称辅助诊疗决策，S4–S5 必须补齐临床证据与软件确认；只做科研展示则不进入该通道。</td></tr>
           <tr><td><b>欧盟 · MDR 2017/745</b></td><td>Rule 11：软件按其自身风险分级（IIa／IIb／III），需公告机构（NB）参与与临床评价。</td><td>若在欧洲投放，S3 的回顾数据不足以支撑，S4 前瞻与 PMCF 必须做。</td></tr>
@@ -405,7 +405,7 @@ h2{font-family:var(--serif);font-weight:600;font-size:23px;margin:0;letter-spaci
 
         <div class="out">
           <table>
-            <thead><tr><th>路径</th><th>通过率</th><th>工期 P50</th><th>工期 P80</th><th>成本 P50（含失败）</th><th>成本 P50（成功）</th><th>成本 P90（成功）</th></tr></thead>
+            <thead><tr><th scope="col">路径</th><th scope="col">通过率</th><th scope="col">工期 P50</th><th scope="col">工期 P80</th><th scope="col">成本 P50（含失败）</th><th scope="col">成本 P50（成功）</th><th scope="col">成本 P90（成功）</th></tr></thead>
             <tbody id="outBody"></tbody>
           </table>
         </div>
@@ -596,7 +596,7 @@ h2{font-family:var(--serif);font-weight:600;font-size:23px;margin:0;letter-spaci
     var rows = '';
     PATHS.forEach(function(p){
       var r = R[p.id];
-      rows += '<tr><td><b>' + p.name + '</b><span class="sub" style="display:block;font-size:10.5px;color:#7B9099">' + p.short + '</span></td>' +
+      rows += '<tr><td><b>' + p.name + '</b><span class="sub" style="display:block;font-size:10.5px;color:#586D74">' + p.short + '</span></td>' +
         '<td class="p">' + fmt(r.pass*100,1) + '%</td>' +
         '<td>' + fmt(r.dur50,1) + ' 月</td>' +
         '<td>' + fmt(r.dur80,1) + ' 月</td>' +
@@ -702,7 +702,7 @@ h2{font-family:var(--serif);font-weight:600;font-size:23px;margin:0;letter-spaci
   render();
 })();
 </script>
-<footer style="max-width:1240px;margin:34px auto 0;padding:14px 22px 26px;border-top:1px solid #CBD6D9;font:400 12px/1.7 "Noto Sans SC",-apple-system,sans-serif;color:#7B9099;display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between">
+<footer style="max-width:1240px;margin:34px auto 0;padding:14px 22px 26px;border-top:1px solid #CBD6D9;font:400 12px/1.7 "Noto Sans SC",-apple-system,sans-serif;color:#586D74;display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between">
 <span>示例参数 · <b style="color:#A2402A;font-weight:600">非医疗器械</b> · 不替代临床判断 · 不构成诊断或治疗建议</span>
 <span>ORCS v3.7 · 本页随仓库 main 分支同步发布</span>
 </footer>

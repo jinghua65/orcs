@@ -1,7 +1,7 @@
 # ORCS · 器官替代与功能补偿推演台
 
 [![Deploy to GitHub Pages](https://github.com/jinghua65/orcs/actions/workflows/pages.yml/badge.svg)](https://github.com/jinghua65/orcs/actions/workflows/pages.yml)
-[![站点校验](https://img.shields.io/badge/verify--site-70%20PASS-0A6A72)](scripts/verify-site.js)
+[![站点校验](https://img.shields.io/badge/verify--site-123%20PASS-0A6A72)](scripts/verify-site.js)
 [![P1 一致性](https://img.shields.io/badge/P1-18%20PASS-0A6A72)](scripts/p1-consistency.js)
 [![License](https://img.shields.io/badge/code-MIT%20%C2%B7%20content-CC%20BY--NC%204.0-4A5C63)](LICENSE)
 
@@ -89,7 +89,7 @@ python3 -m http.server 8080     # 或直接双击 index.html
 | `docs/hypothesis-verdict.md` | H1 判决摘要（示例队列，指纹 a273d5a8） |
 | `docs/data/` | H1 CRF 模板与示例队列 CSV |
 | `scripts/p1-consistency.js` | P1 内部一致性校验：18 条断言，从产物 HTML 抽取内核重算 |
-| `scripts/verify-site.js` | 站点发布门禁：88 项检查（必需文件 / 元信息 / 断链 / 合规声明 / 禁用词 / 版本串 / 依赖预算 / 标题唯一） |
+| `scripts/verify-site.js` | 站点发布门禁：123 项检查（必需文件 / 元信息 / 断链 / 合规声明 / 禁用词 / 版本串 / 依赖预算 / 标题唯一 / 对比度与表头语义 / 离线缓存一致性） |
 | `scripts/h1-analyzer.js` | H1 命令行分析器（随机效应、分层判词、回写 k_c），自带 `--selftest` |
 | `assets/` | 图标（1024 / 512 / 320）、蒙版预览、分享卡、真机截图、商店组图 6 张、特色图 |
 | `.github/workflows/pages.yml` | CI：先跑三项校验（verify / P1 / H1 冒烟），全绿才发布到 Pages |
@@ -97,7 +97,7 @@ python3 -m http.server 8080     # 或直接双击 index.html
 ## 复算与校验
 
 ```bash
-node scripts/verify-site.js           # 88 项站点检查（含信息架构与 SW），退出码 0 = 可发布
+node scripts/verify-site.js           # 123 项站点检查（含信息架构、可读性与 SW），退出码 0 = 可发布
 node scripts/p1-consistency.js        # 18 条断言，退出码 0 = 全部通过
 node scripts/h1-analyzer.js --selftest  # 15/15 自检
 node scripts/h1-analyzer.js docs/data/h1-sample-cohort.csv

@@ -39,7 +39,7 @@
   .print-head .ph-l,.print-head .ph-r{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
   .print-head b{font-size:11.5px;letter-spacing:.02em}
   .print-head .ph-params{flex:0 0 100%;font-size:9px;color:#4A5C63;line-height:1.5}
-  .print-head .ph-note{margin-left:8px;color:#7B9099}
+  .print-head .ph-note{margin-left:8px;color:#586D74}
   .crow .cb i,.srow .st .b{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   #snapPanel{display:none}
   .systemline{display:none!important}
@@ -70,7 +70,7 @@
   --surface-2:#F4F8F8;
   --ink:#0B1A20;
   --ink-2:#45606A;
-  --ink-3:#7B9099;
+  --ink-3:#586D74;
   --line:#C9D7DA;
   --line-2:#DFE8EA;
   --accent:#0A6A72;
@@ -1142,7 +1142,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;background:var(--acce
           <col style="width:7%"><col style="width:9%">
         </colgroup>
         <thead>
-          <tr><th>组织方式</th><th>覆盖 · 窗口</th><th class="num">生理年龄</th><th class="num">回补</th><th class="num">十年总成本</th><th class="num">增量成本</th><th>风险</th><th>证据</th></tr>
+          <tr><th scope="col">组织方式</th><th scope="col">覆盖 · 窗口</th><th scope="col" class="num">生理年龄</th><th scope="col" class="num">回补</th><th scope="col" class="num">十年总成本</th><th scope="col" class="num">增量成本</th><th scope="col">风险</th><th scope="col">证据</th></tr>
         </thead>
         <tbody id="planBody"></tbody>
       </table>
@@ -1165,7 +1165,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;background:var(--acce
         <div class="tblwrap" id="snapTableWrap" style="margin-top:12px;display:none">
           <table class="tbl snaptbl" style="min-width:640px">
             <colgroup><col style="width:26%"><col style="width:12%"><col style="width:12%"><col style="width:15%"><col style="width:15%"><col style="width:8%"><col style="width:12%"></colgroup>
-            <thead><tr><th>快照</th><th class="num">生理年龄</th><th class="num">回补</th><th class="num">十年总成本</th><th class="num">增量成本</th><th>风险</th><th>操作</th></tr></thead>
+            <thead><tr><th scope="col">快照</th><th scope="col" class="num">生理年龄</th><th scope="col" class="num">回补</th><th scope="col" class="num">十年总成本</th><th scope="col" class="num">增量成本</th><th scope="col">风险</th><th scope="col">操作</th></tr></thead>
             <tbody id="snapBody"></tbody>
           </table>
         </div>
@@ -1291,7 +1291,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;background:var(--acce
           <col style="width:11%"><col style="width:29%"><col style="width:19%"><col style="width:24%"><col style="width:17%">
         </colgroup>
         <thead>
-          <tr><th>辖区</th><th>准入路径</th><th>分配机制</th><th>2024–2026 关键进展</th><th>对模型参数的约束</th></tr>
+          <tr><th scope="col">辖区</th><th scope="col">准入路径</th><th scope="col">分配机制</th><th scope="col">2024–2026 关键进展</th><th scope="col">对模型参数的约束</th></tr>
         </thead>
         <tbody>
           <tr>
@@ -1429,7 +1429,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;background:var(--acce
       <div class="tblwrap rk-table" style="border:0">
         <table class="tbl" style="min-width:620px">
           <colgroup><col style="width:29%"><col style="width:10%"><col style="width:14%"><col style="width:15%"><col style="width:16%"><col style="width:16%"></colgroup>
-          <thead><tr><th>替代路径</th><th>适配度</th><th>保守增益</th><th class="num">增量成本</th><th class="num">十年总成本</th><th>结论</th></tr></thead>
+          <thead><tr><th scope="col">替代路径</th><th scope="col">适配度</th><th scope="col">保守增益</th><th scope="col" class="num">增量成本</th><th scope="col" class="num">十年总成本</th><th scope="col">结论</th></tr></thead>
           <tbody id="rankBody"></tbody>
         </table>
       </div>
@@ -1471,7 +1471,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;background:var(--acce
       <div class="tblwrap" style="border:0">
         <table class="tbl aclist" style="min-width:680px">
           <colgroup><col style="width:26%"><col style="width:15%"><col style="width:59%"></colgroup>
-          <thead><tr><th>假设</th><th>判词</th><th>界面处置</th></tr></thead>
+          <thead><tr><th scope="col">假设</th><th scope="col">判词</th><th scope="col">界面处置</th></tr></thead>
           <tbody>
             <tr>
               <td><b>H1</b> 器官亏欠可线性相加<span class="sub">权重 × 亏欠量</span></td>
@@ -2093,14 +2093,14 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;background:var(--acce
         type:'value', min:0, max:120, interval:narrow ? 24 : 12,
         axisLine:{lineStyle:{color:'#C9D7DA'}}, axisTick:{show:false},
         splitLine:{lineStyle:{color:'#F1F5F6'}},
-        axisLabel:{color:'#7B9099', fontSize:narrow ? 10 : 11, margin:12,
+        axisLabel:{color:'#586D74', fontSize:narrow ? 10 : 11, margin:12,
           formatter:function(v){ return v === 0 ? '起始' : (v % 12 === 0 ? (v/12) + ' 年' : ''); }}
       },
       yAxis:{
         type:'value', min:40, max:80, interval:10,
         axisLine:{show:false}, axisTick:{show:false},
         splitLine:{lineStyle:{color:'#E7EEF0'}},
-        axisLabel:{color:'#7B9099', fontSize:narrow ? 10 : 11}
+        axisLabel:{color:'#586D74', fontSize:narrow ? 10 : 11}
       },
       tooltip:{
         trigger:'axis',
@@ -2644,7 +2644,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;background:var(--acce
     if (on){
       if (fb) fb.style.display = 'block';
       radarEl.style.display = 'none';
-      trajEl.innerHTML = '<div data-fb="1" style="padding:26px 16px;font-size:12px;color:#7B9099">图表库未加载，轨迹结论见 05 章方案对比表。</div>';
+      trajEl.innerHTML = '<div data-fb="1" style="padding:26px 16px;font-size:12px;color:#586D74">图表库未加载，轨迹结论见 05 章方案对比表。</div>';
     } else {
       if (fb) fb.style.display = 'none';
       radarEl.style.display = '';
