@@ -70,7 +70,7 @@ self.addEventListener('fetch', (e) => {
           caches.open(CACHE).then((c) => c.put(req, cp));
           return r;
         })
-        .catch(() => caches.match(req).then((m) => m || caches.match('/orcs/')))
+        .catch(() => caches.match(req).then((m) => m || caches.match(BASE)))
     );
     return;
   }

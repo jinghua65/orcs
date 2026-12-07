@@ -632,6 +632,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;background:var(--acce
 .refs a{font-size:11.5px;color:var(--ink-2);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;border-bottom:1px solid transparent;padding:2px 0;line-height:1.6}
 .refs a:hover{color:var(--accent-deep);border-bottom-color:var(--line)}
 .refs a .n{color:var(--ink-3);margin-right:7px}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,10px);background:var(--ink);color:#E6F1F1;font-size:12.5px;padding:9px 16px;border-radius:2px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60;max-width:86vw;text-align:center}
 .toast.is-on{opacity:1;transform:translate(-50%,0)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -1676,6 +1677,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;background:var(--acce
 </main>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="sr-only" id="a11yLive" role="status" aria-live="polite" aria-atomic="true"></div>
 
 <script defer src="https://fastly.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js" onerror="window.__ecFail=1"></script>
 <script>
@@ -2018,6 +2020,34 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;background:var(--acce
     el('kpiEvNote').textContent = RES.n ? '短板项决定等级，重编程为 D' : '尚无干预项';
 
     el('basketSub').textContent = RES.n + ' 项 · ' + moneyTxt(RES.cost);
+    announceReadout();
+  }
+
+  /* 无障碍播报：读数区对读屏用户是「无声重算」，这里把四个 KPI 念一遍。
+     文案全部取自页面上已有的标签，不新增字符串，因此中英两版各念各的语言。 */
+  var a11yTimer = null, a11yBooted = false;
+  function announceReadout(){
+    if (!a11yBooted) return;
+    clearTimeout(a11yTimer);
+    a11yTimer = setTimeout(function(){
+      var box = el('a11yLive'); if (!box) return;
+      var parts = [];
+      Array.prototype.forEach.call(document.querySelectorAll('.kpi'), function(k){
+        var lab = k.querySelector('.k'), val = k.querySelector('.v');
+        if (lab && val){
+          // 读数里 <small> 单位是拼进去的，textContent 会粘成「8.9年」；先补空格再去标签
+          var t = (lab.textContent || '').trim();
+          var v = (val.innerHTML || '')
+            .replace(/<\/?small[^>]*>/gi, ' ')
+            .replace(/<[^>]+>/g, '')
+            .replace(/\s+/g, ' ')
+            .replace(/\s+([\/.,;:)])/g, '$1')
+            .trim();
+          if (t && v) parts.push(t + ' ' + v);
+        }
+      });
+      if (parts.length) box.textContent = parts.join('；');
+    }, 700);
   }
 
   /* ---------- 公式 ---------- */
@@ -2806,6 +2836,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;background:var(--acce
       if (window.__ecFail) loadEchartsFallback();
     }
     markRuntime();
+    a11yBooted = true;
   }
 
   if (document.readyState === 'loading'){

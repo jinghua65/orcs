@@ -42,6 +42,9 @@ jobs:
       - name: 英文版校验（verify-i18n：漏译 / 同构 / 互链 / 可重建）
         run: node scripts/verify-i18n.js
 
+      - name: 无障碍校验（verify-a11y：语义 / 可命名 / 对比度 / 播报）
+        run: node scripts/verify-a11y.js
+
       - name: 收录校验（verify-seo：sitemap / canonical / hreflang 对 / noindex 反向一致性）
         run: node scripts/verify-seo.js
 
