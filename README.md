@@ -77,7 +77,9 @@ python3 -m http.server 8080     # 或直接双击 index.html
 | --- | --- |
 | `index.html` | 主产品 v3.7，单文件自包含（11 个章节 + 打印样式） |
 | `404.html` | 站点兜底页：四个入口 + 合规三句话 |
+| `sw.js` | Service Worker：页面与文档站预缓存，断网可开（HTML 走 network-first，联网永远是新版） |
 | `robots.txt` / `manifest.webmanifest` | 抓取策略（允许抓取、页面自带 noindex）与可安装元信息 |
+| `docs/index.html` | 文档与物料索引：六张卡片 + 按目的选入口（`/docs/` 的落地页） |
 | `docs/listing-kit.html` | 上架物料包 v1.2：路径判定、名称初筛、商店文案、视觉资产、隐私与免责、审核问答、14 项清单、7 天指标 |
 | `docs/listing-copy.html` | 上架文案包 v1.2 的可阅读版（与 `.md` 同源，表格已排版） |
 | `docs/listing-copy.md` | 上架文案包 v1.2（可直接取用的成品文字） |
@@ -87,7 +89,7 @@ python3 -m http.server 8080     # 或直接双击 index.html
 | `docs/hypothesis-verdict.md` | H1 判决摘要（示例队列，指纹 a273d5a8） |
 | `docs/data/` | H1 CRF 模板与示例队列 CSV |
 | `scripts/p1-consistency.js` | P1 内部一致性校验：18 条断言，从产物 HTML 抽取内核重算 |
-| `scripts/verify-site.js` | 站点发布门禁：70 项检查（必需文件 / 元信息 / 断链 / 合规声明 / 禁用词 / 版本串 / 依赖预算 / 标题唯一） |
+| `scripts/verify-site.js` | 站点发布门禁：88 项检查（必需文件 / 元信息 / 断链 / 合规声明 / 禁用词 / 版本串 / 依赖预算 / 标题唯一） |
 | `scripts/h1-analyzer.js` | H1 命令行分析器（随机效应、分层判词、回写 k_c），自带 `--selftest` |
 | `assets/` | 图标（1024 / 512 / 320）、蒙版预览、分享卡、真机截图、商店组图 6 张、特色图 |
 | `.github/workflows/pages.yml` | CI：先跑三项校验（verify / P1 / H1 冒烟），全绿才发布到 Pages |
@@ -95,7 +97,7 @@ python3 -m http.server 8080     # 或直接双击 index.html
 ## 复算与校验
 
 ```bash
-node scripts/verify-site.js           # 70 项站点检查，退出码 0 = 可发布
+node scripts/verify-site.js           # 88 项站点检查（含信息架构与 SW），退出码 0 = 可发布
 node scripts/p1-consistency.js        # 18 条断言，退出码 0 = 全部通过
 node scripts/h1-analyzer.js --selftest  # 15/15 自检
 node scripts/h1-analyzer.js docs/data/h1-sample-cohort.csv

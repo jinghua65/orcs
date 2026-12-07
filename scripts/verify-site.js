@@ -25,10 +25,10 @@ const exists = (p) => fs.existsSync(path.join(ROOT, p));
 /* ---------- 1. 必需文件 ---------- */
 console.log('\n[1] 必需文件');
 const REQUIRED = [
-  'index.html', '404.html', 'robots.txt', 'manifest.webmanifest', 'README.md',
+  'index.html', '404.html', 'robots.txt', 'manifest.webmanifest', 'sw.js', 'README.md',
   'CHANGELOG.md', 'LICENSE', 'DISCLAIMER.md', '.nojekyll',
   '.github/workflows/pages.yml',
-  'docs/README.md', 'docs/listing-kit.html', 'docs/listing-copy.md',
+  'docs/README.md', 'docs/index.html', 'docs/listing-kit.html', 'docs/listing-copy.md',
   'docs/listing-copy.html', 'docs/value-review.html', 'docs/roadmap.html',
   'docs/hypothesis.html', 'docs/hypothesis-verdict.md',
   'docs/data/h1-crf-template.csv', 'docs/data/h1-sample-cohort.csv',
@@ -39,7 +39,7 @@ const REQUIRED = [
 REQUIRED.forEach((f) => (exists(f) ? ok('存在 ' + f) : bad('缺失 ' + f)));
 
 /* ---------- 2. 页面清单 ---------- */
-const PAGES = ['index.html', '404.html', 'docs/listing-kit.html', 'docs/listing-copy.html',
+const PAGES = ['index.html', '404.html', 'docs/index.html', 'docs/listing-kit.html', 'docs/listing-copy.html',
   'docs/value-review.html', 'docs/roadmap.html', 'docs/hypothesis.html']
   .filter((p) => exists(p));
 
@@ -136,6 +136,20 @@ PAGES.forEach((p) => {
   miss.length === 0 ? ok(p + ' 本地引用 ' + local.length + ' 条全部可解析') : bad(p + ' 断链：' + miss.join('、'));
 });
 
+/* ---------- 6.5 标签合法性：a 不得嵌套 ---------- */
+console.log('\n[6.5] 标签合法性');
+PAGES.forEach((p) => {
+  const s = read(p);
+  let depth = 0, badAt = -1;
+  const re = /<a\b[^>]*>|<\/a>/g;
+  let m;
+  while ((m = re.exec(s))) {
+    if (m[0] === '</a>') depth = Math.max(0, depth - 1);
+    else { if (depth > 0) { badAt = m.index; break; } depth++; }
+  }
+  badAt === -1 ? ok(p + ' a 标签无嵌套') : bad(p + p + ' 存在 a 嵌套 @' + badAt);
+});
+
 /* ---------- 7. 版本串一致 ---------- */
 console.log('\n[7] 版本串');
 const idx = read('index.html');
@@ -162,6 +176,26 @@ uniqueExt.length <= 3 ? ok('阻塞型外部依赖 ' + uniqueExt.length + ' 个�
 console.log('\n[9] 标题唯一性');
 const titles = PAGES.map((p) => (read(p).match(/<title>([^<]+)<\/title>/) || [])[1]);
 new Set(titles).size === titles.length ? ok('各页标题互不重复') : bad('存在重复标题');
+
+/* ---------- 10. 站点信息架构 ---------- */
+console.log('\n[10] 站点信息架构');
+const DOC_PAGES = PAGES.filter((p) => p.startsWith('docs/'));
+DOC_PAGES.forEach((p) => {
+  /class="sitebar"/.test(read(p)) ? ok(p + ' 含站点导航条') : bad(p + ' 缺站点导航条');
+});
+if (exists('docs/index.html')) {
+  const hub = read('docs/index.html');
+  const need = ['../', 'listing-kit.html', 'listing-copy.html', 'value-review.html', 'roadmap.html', 'hypothesis.html'];
+  const miss = need.filter((u) => !hub.includes('href="' + u + '"'));
+  miss.length === 0 ? ok('文档索引页覆盖 6 个入口') : bad('文档索引页缺入口：' + miss.join('、'));
+}
+if (exists('sw.js')) {
+  const sw = read('sw.js');
+  /orcs-shell-/.test(sw) && /__BUILD__/.test(sw) ? ok('Service Worker 带可注入的缓存版本') : bad('sw.js 版本占位缺失');
+  /\/orcs\/docs\//.test(sw) ? ok('Service Worker 预缓存文档站') : warn('sw.js 未预缓存文档站');
+  /serviceWorker/.test(read('index.html')) ? ok('产品页已注册 Service Worker（离线可用）') : bad('产品页未注册 Service Worker');
+  /serviceWorker/.test(read('docs/index.html')) ? ok('文档索引页已注册 Service Worker') : warn('文档索引页未注册 Service Worker');
+}
 
 /* ---------- 汇总 ---------- */
 console.log('\n================ 汇总 ================');

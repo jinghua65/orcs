@@ -307,8 +307,15 @@ function consoleText(res, meta, wb){
 /* ---------- 自检 ---------- */
 function selftest(){
   const here = __dirname;
-  const file = path.join(here, 'H1-示例队列.csv');
-  if(!fs.existsSync(file)){ console.error('自检需要 H1-示例队列.csv（与脚本同目录）'); return 1; }
+  // 兼容三种存放位置：与原脚本同目录（历史产物）、仓库 docs/data/、当前工作目录
+  const candidates = [
+    path.join(here, 'H1-示例队列.csv'),
+    path.join(here, '..', 'docs', 'data', 'h1-sample-cohort.csv'),
+    path.join(process.cwd(), 'docs', 'data', 'h1-sample-cohort.csv'),
+    path.join(process.cwd(), 'H1-示例队列.csv')
+  ];
+  const file = candidates.find((p) => fs.existsSync(p));
+  if(!file){ console.error('自检需要示例队列 CSV，已查找：\n - ' + candidates.join('\n - ')); return 1; }
   const text = fs.readFileSync(file,'utf8');
   const parsed = parseCSV(text);
   if(parsed.error){ console.error('自检解析失败：'+parsed.error); return 1; }

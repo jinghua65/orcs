@@ -33,6 +33,9 @@ jobs:
       - name: 产品内部一致性校验（P1，18 断言）
         run: node scripts/p1-consistency.js
 
+      - name: H1 分析器自检（15 条断言）
+        run: node scripts/h1-analyzer.js --selftest
+
       - name: H1 分析器冒烟（示例队列）
         run: node scripts/h1-analyzer.js docs/data/h1-sample-cohort.csv
 
@@ -48,6 +51,9 @@ jobs:
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
+
+      - name: 写入 Service Worker 缓存版本（commit 短哈希）
+        run: sed -i "s/__BUILD__/${GITHUB_SHA::7}/" sw.js && grep -n "'orcs-shell-" sw.js
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
