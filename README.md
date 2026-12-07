@@ -6,6 +6,8 @@
 
 > **示例参数 · 非医疗器械 · 不替代临床判断。** 本仓库的模型用于参数化沟通与决策演练，不构成诊断、治疗、用药或临床决策依据。
 
+**在线访问**：<https://jinghua65.github.io/orcs/> · 上架物料包 <https://jinghua65.github.io/orcs/docs/listing-kit.html> · 价值评审 <https://jinghua65.github.io/orcs/docs/value-review.html>
+
 <p align="center">
   <img src="assets/screenshot-desktop-01-1440x880.png" alt="ORCS 首屏：结论卡与四项关键读数" width="880">
 </p>
