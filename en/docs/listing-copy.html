@@ -118,13 +118,13 @@ Because the argument is about assumptions, not slogans. Each reading carries its
 <tr><td>05</td><td>Ten years, with an 80% interval — not a single line</td><td>Trajectory chart with the uncertainty band and three presets</td></tr>
 <tr><td>06</td><td>A ranker that only orders inside your constraints</td><td>Constraint ranker plus sources and basis table</td></tr>
 </table>
-<div class="box"><b>Known gap:</b> the six store images in <code>/assets/store/</code> carry Chinese captions. Shipping them under an English listing is the most common rejection for bilingual apps — an English set has to be re-shot from <code>/en/</code> with the captions above. Until then, submit the web listing only.</div>
+<div class="box"><b>Shipped:</b> the English set lives in <code>/assets/store/en/</code> — six 1080×1920 PNGs re-shot from the live <code>/en/</code> page by <code>tools/store/shoot-en.py</code>. The Chinese set in <code>/assets/store/</code> belongs to the zh listing; never cross-submit the two, since mismatched screenshot language is the most common rejection for bilingual apps.</div>
 
 <h2>5. Submission status by store</h2>
 <table>
 <tr><th>Store</th><th>Status</th><th>Note</th></tr>
 <tr><td>Web (PWA)</td><td><b>Ready</b></td><td>Installable, offline-capable, privacy page linked. Primary channel.</td></tr>
-<tr><td>Google Play</td><td>Can submit</td><td>Health &amp; Fitness, framed as reference. Data safety: no data collected, no data shared. Needs the English screenshot set.</td></tr>
+<tr><td>Google Play</td><td>Can submit</td><td>Health &amp; Fitness, framed as reference. Data safety: no data collected, no data shared. English screenshot set ready in <code>/assets/store/en/</code>.</td></tr>
 <tr><td>App Store</td><td>Hold</td><td>Health-adjacent apps attract scrutiny; without a named medical reviewer the review risk outweighs the reach.</td></tr>
 <tr><td>Mainland Android stores</td><td>Not recommended</td><td>Medical-adjacent category requires credentials this project does not hold.</td></tr>
 </table>

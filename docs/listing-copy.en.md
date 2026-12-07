@@ -108,7 +108,7 @@ English interface added alongside Chinese, generated from one source so both lan
 | 05 | Ten years, with an 80% interval — not a single line | Trajectory chart with the uncertainty band and the three presets |
 | 06 | A ranker that only orders inside your constraints | Constraint ranker plus sources and basis table |
 
-> The current store images carry Chinese captions. An English set has to be re-shot from `/en/` with the captions above; shipping Chinese screenshots under an English listing is the most common review rejection for bilingual apps.
+> The English set is shipped: `assets/store/en/`, six 1080×1920 PNGs re-shot from the live `/en/` page by `tools/store/shoot-en.py`. The Chinese set in `assets/store/` stays as the zh listing's set — do not cross-submit either one, since shipping Chinese screenshots under an English listing (or the reverse) is the most common review rejection for bilingual apps.
 
 ---
 
@@ -117,7 +117,7 @@ English interface added alongside Chinese, generated from one source so both lan
 | Store | Status | Note |
 | --- | --- | --- |
 | Web (PWA) | Ready | Installable, offline-capable, privacy page linked. Primary channel. |
-| Google Play | Can submit | Category Health & Fitness, framed as reference/education. Data safety: no data collected, no data shared. Needs the English screenshot set. |
+| Google Play | Can submit | Category Health & Fitness, framed as reference/education. Data safety: no data collected, no data shared. English screenshot set ready (`assets/store/en/`). |
 | App Store | Hold | Health-adjacent apps attract scrutiny; without a named medical reviewer the review risk outweighs the reach. |
 | Mainland Android stores | Not recommended | Medical-adjacent category requires credentials this project does not hold. |
 

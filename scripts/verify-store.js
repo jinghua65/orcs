@@ -95,5 +95,26 @@ if (fs.existsSync(enHtml)) {
   ck('英文文案页声明非医疗器械', /not a medical device/i.test(h));
 }
 
+console.log('\n[英文组图 1080×1920]');
+const enDir = p('assets/store/en');
+if (!fs.existsSync(enDir)) {
+  ck('缺失 assets/store/en/', false);
+} else {
+  const files = fs.readdirSync(enDir).filter((f) => f.endsWith('.png')).sort();
+  ck('英文组图恰为 6 张', files.length === 6, files.length + ' 张');
+  [1, 2, 3, 4, 5, 6].forEach((n) => {
+    const f = files.find((x) => x.startsWith('store-0' + n + '-'));
+    if (!f) return ck('缺失英文组图 0' + n, false);
+    const s = pngSize(path.join(enDir, f));
+    ck('EN 0' + n + ' ' + f.replace(/^store-\d+-/, ''), s && s.w === 1080 && s.h === 1920 && s.bytes <= 1024 * 1024, s ? s.w + '×' + s.h + ' · ' + Math.round(s.bytes / 1024) + ' KB' : 'not png');
+  });
+  const noCJK = files.every((f) => !/[\u4e00-\u9fff]/.test(f));
+  ck('英文组图文件名无中文', noCJK);
+}
+ck('英文组图可复现（tools/store/shoot-en.py）', fs.existsSync(p('tools/store/shoot-en.py')));
+if (fs.existsSync(enMd)) {
+  ck('英文文案指向 assets/store/en', fs.readFileSync(enMd, 'utf8').includes('assets/store/en/'));
+}
+
 console.log('\n' + (fail ? fail + ' 项不合格' : '上架素材校验：全部通过'));
 process.exit(fail ? 1 : 0);
