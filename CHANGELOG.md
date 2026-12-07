@@ -2,15 +2,16 @@
 
 语义化版本：主版本 = 模型口径或读数会变；次版本 = 新增章节/能力；修订 = 文案、样式、缺陷。
 
-## 流水线层 v1.1 — 2026-12-07（部署失败不再需要人为补一次空提交）
+## 流水线层 v1.1 — 2026-12-07（部署恢复绿灯，且不再冒 Node 20 警告）
 
-有一次推送后 GitHub 通知里连续四个红叉，线上却是好的。查下来只有一次是真失败，原因在 `deploy-pages` 侧：`No artifacts named "github-pages" were found`——Pages 的 artifact 元数据接口抖动，跟代码无关（官方自己在报错里写「稍后重跑」）。当时的处理是补一个空提交触发重跑。
+推送后 GitHub 通知里连着四个红叉，线上其实是好的。查 Actions 的 Annotations 只有一个真原因：`deploy` 报 `No artifacts named "github-pages" were found`——`upload-pages-artifact@v4` 与 `deploy-pages@v4` 的组合在这个仓库上稳定复现，第一次部署必然拿不到刚上传的 artifact，重试才好。
 
-- **自动重试**：`Deploy` 改为 `continue-on-error: true`，失败后 `sleep 20` 再走一次 `deploy-pages`。基础设施抖动不再变成红叉，也不需要人记着补空提交。
-- **`environment.url` 固定成站点地址**：重试路径下 `steps.deployment.outputs.page_url` 会是空值，写死更稳。
-- **动作版本升级**：`checkout@v4 → v5`、`setup-node@v4 → v5`（Node 20 → 22，与本地一致）、`upload-pages-artifact@v3 → v4`。消除每次运行都冒出来的 Node 20 弃用警告。
-- **打包前自检**：`du -sh` 与文件数在打包阶段先跑，超限会在这一步失败，而不是披着「artifact 找不到」的外衣。
-- **诊断路径**：判断线上是否最新只看 `curl sw.js | grep "const BUILD"`；判断失败原因读 Actions 运行的 Annotations，`deploy` 报 artifact 找不到 = Pages 侧问题，`verify` 报某项 FAIL = 代码问题。
+- **换成 v5 成对版本**：`upload-pages-artifact@v5` + `deploy-pages@v5` + `configure-pages@v6`。同一次运行从「首次失败 + 重试」变成一次通过，总耗时 34s → 28s，注解从 3 errors + 2 warnings 清到 **0**。
+- **保留一次自动重试**：`Deploy` 仍是 `continue-on-error: true`，失败后 `sleep 20` 再走一次 `deploy-pages`。基础设施抖动不该让人补空提交。
+- **动作版本统一到 v5**：`checkout@v5`、`setup-node@v5`（Node 20 → 22，与本地一致），Node 20 弃用警告全部消失。
+- **`environment.url` 写死站点地址**：重试路径下 `steps.deployment.outputs.page_url` 会是空值。
+- **打包前自检**：`du -sh` 与文件数在打包阶段先跑，超限会在这里失败，而不是披着「artifact 找不到」的外衣。
+- **诊断口径**：线上是否最新只看 `curl sw.js | grep "const BUILD"`；红叉先读 Annotations——`deploy` 报 artifact 找不到属 Pages 侧，`verify` 报某步 FAIL 才是代码问题。
 
 ## 分享层 v1.0 — 2026-12-07（中英两张卡，版本号不再对不上）
 
