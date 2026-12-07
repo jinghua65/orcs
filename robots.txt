@@ -1,8 +1,9 @@
-# ORCS · 允许抓取，但页面自带 <meta name="robots" content="noindex">
+# ORCS · 抓取全开；可见页面由 sitemap 列出，未列出的内部文档靠页内 noindex 退出收录。
 # 这样做的原因：需要爬虫真正读到 noindex 才会被移除收录；
 # 若 robots.txt 直接 Disallow，爬虫读不到 noindex，反而可能留下无描述的快照。
-# 如需公开收录：删除各页 <meta name="robots"> 与 docs 下的 noindex 即可。
+# 若要临时全站退出收录：把 index.html 与 en/index.html 的 robots 改回 noindex 并删掉本行 Sitemap。
 User-agent: *
 Allow: /
 Disallow: /docs/data/
 Disallow: /scripts/
+Sitemap: https://jinghua65.github.io/orcs/sitemap.xml

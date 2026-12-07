@@ -89,7 +89,7 @@ python3 -m http.server 8080     # 或直接双击 index.html
 | `index.html` | 主产品 v3.8，单文件自包含（11 个章节 + 打印样式） |
 | `404.html` | 站点兜底页：四个入口 + 合规三句话 |
 | `sw.js` | Service Worker：页面与文档站预缓存，断网可开（HTML 走 network-first，联网永远是新版） |
-| `robots.txt` / `manifest.webmanifest` | 抓取策略（允许抓取、页面自带 noindex）与可安装元信息 |
+| `robots.txt` / `sitemap.xml` / `manifest.webmanifest` | 抓取策略、可收录清单（四条 URL，成对 hreflang）与可安装元信息 |
 | `docs/index.html` | 文档与物料索引：六张卡片 + 按目的选入口（`/docs/` 的落地页） |
 | `docs/listing-kit.html` | 上架物料包 v1.2：路径判定、名称初筛、商店文案、视觉资产、隐私与免责、审核问答、14 项清单、7 天指标 |
 | `docs/listing-copy.html` | 上架文案包 v1.2 的可阅读版（与 `.md` 同源，表格已排版） |
@@ -144,9 +144,10 @@ CI 把这三条串成门禁：`verify` 作业任一失败，`deploy` 作业不�
 
 站点是**可访问但不进搜索索引**的状态，这是刻意的合规选择，不是遗漏：
 
-- 各页 `<meta name="robots" content="noindex">`；`robots.txt` 却**允许**抓取——只有让爬虫读到 `noindex`，页面才会被正式移除；直接 `Disallow` 反而会留下无描述快照。
+- **可收录**：`/`、`/en/`、`/docs/privacy.html`、`/en/docs/privacy.html` 四页，`robots: index,follow`，canonical 自指，成对 hreflang，均列入 `sitemap.xml`。
+- **不收录**：`/docs/*` 的其余工作文档与两版上架文案，`robots: noindex`；`robots.txt` 仍允许抓取，只有让爬虫读到 `noindex` 页面才会被正式移除。
 - `docs/data/` 与 `scripts/` 在 `robots.txt` 里单独排除，避免 CSV 与脚本被当成内容页收录。
-- 要转成公开收录：删掉各页 `noindex`，再把 `robots.txt` 的 `Disallow` 两行去掉即可，无需改结构。
+- 要整站退出收录：把 `index.html` 与 `en/index.html` 的 robots 改回 `noindex,nofollow`、删掉 `robots.txt` 的 `Sitemap` 行并删 `sitemap.xml`，`verify-seo.js` 会立刻拦下不一致。
 - 分享仍然正常：`og:*` + `twitter:card` 指向 `assets/share-card-1200x630.png`，微信/飞书/Telegram 抓到的都是同一张卡。
 
 P1 校验不复制参数，而是从 `index.html` 里抽取模型内核重新执行，再比对预设读数——所以**只要页面里的内核被改动而断言没跟上，它就会失败**。这是本仓库唯一的内置防回归机制，改模型后请先跑它。
