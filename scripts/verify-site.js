@@ -33,6 +33,9 @@ const REQUIRED = [
   'docs/hypothesis.html', 'docs/hypothesis-verdict.md',
   'docs/data/h1-crf-template.csv', 'docs/data/h1-sample-cohort.csv',
   'docs/data/model-parameters.csv',
+  'docs/kc-calibration.html',
+  'docs/data/kc-power.csv',
+  'scripts/kc-power.js',
   'scripts/p1-consistency.js', 'scripts/h1-analyzer.js', 'scripts/verify-site.js',
   'assets/icon-1024.png', 'assets/icon-512.png', 'assets/icon-320.png',
   'assets/share-card-1200x630.png', 'assets/feature-graphic-1024x500.png'
@@ -41,7 +44,8 @@ REQUIRED.forEach((f) => (exists(f) ? ok('存在 ' + f) : bad('缺失 ' + f)));
 
 /* ---------- 2. 页面清单 ---------- */
 const PAGES = ['index.html', '404.html', 'docs/index.html', 'docs/listing-kit.html', 'docs/listing-copy.html',
-  'docs/value-review.html', 'docs/roadmap.html', 'docs/hypothesis.html']
+  'docs/value-review.html', 'docs/roadmap.html', 'docs/hypothesis.html',
+  'docs/kc-calibration.html']
   .filter((p) => exists(p));
 
 /* ---------- 3. 元信息 ---------- */
@@ -177,6 +181,29 @@ if (exists('docs/data/model-parameters.csv')) {
   /scripts\/export-params\.js/.test(idx) ? ok('参数表标注了导出脚本') : warn('参数表未提及导出脚本');
 }
 
+/* ---------- 7.6 k_c 标定页与矩阵一致 ---------- */
+console.log('\n[7.6] k_c 标定');
+if (exists('docs/kc-calibration.html') && exists('docs/data/kc-power.csv')) {
+  const kc = read('docs/kc-calibration.html');
+  const rows = read('docs/data/kc-power.csv').trim().split('\n').slice(1);
+  rows.length === 42 ? ok('样本量矩阵 ' + rows.length + ' 行') : bad('样本量矩阵行数异常：' + rows.length);
+  // CSV 列：尺度,参数,取值,目标半宽,中心数,每中心例数,总例数,说明
+  const cells = rows.map((l) => l.split(','));
+  const f49 = cells.find((c) => c[0] === '固定效应' && c[2] === '0.15' && c[3] === '±0.05');
+  f49 && f49[6] === '49' && /<td class="num hit">49<\/td>/.test(kc)
+    ? ok('表 1 与 CSV 一致（σ=0.15, ±0.05 → 49 例）') : bad('表 1 与 CSV 不一致');
+  const unreach = cells.find((c) => c[0] === '随机效应' && c[2] === '0.10' && c[3] === '±0.05' && c[4] === '1');
+  unreach && unreach[6] === '—' && /不可达/.test(kc) ? ok('随机效应「不可达」口径一致') : bad('随机效应口径不一致');
+  const nr = cells.filter((c) => c[0] === '随机效应' && c[6] === '—').length;
+  (nr === 10 ? ok : bad)('不可达格子 ' + nr + ' 个（应为 10，与表 2 一致）');
+  // 计算器常数必须与脚本同源
+  /Z\s*=\s*1\.959964/.test(kc) && /KC\s*=\s*1\.18/.test(kc) ? ok('页面计算器常数与脚本同源（Z / k_c）') : bad('计算器常数缺失');
+  /id="oV"/.test(kc) && /<script>\s*\(function\(\)\{/.test(kc) ? ok('交互计算器已内联且可执行') : bad('交互计算器缺失');
+  /等级 D|当前等级 <b>D<\/b>/.test(kc) ? ok('页面明写当前等级 D') : bad('未标注当前等级');
+  /非医疗器械/.test(kc) ? ok('标定页含合规声明') : bad('标定页缺合规声明');
+  !/返老还童|逆转衰老|延寿|疗效|治愈/.test(kc) ? ok('标定页无禁用词') : bad('标定页出现禁用词');
+}
+
 /* ---------- 8. 离线与外链预算 ---------- */
 console.log('\n[8] 依赖预算');
 // 只统计真正会阻塞首屏渲染的 stylesheet / script，preconnect、icon 不计入预算
@@ -200,9 +227,9 @@ DOC_PAGES.forEach((p) => {
 });
 if (exists('docs/index.html')) {
   const hub = read('docs/index.html');
-  const need = ['../', 'listing-kit.html', 'listing-copy.html', 'value-review.html', 'roadmap.html', 'hypothesis.html'];
+  const need = ['../', 'listing-kit.html', 'listing-copy.html', 'value-review.html', 'roadmap.html', 'hypothesis.html', 'kc-calibration.html'];
   const miss = need.filter((u) => !hub.includes('href="' + u + '"'));
-  miss.length === 0 ? ok('文档索引页覆盖 6 个入口') : bad('文档索引页缺入口：' + miss.join('、'));
+  miss.length === 0 ? ok('文档索引页覆盖 7 个入口') : bad('文档索引页缺入口：' + miss.join('、'));
 }
 if (exists('sw.js')) {
   const sw = read('sw.js');

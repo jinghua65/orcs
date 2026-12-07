@@ -19,6 +19,7 @@ const CORE = [
   '/orcs/docs/value-review.html',
   '/orcs/docs/roadmap.html',
   '/orcs/docs/hypothesis.html',
+  '/orcs/docs/kc-calibration.html',
   '/orcs/assets/icon-320.png',
   '/orcs/assets/icon-512.png'
 ];

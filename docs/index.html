@@ -59,12 +59,12 @@ a{color:var(--accent)}
 <div class="sitebar" style="background:#123F45;color:#DCE7E8;font:400 12px/1.3 'Noto Sans SC',-apple-system,'Segoe UI',sans-serif">
   <div style="max-width:1240px;margin:0 auto;padding:0 16px;min-height:34px;display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap">
     <span style="font-size:10px;letter-spacing:.16em;color:#8FB0B4">ORCS 文档站</span>
-    <nav aria-label="站点导航" style="display:flex;gap:14px;overflow-x:auto;padding:7px 0;scrollbar-width:none"><a href="../" style="color:#DCE7E8;text-decoration:none;white-space:nowrap;padding-bottom:2px;border-bottom:1px solid transparent;">推演台</a><a href="index.html" style="color:#7FD0D6;text-decoration:none;white-space:nowrap;padding-bottom:2px;border-bottom:1px solid #7FD0D6;font-weight:500;" aria-current="page">文档索引</a><a href="listing-kit.html" style="color:#DCE7E8;text-decoration:none;white-space:nowrap;padding-bottom:2px;border-bottom:1px solid transparent;">物料包</a><a href="listing-copy.html" style="color:#DCE7E8;text-decoration:none;white-space:nowrap;padding-bottom:2px;border-bottom:1px solid transparent;">文案</a><a href="value-review.html" style="color:#DCE7E8;text-decoration:none;white-space:nowrap;padding-bottom:2px;border-bottom:1px solid transparent;">评审</a><a href="roadmap.html" style="color:#DCE7E8;text-decoration:none;white-space:nowrap;padding-bottom:2px;border-bottom:1px solid transparent;">路径</a><a href="hypothesis.html" style="color:#DCE7E8;text-decoration:none;white-space:nowrap;padding-bottom:2px;border-bottom:1px solid transparent;">假说</a></nav>
+    <nav aria-label="站点导航" style="display:flex;gap:14px;overflow-x:auto;padding:7px 0;scrollbar-width:none"><a href="../" style="color:#DCE7E8;text-decoration:none;white-space:nowrap;padding-bottom:2px;border-bottom:1px solid transparent;">推演台</a><a href="index.html" style="color:#7FD0D6;text-decoration:none;white-space:nowrap;padding-bottom:2px;border-bottom:1px solid #7FD0D6;font-weight:500;" aria-current="page">文档索引</a><a href="listing-kit.html" style="color:#DCE7E8;text-decoration:none;white-space:nowrap;padding-bottom:2px;border-bottom:1px solid transparent;">物料包</a><a href="listing-copy.html" style="color:#DCE7E8;text-decoration:none;white-space:nowrap;padding-bottom:2px;border-bottom:1px solid transparent;">文案</a><a href="value-review.html" style="color:#DCE7E8;text-decoration:none;white-space:nowrap;padding-bottom:2px;border-bottom:1px solid transparent;">评审</a><a href="roadmap.html" style="color:#DCE7E8;text-decoration:none;white-space:nowrap;padding-bottom:2px;border-bottom:1px solid transparent;">路径</a><a href="hypothesis.html" style="color:#DCE7E8;text-decoration:none;white-space:nowrap;padding-bottom:2px;border-bottom:1px solid transparent;">假说</a><a href="kc-calibration.html" style="color:#DCE7E8;text-decoration:none;white-space:nowrap;padding-bottom:2px;border-bottom:1px solid transparent;">标定</a></nav>
   </div>
 </div>
 <div class="wrap">
 <div class="kicker">ORCS · 文档与物料索引</div>
-<h1>五份文档，一个产品：从推演到上架、从价值到验证</h1>
+<h1>六份文档，一个产品：从推演到上架、从价值到验证</h1>
 <p class="lead">这里放的是同一套模型在不同场景下的产物。想看数字，进推演台；想判断值不值得用，看价值评审；想对外发布，先看物料包的路径判定，别从文案开始。</p>
 <div class="meta"><span>产品 <b>v3.8</b></span><span>物料包 v1.2</span><span>假说方案 v1.4</span><span>档案 SUB-0117 / D4</span><span>更新 2026-12-07</span></div>
 
@@ -100,12 +100,18 @@ a{color:var(--accent)}
     <div class="d">把「多系统回补存在协同且随免疫负荷衰减」做成可执行方案：判据、样本量、异质性闸（Q / I²）、随机效应与回写口径。</div>
     <div class="p">/orcs/docs/hypothesis.html</div>
   </a>
+  <a class="card" href="kc-calibration.html">
+    <div class="t">k_c 标定门槛 <span class="v">v1.0</span></div>
+    <div class="d">协同系数要多少例、多低的异质性才能从「未标定」升级：样本量矩阵、随机效应、升级阶梯与回写四步。</div>
+    <div class="p">/orcs/docs/kc-calibration.html</div>
+  </a>
 </div>
 
 <h2>按目的选入口</h2>
 <ul>
   <li><b>只想看数字</b> → <a href="../">推演台</a>，首屏四项读数 + 00 章四步指南。</li>
   <li><b>评估可信度</b> → <a href="value-review.html">价值评审</a> 的假设清单 → <a href="hypothesis.html">H1 方案</a> 的检验路径。</li>
+  <li><b>想知道协同系数靠不靠谱</b> → <a href="kc-calibration.html">k_c 标定门槛</a>：当前 0 例实测，升到 C 级要 ≈60 例、I²≤50%。</li>
   <li><b>要对外发布</b> → <a href="listing-kit.html">物料包</a> 00 章路径判定 → <a href="listing-copy.html">文案包</a> 取文字。</li>
   <li><b>要复算</b> → 仓库根目录 <code>node scripts/verify-site.js</code> / <code>node scripts/p1-consistency.js</code> / <code>node scripts/h1-analyzer.js docs/data/h1-sample-cohort.csv</code>。</li>
 </ul>

@@ -631,7 +631,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;background:var(--acce
 .toast.is-on{opacity:1;transform:translate(-50%,0)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}}
-@media print{.btn,.mods,.ctrl,.basket,.toast{display:none!important}.section{padding:18px 0}}
+@media print{.btn,.mods,.ctrl,.basket,.toast,.pfoot-docs{display:none!important}.section{padding:18px 0}}
 /* ---------- 平台层：运行状态 / 版本记录 ---------- */
 .systemline{flex:0 0 100%;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:11px;color:var(--ink-3);margin-top:4px}
 .schip{border:1px solid var(--line);background:var(--surface);padding:2px 7px;font-size:10.5px;letter-spacing:.02em;color:var(--ink-2)}
@@ -850,7 +850,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;background:var(--acce
         <dt>η 方案依从性</dt>
         <dd>方案被真正执行的比例（康复、免疫抑制、随访都算）。拖低它，等于问「如果不按计划做，回补还剩多少」。</dd>
         <dt>k_c 协同系数</dt>
-        <dd>多系统一起做时的交叉改善倍数。未标定，所以页面标「未标定」，并在免疫负荷过高时提示按 0.95 保守重算。</dd>
+        <dd>多系统一起做时的交叉改善倍数。未标定，所以页面标「未标定」，并在免疫负荷过高时提示按 0.95 保守重算。<a href="docs/kc-calibration.html" style="color:#0A6A72">要多少例才能标定 ›</a></dd>
         <dt>免疫负荷</dt>
         <dd>免疫抑制强度的合成分（0–100），取方案均值与峰值各一半；越高越容易把回补被感染、肿瘤抵消。</dd>
         <dt>增量成本</dt>
@@ -1502,7 +1502,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;background:var(--acce
             <tr>
               <td><b>H2</b> 多系统协同 1.18<span class="sub">0.85–1.25 可调</span></td>
               <td><span class="vsc">未标定</span></td>
-              <td>参数名加「未标定」；免疫负荷 ≥62 时弹出负向提示，可一键按 0.95 保守协同重算对照。</td>
+              <td>参数名加「未标定」；免疫负荷 ≥62 时弹出负向提示，可一键按 0.95 保守协同重算对照。升级门槛（例数 / 异质性 / 中心数）见 <a href="docs/kc-calibration.html" style="color:#0A6A72">k_c 标定门槛</a>。</td>
             </tr>
             <tr>
               <td><b>H3</b> 生理年龄可作统一输出<span class="sub">功能年龄 ≠ 生物学年龄</span></td>
@@ -1646,6 +1646,16 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;background:var(--acce
     <span>决策支持原型，非医疗器械，不替代临床判断</span>
     <span>本地计算 · 无上传 · 无埋点</span>
     <span><button class="btn is-ghost" type="button" data-print>打印 / 存 PDF</button></span>
+    <nav class="pfoot-docs" aria-label="文档与数据" style="flex-basis:100%;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;font-size:11.5px;padding-top:6px">
+      <span style="color:#586D74">文档与数据</span>
+      <a href="docs/index.html" style="color:#0A6A72">索引</a>
+      <a href="docs/value-review.html" style="color:#0A6A72">价值评审</a>
+      <a href="docs/hypothesis.html" style="color:#0A6A72">H1 假说</a>
+      <a href="docs/kc-calibration.html" style="color:#0A6A72">k_c 标定门槛</a>
+      <a href="docs/roadmap.html" style="color:#0A6A72">推进路径</a>
+      <a href="docs/listing-kit.html" style="color:#0A6A72">上架物料</a>
+      <a href="docs/data/model-parameters.csv" style="color:#0A6A72">参数清单 CSV</a>
+    </nav>
     <div class="systemline">
       <span class="schip" id="sysChart">图表库 · 待检</span>
       <span class="schip" id="sysStore">本机存储 · 待检</span>

@@ -10,16 +10,19 @@
 | [`value-review.html`](value-review.html) | 系统作用与价值评审 | R-0117-01：价值边界、适用与不适用人群、与替代方案的比较 | v1.0 |
 | [`roadmap.html`](roadmap.html) | 推进路径与预测模型 | 六道门 S1–S6、可量化里程碑、蒙特卡洛 N=5000（种子 20261124） | v1.0 |
 | [`hypothesis.html`](hypothesis.html) | H1 假说检验与预注册 | 主假说、分层、异质性闸（Q / I²）、随机效应、判词规则、回写口径 | v1.4 |
+| [`kc-calibration.html`](kc-calibration.html) | k_c 标定门槛 | 协同系数的实测门槛：每例观测定义、样本量矩阵（固定/随机效应）、升级阶梯 D→C→B、回写四步 | v1.0 |
 | [`hypothesis-verdict.md`](hypothesis-verdict.md) | H1 判决摘要 | 示例队列的当前读数与判词 | — |
 | [`data/h1-crf-template.csv`](data/h1-crf-template.csv) | H1 CRF 模板 | 病例报告表字段定义 | — |
 | [`data/h1-sample-cohort.csv`](data/h1-sample-cohort.csv) | H1 示例队列 | 123 例示例数据（有效 116，指纹 a273d5a8） | — |
+| [`data/kc-power.csv`](data/kc-power.csv) | k_c 样本量矩阵 | 42 行：σ × 目标半宽、τ × 中心数 → 总例数 | — |
 
 ## 建议阅读顺序
 
 1. 先看 `../index.html` 首屏与 00 章使用指南，知道这台推演器怎么用；
 2. 再看 `value-review.html`，确认它值不值得用、什么情况下不该用；
 3. 要对外发布，走 `listing-kit.html` 的 00 章路径判定，别从文案开始；
-4. 要检验模型假设，看 `hypothesis.html` 与 `hypothesis-verdict.md`，并用 `../scripts/h1-analyzer.js` 复算。
+4. 要检验模型假设，看 `hypothesis.html` 与 `hypothesis-verdict.md`，并用 `../scripts/h1-analyzer.js` 复算；
+5. 要判断「这套数到底能不能改口」，看 `kc-calibration.html`：k_c 当前 0 例实测（D 级），升到 C 级约需 60 例且 I²≤50%。
 
 ## 一致性约定
 

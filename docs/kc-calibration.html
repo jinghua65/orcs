@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>k_c 标定门槛 · 要多少例、多低的异质性</title>
+<link rel="canonical" href="https://jinghua65.github.io/orcs/docs/kc-calibration.html">
+<meta name="application-name" content="ORCS">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#0A6A72">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ORCS · 器官替代与功能补偿推演台">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:url" content="https://jinghua65.github.io/orcs/docs/kc-calibration.html">
+<meta property="og:title" content="k_c 标定门槛 · 需要多少例、多低的异质性">
+<meta property="og:description" content="把 k_c 从「未标定」升到可引用的等级需要什么：每例观测定义、固定效应与随机效应的样本量矩阵、异质性上限、升级阶梯与回写四步。当前 0 例实测，等级 D。示例参数，非医疗器械，不替代临床判断。">
+<meta property="og:image" content="https://jinghua65.github.io/orcs/assets/share-card-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ORCS 分享卡：左侧主张，右侧 B 方案三项读数">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="k_c 标定门槛 · 需要多少例、多低的异质性">
+<meta name="twitter:description" content="把 k_c 从「未标定」升到可引用的等级需要什么：每例观测定义、固定效应与随机效应的样本量矩阵、异质性上限、升级阶梯与回写四步。当前 0 例实测，等级 D。示例参数，非医疗器械，不替代临床判断。">
+<meta name="twitter:image" content="https://jinghua65.github.io/orcs/assets/share-card-1200x630.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/orcs/assets/icon-320.png">
+<link rel="manifest" href="/orcs/manifest.webmanifest">
+<meta name="description" content="把 k_c 从「未标定」升到可引用的等级需要什么：每例观测定义、固定效应与随机效应的样本量矩阵、异质性上限、升级阶梯与回写四步。当前 0 例实测，等级 D。示例参数，非医疗器械，不替代临床判断。">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@600&amp;display=swap">
+<style>
+:root{--bg:#EDF1F2;--panel:#FBFCFC;--line:#CBD6D9;--ink:#0B1A20;--sub:#4A5C63;--mute:#586D74;--accent:#0A6A72;--alert:#A2402A;--serif:'Noto Serif SC',Georgia,serif;--sans:'Noto Sans SC',-apple-system,'Segoe UI',sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.75 var(--sans)}
+.wrap{max-width:1100px;margin:0 auto;padding:40px 22px 64px}
+.kicker{font-size:11px;letter-spacing:.18em;color:var(--mute);text-transform:uppercase}
+h1{font:600 30px/1.35 var(--serif);margin:10px 0 12px}
+.lead{max-width:720px;color:var(--sub)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:12px;color:var(--mute);margin:16px 0 30px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.meta b{color:var(--alert);font-weight:600}
+.grid{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:720px){.grid{grid-template-columns:1fr 1fr}}
+.card{display:block;padding:18px 18px 16px;background:var(--panel);border:1px solid var(--line);text-decoration:none;color:inherit;transition:border-color .15s}
+.card:hover{border-color:var(--accent)}
+.card .t{font:600 17px/1.4 var(--serif);display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.card .v{font-size:10.5px;letter-spacing:.06em;color:var(--accent);border:1px solid #B7CFD1;padding:1px 6px;font-family:var(--sans)}
+.card .d{margin-top:7px;font-size:13px;color:var(--sub);line-height:1.7}
+.card .p{margin-top:10px;font-size:11px;color:var(--mute);font-family:ui-monospace,Menlo,monospace;word-break:break-all}
+.card.primary{border-left:3px solid var(--accent);background:#F4F9F9}
+h2{font:600 19px/1.5 var(--serif);margin:38px 0 10px;padding-top:16px;border-top:1px solid var(--line)}
+ol,ul{margin:10px 0 10px 20px;padding:0}
+li{margin:6px 0;color:var(--sub)}
+code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:#E3E9EB;padding:1px 5px}
+.foot{margin-top:42px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--mute);display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between}
+.foot b{color:var(--alert);font-weight:600}
+a{color:var(--accent)}
+
+h2{font:600 19px/1.5 var(--serif);margin:38px 0 10px;padding-top:16px;border-top:1px solid var(--line)}
+h3{font:600 15.5px/1.5 var(--serif);margin:22px 0 6px;color:#123F45}
+p{margin:10px 0}
+ul,ol{margin:10px 0 10px 20px;padding:0;color:var(--sub)}
+li{margin:6px 0}
+code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:#E3E9EB;padding:1px 5px;word-break:break-all}
+.kpis{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);margin:22px 0 8px;grid-template-columns:1fr}
+@media(min-width:760px){.kpis{grid-template-columns:repeat(3,1fr)}}
+.kpi{background:var(--panel);padding:14px 16px}
+.kpi .k{font-size:11px;color:var(--mute);letter-spacing:.04em}
+.kpi .v{font:600 26px/1.2 var(--serif);margin:4px 0 2px;font-variant-numeric:tabular-nums}
+.kpi .n{font-size:11.5px;color:var(--sub);line-height:1.6}
+.kpi.bad .v{color:var(--alert)}
+.kpi.ok .v{color:var(--accent)}
+.tw{overflow-x:auto;border:1px solid var(--line);margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:560px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{background:#E6EDEE;font-weight:600;color:#123F45;white-space:nowrap}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+td.hit{background:#EAF2F1;color:#07484E;font-weight:500}
+td.miss{color:var(--mute)}
+.cap{font-size:11.5px;color:var(--mute);margin:6px 0 0;line-height:1.65}
+.calc{border:1px solid var(--line);background:var(--panel);padding:16px 16px 14px;margin:14px 0 6px}
+.calc .row{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:700px){.calc .row{grid-template-columns:1fr 1fr}}
+.fld{font-size:12px;color:var(--sub)}
+.fld label{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;color:var(--mute);margin-bottom:4px}
+.fld label b{color:var(--ink);font-variant-numeric:tabular-nums}
+.fld input[type=range]{width:100%;accent-color:var(--accent)}
+.fld select{width:100%;padding:6px 8px;font-size:12.5px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.out{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:12px;grid-template-columns:1fr}
+@media(min-width:640px){.out{grid-template-columns:repeat(3,1fr)}}
+.out div{background:#F4F9F9;padding:10px 12px}
+.out .k{font-size:11px;color:var(--mute)}
+.out .v{font:600 19px/1.3 var(--serif);font-variant-numeric:tabular-nums}
+.verdict{margin-top:12px;padding:10px 12px;border:1px solid var(--line);background:#fff;font-size:13px;color:var(--sub)}
+.verdict b{color:var(--ink)}
+.verdict .g{display:inline-block;font:600 12px/1.6 ui-monospace,Menlo,monospace;padding:1px 8px;border:1px solid var(--accent);color:var(--accent);margin-right:8px}
+.foot{margin-top:42px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--mute);display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between}
+.foot b{color:var(--alert);font-weight:600}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="sitebar" style="background:#123F45;color:#DCE7E8;font:400 12px/1.3 'Noto Sans SC',-apple-system,'Segoe UI',sans-serif">
+  <div style="max-width:1240px;margin:0 auto;padding:0 16px;min-height:34px;display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap">
+    <span style="font-size:10px;letter-spacing:.16em;color:#8FB0B4">ORCS 文档站</span>
+    <nav aria-label="站点导航" style="display:flex;gap:14px;overflow-x:auto;padding:7px 0;scrollbar-width:none"><a href="../" style="color:#DCE7E8;text-decoration:none;white-space:nowrap;padding-bottom:2px;border-bottom:1px solid transparent;">推演台</a><a href="index.html" style="color:#DCE7E8;text-decoration:none;white-space:nowrap;padding-bottom:2px;border-bottom:1px solid transparent;">文档索引</a><a href="listing-kit.html" style="color:#DCE7E8;text-decoration:none;white-space:nowrap;padding-bottom:2px;border-bottom:1px solid transparent;">物料包</a><a href="listing-copy.html" style="color:#DCE7E8;text-decoration:none;white-space:nowrap;padding-bottom:2px;border-bottom:1px solid transparent;">文案</a><a href="value-review.html" style="color:#DCE7E8;text-decoration:none;white-space:nowrap;padding-bottom:2px;border-bottom:1px solid transparent;">评审</a><a href="roadmap.html" style="color:#DCE7E8;text-decoration:none;white-space:nowrap;padding-bottom:2px;border-bottom:1px solid transparent;">路径</a><a href="hypothesis.html" style="color:#DCE7E8;text-decoration:none;white-space:nowrap;padding-bottom:2px;border-bottom:1px solid transparent;">假说</a><a href="kc-calibration.html" style="color:#7FD0D6;text-decoration:none;white-space:nowrap;padding-bottom:2px;border-bottom:1px solid #7FD0D6;font-weight:500;" aria-current="page">标定</a></nav>
+  </div>
+</div>
+<div class="wrap">
+<div class="kicker">ORCS · 方法 · k_c 标定</div>
+<h1>把 k_c 从「未标定」变成可引用：<br>需要多少例、多低的异质性</h1>
+<p class="lead">模型里唯一还没有实测支撑的数，是多系统协同系数 k_c。它现在是 1.18，页面标着「未标定」。这一页不讨论它应该多大，只回答一个工程问题：<b>要多少数据、什么质量的数据，才有资格把它从假设改成估计。</b></p>
+<div class="meta"><span>产品 <b>v3.8</b></span><span>对应假设 H2</span><span>当前等级 <b>D</b></span><span>档案 SUB-0117 / D4</span><span>更新 2026-12-07</span></div>
+
+<div class="kpis">
+  <div class="kpi bad"><div class="k">当前实测例数</div><div class="v">0</div><div class="n">k_c = 1.18 是假设值，不参与任何对外结论；页面上标「未标定」不是谦虚，是事实</div></div>
+  <div class="kpi ok"><div class="k">升到 C 级（单队列量级）</div><div class="v">≥60 例</div><div class="n">精度下限 49 例（σ=0.15、±0.05、单中心），等级门槛 60 例，取严者；另需 I² ≤ 50%</div></div>
+  <div class="kpi"><div class="k">升到 B 级（多中心）</div><div class="v">≥150 例</div><div class="n">≥3 中心、I² ≤ 25%、中心间 SD τ ≤ 0.05；A 级不设门槛，因为本模型没有注册级证据通道</div></div>
+</div>
+
+<h2>一、要估的到底是什么</h2>
+<p>k_c 不是「回补年数」，而是<b>实测回补与可加预测的比值</b>。每一例观测都要能算出两个数：模型按各系统独立可加预测的回补年数，以及该例实际观察到的回补年数。</p>
+<ul>
+  <li>每例 <code>k_i = 实测回补 ÷ 可加预测回补</code>；k_i = 1 表示纯可加，&gt;1 表示存在协同。</li>
+  <li>取对数 <code>y_i = ln k_i</code> 再合并：比值分布右偏，取对数后近似正态，区间才不会出现「下限低于 0」这种不可能值。</li>
+  <li>固定效应 <code>SE = σ/√N</code>；随机效应（K 个中心、中心间 SD 为 τ）<code>SE² = σ²/(K·n) + τ²/K</code>。</li>
+  <li>目标写成一句话：<b>k_c 的 95% 区间半宽 ≤ ±0.05</b>（以 k_c 为单位），即「协同到底存不存在、大约多大」能说清楚的最小精度。</li>
+</ul>
+<p class="cap">为什么是 ±0.05：k_c 的实用区间大致是 0.85–1.25。半宽 0.05 意味着能把 1.18 与 1.10、1.25 区分开；半宽 0.15（当前示例队列的水平）只能判断方向，不能给出系数。</p>
+
+<h2>二、算出来的样本量</h2>
+<h3>单中心（固定效应）</h3>
+<div class="tw"><table>
+<caption class="cap" style="caption-side:top;text-align:left;padding:0 0 6px">表 1 · 每例 ln k 的离散度 σ × 目标半宽 → 需要总例数（双侧 95%，Z=1.96，k_c 取 1.18 换算对数尺度）</caption>
+<thead><tr><th scope="col">σ（每例 ln k 的 SD）</th><th scope="col">±0.03</th><th scope="col">±0.05</th><th scope="col">±0.08</th></tr></thead>
+<tbody>
+<tr><td>0.10（观测很干净）</td><td class="num">60</td><td class="num hit">22</td><td class="num hit">9</td></tr>
+<tr><td>0.15（现实预期）</td><td class="num hit">134</td><td class="num hit">49</td><td class="num hit">19</td></tr>
+<tr><td>0.20（含随访噪声）</td><td class="num">238</td><td class="num">86</td><td class="num">34</td></tr>
+<tr><td>0.25（多中心混合）</td><td class="num">372</td><td class="num hit">134</td><td class="num">53</td></tr>
+<tr><td>0.30（口径不统一）</td><td class="num">535</td><td class="num">193</td><td class="num hit">76</td></tr>
+</tbody></table></div>
+<p>注意两个数不是同一件事：表里是<b>精度下限</b>（把区间压到 ±0.05 至少要这么多例），C 级还要求 <b>≥60 例</b> 且 I² ≤ 50%——取严者，所以 σ=0.15、±0.05 的实际门槛是 60 例而不是 49 例。</p>
+<p>读法：<b>σ 比例数更值钱</b>。σ 从 0.20 压到 0.15，所需例数从 86 降到 49（省 43%）；σ 从 0.15 涨到 0.25，例数要 2.7 倍才能补回来。所以标定的第一笔投入应该花在<b>统一测量口径</b>上，而不是先凑例数。</p>
+
+<h3>多中心（随机效应，σ=0.20）</h3>
+<div class="tw"><table>
+<caption class="cap" style="caption-side:top;text-align:left;padding:0 0 6px">表 2 · 中心间 SD τ × 中心数 × 目标半宽 → 需要总例数（σ 固定 0.20，与计算器默认不同；把计算器 σ 调到 0.20 即与表对齐）；「不可达」表示 τ²/K 已经吃掉整个精度预算，加例数无效</caption>
+<thead><tr><th scope="col">τ</th><th scope="col">中心数</th><th scope="col">±0.03</th><th scope="col">±0.05</th><th scope="col">±0.08</th></tr></thead>
+<tbody>
+<tr><td>0（中心完全一致）</td><td>1</td><td class="num">62</td><td class="num">23</td><td class="num">9</td></tr>
+<tr><td>0</td><td>3</td><td class="num">63</td><td class="num">24</td><td class="num">9</td></tr>
+<tr><td>0</td><td>5</td><td class="num">65</td><td class="num">25</td><td class="num">10</td></tr>
+<tr><td>0.05</td><td>1</td><td class="num miss">不可达</td><td class="num miss">不可达</td><td class="num">20</td></tr>
+<tr><td>0.05</td><td>3</td><td class="num miss">不可达</td><td class="num">42</td><td class="num">12</td></tr>
+<tr><td>0.05</td><td>5</td><td class="num">275</td><td class="num">35</td><td class="num">10</td></tr>
+<tr><td>0.10</td><td>1</td><td class="num miss">不可达</td><td class="num miss">不可达</td><td class="num miss">不可达</td></tr>
+<tr><td>0.10</td><td>3</td><td class="num miss">不可达</td><td class="num miss">不可达</td><td class="num">33</td></tr>
+<tr><td>0.10</td><td>5</td><td class="num miss">不可达</td><td class="num miss">不可达</td><td class="num">20</td></tr>
+</tbody></table></div>
+<p>这张表最有用的一行是「不可达」：<b>当中心间差异 τ=0.10 时，单中心无论做多少例，都不可能把半宽压到 ±0.05 以内</b>。也就是说，靠一家中心刷例数解决不了标定问题——这是设计问题，不是工作量问题。</p>
+
+<h2>三、算一下你的设计</h2>
+<div class="calc">
+  <div class="row">
+    <div class="fld"><label>每例 ln k 的 SD（σ）<b id="vS">0.15</b></label><input id="sS" type="range" min="0.05" max="0.40" step="0.01" value="0.15" aria-label="每例对数协同值的标准差，范围 0.05 到 0.40"></div>
+    <div class="fld"><label>目标区间半宽（±h）</label><select id="sH" aria-label="目标区间半宽"><option value="0.03">±0.03（很严）</option><option value="0.05" selected>±0.05（推荐）</option><option value="0.08">±0.08（只判方向）</option></select></div>
+  </div>
+  <div class="row" style="margin-top:10px">
+    <div class="fld"><label>中心数（K）<b id="vK">3</b></label><input id="sK" type="range" min="1" max="8" step="1" value="3" aria-label="参与标定的中心数，范围 1 到 8"></div>
+    <div class="fld"><label>中心间 SD（τ）<b id="vT">0.05</b></label><input id="sT" type="range" min="0" max="0.15" step="0.01" value="0.05" aria-label="中心间标准差，范围 0 到 0.15"></div>
+  </div>
+  <div class="out">
+    <div><div class="k">固定效应所需总例数</div><div class="v" id="oF">—</div></div>
+    <div><div class="k">随机效应所需总例数</div><div class="v" id="oR">—</div></div>
+    <div><div class="k">每中心例数</div><div class="v" id="oN">—</div></div>
+  </div>
+  <div class="verdict" id="oV">—</div>
+</div>
+<p class="cap">计算口径与本仓库 <code>scripts/kc-power.js</code> 完全一致（Z=1.959964，k_c=1.18）。改这里的滑杆不影响模型读数，只影响「要多少例」的结论。</p>
+
+<h2>四、升级阶梯：到什么程度才允许改口</h2>
+<div class="tw"><table>
+<caption class="cap" style="caption-side:top;text-align:left;padding:0 0 6px">表 3 · 证据等级与放行条件（判词口径由 kc-power.js 的 grade() 固化，可复算）</caption>
+<thead><tr><th scope="col">等级</th><th scope="col">条件</th><th scope="col">允许的表述</th><th scope="col">页面处置</th></tr></thead>
+<tbody>
+<tr><td><b>D</b>（当前）</td><td>0 例实测，或 &lt;30 例，或 I² &gt; 50%</td><td>「协同是模型假设，未标定」</td><td>参数名标「未标定」；不参与对外结论；免疫负荷 ≥62 时给负向提示</td></tr>
+<tr><td><b>C−</b></td><td>30–59 例、I² ≤ 50%、单中心</td><td>「单队列提示存在协同，量级区间宽」</td><td>可写入内部材料，仍不进对外文案</td></tr>
+<tr><td><b>C</b></td><td>≥60 例、I² ≤ 50%、单中心</td><td>「单中心估计 k_c ≈ x（±0.05）」</td><td>允许把默认值改为点估计，标注单中心</td></tr>
+<tr><td><b>C+</b></td><td>≥60 例、≥2 中心，但例数或异质性未达 B</td><td>「多中心初步一致」</td><td>同上，另注「多中心但未达 B 门槛」</td></tr>
+<tr><td><b>B</b></td><td>≥150 例、≥3 中心、I² ≤ 25%、τ ≤ 0.05</td><td>「多中心一致，k_c ≈ x（±0.05）」</td><td>可作为默认值并写入方法章；仍需注明非注册证据</td></tr>
+<tr><td><b>A</b></td><td>不设</td><td>—</td><td>本模型没有注册临床研究通道，任何情况下不标 A；标了就是虚假陈述</td></tr>
+</tbody></table></div>
+
+<h2>五、和现有 H1 方案怎么接</h2>
+<p>H1 预注册方案已经定义了判据、CRF 与异质性闸。这一页只补一件事：<b>过了闸之后，够不够格改口。</b>两者的接口是四步，缺一步都不算标定完成。</p>
+<ol>
+  <li><b>过闸</b>——先看 I² 与 Q：当前示例队列 I² = 77.3%、Q = 8.81（p = 0.012），合并值 1.19（1.04–1.33）半宽 ±0.145。半宽是目标（±0.05）的近 3 倍，<b>只能判方向，不能给系数</b>。</li>
+  <li><b>看亚组</b>——≥2 系统亚组 1.25（1.14–1.37），半宽 ±0.115，同样未达精度；分层成立不等于可以回写。</li>
+  <li><b>回写</b>——只有等级到 C 及以上，才把 k_c 默认值改为点估计；回写后必须重跑 <code>p1-consistency.js</code> 并同步断言期望值（读数会变，红灯是设计如此）。</li>
+  <li><b>记账</b>——在 <code>CHANGELOG.md</code> 与页面版本记录里写清：谁的数据、多少例、什么异质性、升到哪一级。没有这一步，下一轮没人知道这个数为什么变了。</li>
+</ol>
+<p>还要说清一件事：<b>示例队列的 123 例不能用来升级。</b>它是模拟数据，用来演示分析流程与判词规则；它的 1.19 与 I²=77.3% 只证明「方法能跑通」，不构成任何真实观测。</p>
+
+<h2>六、这一页不做什么</h2>
+<ul>
+  <li>不预测个体：k_c 是群体层面的协同量级，不能推出「某人做六个系统能年轻几年」。</li>
+  <li>不替代临床判断：标定完成也只是把假设换成估计，模型仍不是医疗器械。</li>
+  <li>不承诺标定后读数更准：精度提升的是 k_c 这个参数，不是整套模型的外部效度；后者要靠 P2 专家盲评与 P3 病例回溯。</li>
+</ul>
+
+<h2>七、交付物</h2>
+<ul>
+  <li><a href="data/kc-power.csv">data/kc-power.csv</a> — 本页表 1、表 2 的机器可读版（42 行），由脚本生成。</li>
+  <li><code>scripts/kc-power.js</code> — 复算脚本：<code>node scripts/kc-power.js</code> 打印矩阵，<code>--check</code> 比对 CSV。CI 用它防止表格与公式漂移。</li>
+  <li><a href="hypothesis.html">H1 假说检验与预注册</a> — 上游方案：判据、CRF、异质性闸、随机效应。</li>
+  <li><a href="data/h1-crf-template.csv">data/h1-crf-template.csv</a> — 按此表收数，才可能算出每例的 k_i。</li>
+</ul>
+
+<div class="foot"><span>示例参数 · <b>非医疗器械</b> · 不替代临床判断</span><span>ORCS v3.8 · 标定页 v1.0 · MIT + 内容 CC BY-NC 4.0</span></div>
+</div>
+<script>
+(function(){
+  var Z=1.959964, KC=1.18;
+  var $=function(id){return document.getElementById(id)};
+  function fixed(sigma,h){ var hl=h/KC; return Math.ceil(Math.pow(Z*sigma/hl,2)); }
+  function rand(sigma,tau,h,K){ var h2=Math.pow(h/KC,2), share=h2-Math.pow(tau,2)/K;
+    if(share<=0) return null; var n=Math.ceil(Math.pow(sigma,2)/(K*share)); return {n:n,N:n*K}; }
+  function grade(N,I2,K){
+    if(!N) return ['D','无实测队列'];
+    if(N<30) return ['D','例数 <30'];
+    if(I2>50) return ['D','I²>50%'];
+    if(N<60) return ['C−','30–59 例'];
+    if(K<2) return ['C','单中心 ≥60 例'];
+    if(I2<=25&&K>=3&&N>=150) return ['B','≥150 例、≥3 中心、I²≤25%'];
+    return ['C+','多中心未达 B'];
+  }
+  function render(){
+    var s=parseFloat($('sS').value), h=parseFloat($('sH').value), K=parseInt($('sK').value,10), t=parseFloat($('sT').value);
+    $('vS').textContent=s.toFixed(2); $('vK').textContent=K; $('vT').textContent=t.toFixed(2);
+    var F=fixed(s,h), R=rand(s,t,h,K);
+    $('oF').textContent=F+' 例';
+    $('oR').textContent=R?R.N+' 例':'不可达';
+    $('oN').textContent=R?(R.n+' 例/中心'):'—';
+    var g = R ? grade(R.N, 30, K) : ['不可达','设计不成立，无法定级'];
+    var note;
+    if(R){
+      note='按当前设计（σ='+s.toFixed(2)+'、τ='+t.toFixed(2)+'、K='+K+'、I²≤50%），需要 <b>'+R.N+' 例</b>（每中心 '+R.n+' 例）才能把 k_c 的 95% 区间压到 ±'+h.toFixed(2)+'，等级可达 <b>'+g[0]+'</b>。';
+    }else{
+      var need=Math.ceil(Math.pow(t,2)/Math.pow(h/KC,2));
+      note='在 τ='+t.toFixed(2)+'、K='+K+' 下，<b>中心间变异已超过精度预算</b>：无论做多少例都达不到 ±'+h.toFixed(2)+'。按当前 τ 与目标半宽，至少需要 <b>'+need+' 个中心</b>；或者先把口径统一、把 τ 压下来。';
+    }
+    $('oV').innerHTML='<span class="g">'+g[0]+'</span>'+note;
+  }
+  ['sS','sH','sK','sT'].forEach(function(id){ var el=$(id); el.addEventListener('input',render); el.addEventListener('change',render); });
+  render();
+})();
+</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/orcs/sw.js',{scope:'/orcs/'}).catch(function(){});});}</script>
+</body>
+</html>
