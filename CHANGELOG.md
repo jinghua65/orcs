@@ -2,6 +2,28 @@
 
 语义化版本：主版本 = 模型口径或读数会变；次版本 = 新增章节/能力；修订 = 文案、样式、缺陷。
 
+## 移动端与链接层 v1.0 — 2026-12-08
+
+**1. 英文页在手机上横向溢出（真 Bug）**
+390px 视口实测：中文页正好 390，英文页 `scrollWidth` 撑到 **588**——每屏右半边是空白，用户要左右拖才能读。
+原因是页头 `.brand-name` 写死 `white-space:nowrap`，英文站名 "Organ Replacement & Functional Compensation Simulator" 单行 456px，加上后面的 `ORCS · v3.8` 一路推到 588。
+修法：`.brand` 改为可收缩（`flex:0 1 auto`），`@media(max-width:640px)` 下 `flex:1 1 100%` + `flex-wrap:wrap`，站名允许换行（`overflow-wrap:anywhere`）。
+**坐标教训**：这条 `@media` 最初插在 `.brand` 规则之后、`.brand-name` 之前，被后面的 `white-space:nowrap` 覆盖回原样，改了等于没改；必须放在基础规则全部之后。
+复测：390 / 360 / 320 三种宽度，中英两页 `scrollWidth == clientWidth` 全部相等。
+
+**2. 新增 `verify-links.js`（235 处内部引用此前无人管）**
+verify-site 只管外部依赖数量，verify-seo 只管被收录的四页，文档内链断了没人发现——读者在物料包里点「价值评审」会掉进 404。
+新门禁三块：内部引用（href/src）逐个落盘；sitemap 每条 URL 落盘；部署前缀拼错检查。
+**双部署前缀规则**：同一仓库同时挂 Pages 的 `/orcs/` 子路径与 Vercel 根路径，`/orcs/xxx` 是合法写法（Vercel 由 `vercel.json` 的 rewrite 映射回 `/*`），校验时去前缀再落盘，不算断链。
+
+**3. 结构化数据（JSON-LD）**
+全站此前 0 条。补 `SoftwareApplication`：name / alternateName / applicationCategory / url / inLanguage / isAccessibleForFree / 免费 Offer / 英文 description。
+**为什么 description 用英文**：构建器的词条抽取只收含汉字的节点，JSON-LD 里一旦出现中文，就会被迫往 `text.txt` 里加条目并改变序号映射。全英文则该块对 i18n 完全透明，中英两页共用一份。
+`verify-seo.js` 同步加 4 项：可解析、类型正确、带 url、不含 cure/treat/clinical efficacy/proven 这类医疗宣称。
+
+**4. 量化口径核实（顺手纠正一处文案错误）**
+v1 LinkedIn 稿曾写「52 个可以改的数字」。实际页面只有 3 个滑块（依从性 / 协同增益 / 成本上限），**52 是敏感性分析里的模型参数数**（`docs/data/sensitivity.csv` 52 行）。已改为「52 个参数做了扰动测试并排序，你能拖的是其中 3 个」。
+
 ## 物料自洽 v1.1 — 2026-12-07（清单里点名的图，仓库里都得真有）
 
 上一版把物料页的图换成本地文件，但没查一处更硬的问题：清单表分镜表里点名的三个文件名，仓库里根本不存在。

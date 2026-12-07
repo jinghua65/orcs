@@ -45,6 +45,9 @@ jobs:
       - name: 无障碍校验（verify-a11y：语义 / 可命名 / 对比度 / 播报）
         run: node scripts/verify-a11y.js
 
+      - name: 内部链接完整性（verify-links）
+        run: node scripts/verify-links.js
+
       - name: 收录校验（verify-seo：sitemap / canonical / hreflang 对 / noindex 反向一致性）
         run: node scripts/verify-seo.js
 

@@ -102,5 +102,19 @@ ck('指向 sitemap', /^Sitemap: https:\/\/jinghua65\.github\.io\/orcs\/sitemap\.
 ck('未 Disallow 首页', !/^Disallow: \/$/m.test(robotsTxt));
 ck('未 Disallow en/', !/^Disallow: \/en\//m.test(robotsTxt));
 
+
+console.log('\n[5] 结构化数据');
+['index.html', 'en/index.html'].forEach((f) => {
+  const html = fs.readFileSync(p(f), 'utf8');
+  const m = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  if (!m) return ck(f + ' 含 JSON-LD', false);
+  let obj = null;
+  try { obj = JSON.parse(m[1]); } catch (e) { return ck(f + ' JSON-LD 可解析', false); }
+  ck(f + ' JSON-LD 可解析', !!obj);
+  ck(f + ' 声明 SoftwareApplication', obj && obj['@type'] === 'SoftwareApplication');
+  ck(f + ' JSON-LD 带 url', !!obj.url && /jinghua65\.github\.io\/orcs/.test(obj.url));
+  ck(f + ' JSON-LD 无医疗宣称', obj && !/cure|treat|clinical efficacy|proven/i.test(String(obj.description || '')));
+});
+
 console.log('\n' + (fail ? fail + ' 项不合格' : '收录校验：全部通过'));
 process.exit(fail ? 1 : 0);
