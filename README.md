@@ -65,7 +65,7 @@
 
 - 构建：`node scripts/build-en.js` 读 `docs/i18n/{text,js,attrs}.txt`（536 / 244 / 12 条，按「序号 + 制表符 + 译文」存放），生成 `en/index.html`；`--check` 只比对不写入，用来阻止有人手改英文页。
 - 校验：`node scripts/verify-i18n.js`（37 项）——界面零残留中文、无孤立全角标点、section 与 id 同构、关键读数同在、`en/` 下相对链接可解析、hreflang 成对、英文文档层与 PWA 清单齐全，并跑一遍 `build-en --check`。
-- 英文文档层：`en/docs/index.html`（文档索引，中文技术文档逐篇给一句英文摘要）与 `en/docs/privacy.html`（隐私政策英文版，条款数与中文一致）。
+- 英文文档层：`en/docs/index.html`（文档索引，中文技术文档逐篇给一句英文摘要）、`en/docs/privacy.html`（隐私政策英文版，条款数与中文一致）、`en/docs/listing-copy.html`（上架文案英文版，字段按商店字符上限裁好）。
 - 词条纪律：中文里「按」「条」「年」这类单字到处出现，构建器只做**整段替换**（文本节点、属性值、JS 单引号字面量三者全等才算命中），不做子串替换；样式表整块先占位，避免空格收口规则把 `.kpi .k` 压成 `.kpi.k`。
 - 加一门语言：复制 `docs/i18n` 填译文，在构建器里加一个输出路径即可，页面代码不用动。
 

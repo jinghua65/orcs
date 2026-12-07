@@ -61,5 +61,39 @@ const missing = shots.filter((f) => !kit.includes(f));
 ck('物料包引用全部 6 张组图', missing.length === 0, missing.join('、') || '6/6');
 ck('物料包引用特色图', kit.includes('feature-graphic-1024x500.png'), 'ok');
 
+
+console.log('\n[4] 英文上架文案（listing-copy.en）');
+const enMd = p('docs/listing-copy.en.md');
+const enHtml = p('en/docs/listing-copy.html');
+ck('英文文案 md 存在', fs.existsSync(enMd), 'docs/listing-copy.en.md');
+ck('英文文案 html 存在', fs.existsSync(enHtml), 'en/docs/listing-copy.html');
+if (fs.existsSync(enMd)) {
+  const md = fs.readFileSync(enMd, 'utf8');
+  const sec = (prefix) => {
+    const m = md.match(new RegExp('^### ' + prefix + '[^\\n]*\\n\\n([^\\n]+)', 'm'));
+    return m ? m[1].trim() : '';
+  };
+  const limits = [['Subtitle', 30], ['Short description', 80], ['Promotional text', 170], ['Keywords', 100]];
+  limits.forEach(([name, lim]) => {
+    const v = sec(name);
+    ck(name + ' 在 ' + lim + ' 字符内', !!v && v.length <= lim, v ? v.length + ' 字符' : '未找到');
+  });
+  ck('长描述 ≤ 4000 字符', (md.match(/### Full description[\s\S]*?### Keywords/) || [''])[0].length <= 4000, 'ok');
+  ['not a medical device', 'checkable', 'replaceable', 'threshold'].forEach((k) =>
+    ck('含必要表述「' + k + '」', md.toLowerCase().includes(k))
+  );
+  // 第 6 节本身就是「禁用词 → 该写什么」的对照表，扫描前先切掉，否则永远自证有罪
+  const body = md.split('## 6. Compliance word list')[0].toLowerCase();
+  ['reverse ageing', 'rejuvenate', 'extend lifespan', 'clinically proven', 'cure', 'efficacy'].forEach((w) =>
+    ck('正文无禁用词 ' + w, !body.includes(w))
+  );
+  ['56.5', '9.9', '1,236', '33', 'grade D'].forEach((n) => ck('读数与产品一致 ' + n, md.includes(n)));
+}
+if (fs.existsSync(enHtml)) {
+  const h = fs.readFileSync(enHtml, 'utf8');
+  ck('英文文案页 lang="en"', /<html lang="en">/.test(h));
+  ck('英文文案页声明非医疗器械', /not a medical device/i.test(h));
+}
+
 console.log('\n' + (fail ? fail + ' 项不合格' : '上架素材校验：全部通过'));
 process.exit(fail ? 1 : 0);

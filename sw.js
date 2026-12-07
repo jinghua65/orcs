@@ -20,6 +20,7 @@ const CORE_PATHS = [
   'en/docs/',
   'en/docs/index.html',
   'en/docs/privacy.html',
+  'en/docs/listing-copy.html',
   '404.html',
   'manifest.webmanifest',
   'docs/',

@@ -140,6 +140,18 @@ if (exists('en/manifest.webmanifest')) {
 const zhDocsLinks = [...en.matchAll(/href="\.\.\/docs\/[a-z0-9-]+\.html"/g)].length;
 const tagged = [...en.matchAll(/href="\.\.\/docs\/[a-z0-9-]+\.html" hreflang="zh-CN"/g)].length;
 zhDocsLinks > 0 && zhDocsLinks === tagged ? ok(`中文技术文档链接已标注语言（${tagged} 条）`) : bad(`中文文档链接标注不全：${tagged}/${zhDocsLinks}`);
+if (exists('en/docs/listing-copy.html')) {
+  const lc = read('en/docs/listing-copy.html');
+  /<html lang="en">/.test(lc) ? ok('英文上架文案页 lang="en"') : bad('英文上架文案页 lang 不对');
+  /canonical" href="https:\/\/jinghua65\.github\.io\/orcs\/en\/docs\/listing-copy\.html"/.test(lc)
+    ? ok('英文上架文案页 canonical 正确') : bad('英文上架文案页 canonical 不对');
+  const visLc = [...noScript(lc).matchAll(/>([^<>]+)</g)].map((m) => m[1].trim()).filter((t) => CJK.test(t) && t !== '中文');
+  visLc.length === 0 ? ok('英文上架文案页无残留中文') : bad('英文上架文案页仍有中文：' + visLc.slice(0, 3).join(' / '));
+  /href="listing-copy\.html"/.test(read('en/docs/index.html')) ? ok('索引已链接英文上架文案') : bad('索引未链接英文上架文案');
+} else {
+  bad('缺失 en/docs/listing-copy.html');
+}
+
 /'en\/docs\/privacy\.html'/.test(read('sw.js')) ? ok('离线缓存含英文文档层') : bad('sw.js 未缓存英文文档层');
 
 console.log(`\n================ 英文版校验 ================\nPASS ${pass} · FAIL ${fails.length}`);
