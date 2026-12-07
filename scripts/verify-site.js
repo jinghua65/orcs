@@ -248,11 +248,16 @@ if (exists('assets/store/store-02-每个数字都能追-1080x1920.png')) {
 /* ---------- 8. 离线与外链预算 ---------- */
 console.log('\n[8] 依赖预算');
 // 只统计真正会阻塞首屏渲染的 stylesheet / script，preconnect、icon 不计入预算
-const ext = [...idx.matchAll(/<(?:script|link)[^>]+(?:src|href)="(https?:[^"]+)"/g)]
-  .filter((x) => !/rel="(?:preconnect|dns-prefetch|icon|apple-touch-icon|manifest|canonical)"/.test(x[0]))
-  .map((x) => x[1]);
+// 只统计真正会阻塞首屏渲染的 stylesheet 与 script。
+// 早先按「任何带 href/src 的 link」统计，把 canonical 与 hreflang 的 alternate 也算进去了，
+// 于是长期挂着一个「外部依赖偏多：4」的假警报——真实数量是 2（字体样式表 + ECharts）。
+const ext = [...idx.matchAll(/<(script|link)([^>]*)>/g)]
+  .filter(([, tag, attrs]) => (tag === 'script' && /\ssrc="https?:/.test(attrs)) ||
+    (tag === 'link' && /rel="stylesheet"/.test(attrs) && /\shref="https?:/.test(attrs)))
+  .map(([, , attrs]) => (attrs.match(/\s(?:src|href)="(https?:[^"]+)"/) || [])[1])
+  .filter(Boolean);
 const uniqueExt = [...new Set(ext)];
-uniqueExt.length <= 3 ? ok('阻塞型外部依赖 ' + uniqueExt.length + ' 个（≤3）') : warn('外部依赖偏多：' + uniqueExt.length);
+uniqueExt.length <= 3 ? ok('阻塞型外部依赖 ' + uniqueExt.length + ' 个（≤3）', uniqueExt.length) : warn('外部依赖偏多：' + uniqueExt.length);
 /twitter:card/.test(idx) && /og:image/.test(idx) ? ok('社交卡片可渲染') : bad('社交卡片缺失');
 
 /* ---------- 9. 标题唯一性 ---------- */
