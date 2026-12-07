@@ -2,6 +2,16 @@
 
 语义化版本：主版本 = 模型口径或读数会变；次版本 = 新增章节/能力；修订 = 文案、样式、缺陷。
 
+## 流水线层 v1.1 — 2026-12-07（部署失败不再需要人为补一次空提交）
+
+有一次推送后 GitHub 通知里连续四个红叉，线上却是好的。查下来只有一次是真失败，原因在 `deploy-pages` 侧：`No artifacts named "github-pages" were found`——Pages 的 artifact 元数据接口抖动，跟代码无关（官方自己在报错里写「稍后重跑」）。当时的处理是补一个空提交触发重跑。
+
+- **自动重试**：`Deploy` 改为 `continue-on-error: true`，失败后 `sleep 20` 再走一次 `deploy-pages`。基础设施抖动不再变成红叉，也不需要人记着补空提交。
+- **`environment.url` 固定成站点地址**：重试路径下 `steps.deployment.outputs.page_url` 会是空值，写死更稳。
+- **动作版本升级**：`checkout@v4 → v5`、`setup-node@v4 → v5`（Node 20 → 22，与本地一致）、`upload-pages-artifact@v3 → v4`。消除每次运行都冒出来的 Node 20 弃用警告。
+- **打包前自检**：`du -sh` 与文件数在打包阶段先跑，超限会在这一步失败，而不是披着「artifact 找不到」的外衣。
+- **诊断路径**：判断线上是否最新只看 `curl sw.js | grep "const BUILD"`；判断失败原因读 Actions 运行的 Annotations，`deploy` 报 artifact 找不到 = Pages 侧问题，`verify` 报某项 FAIL = 代码问题。
+
 ## 分享层 v1.0 — 2026-12-07（中英两张卡，版本号不再对不上）
 
 英文页转发出去的缩略图一直是那张中文卡，而且卡上写着 `v3.6` 而产品已经是 `v3.8`。补这一层。

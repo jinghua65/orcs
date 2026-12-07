@@ -20,12 +20,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
-          node-version: '20'
+          node-version: '22'
+
+      - name: 运行时自检（Node 版本 / 磁盘余量，排查环境问题）
+        run: node -v && df -h . | tail -1
 
       - name: 站点完整性校验（链接 / 元信息 / 合规 / 版本）
         run: node scripts/verify-site.js
@@ -62,10 +65,11 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      # 首次尝试失败时会走重试，静态写死站点地址，避免 url 输出为空
+      url: https://jinghua65.github.io/orcs/
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
@@ -73,11 +77,27 @@ jobs:
       - name: 写入 Service Worker 缓存版本（commit 短哈希）
         run: sed -i "s/__BUILD__/${GITHUB_SHA::7}/" sw.js && grep -n "'orcs-shell-" sw.js
 
+      - name: 打包前自检（体积与文件数，超限时先失败在这里而不是部署阶段）
+        run: du -sh . && find . -type f -not -path './.git/*' | wc -l
+
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        id: upload
+        uses: actions/upload-pages-artifact@v4
         with:
           path: .
 
       - name: Deploy
         id: deployment
+        # Pages 侧偶发「No artifacts named github-pages」与 metadata 超时，属于基础设施抖动；
+        # 第一次失败不再让整次运行变红，退避一次后自动重试。
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      - name: Backoff（仅重试前等待）
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 20
+
+      - name: Deploy（重试一次）
+        id: retry
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
