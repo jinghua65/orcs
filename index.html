@@ -1598,6 +1598,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;background:var(--acce
         <div><b>1 定位</b>　在页面脚本区找到 <code>var ORGANS = [ … ]</code>（器官）或 <code>var MODS = [ … ]</code>（路径），全局量在 <code>var CA = 58, K = 60, DREF = 0.18, EPI = 3.6;</code> 一行。</div>
         <div><b>2 改值</b>　只改数值，不改字段名；器官权重改完请保持 12 项合计为 1.00，否则读数会被静默放大或缩小。</div>
         <div><b>3 重导出</b>　<code>node scripts/export-params.js</code> 重新生成参数清单；CI 会用 <code>--check</code> 比对，漏了这一步会直接拦下发布。</div>
+        <div style="grid-column:1/-1"><b>先换哪个</b>　不是每格都值得先动。按「影响幅度 × 证据不确定性」排序，<b>EPI（重编程增益）</b>与<b>再细胞化的成本/耐久</b>排在最前；K 影响最大但不宜单改，它必须与 CA、D_REF 一起重标定。<a href="docs/sensitivity.html" style="color:#0A6A72">看 52 个参数的扰动结果 ›</a></div>
         <div><b>4 重跑校验</b>　<code>node scripts/p1-consistency.js</code>。<b>它会红</b>——因为断言里写死了上一版的读数。这不是 bug：改参数就必须同步改断言里的期望值，并在版本记录里写清改了什么，否则模型被改动过而没人审。</div>
       </div>
 
@@ -1652,6 +1653,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;background:var(--acce
       <a href="docs/value-review.html" style="color:#0A6A72">价值评审</a>
       <a href="docs/hypothesis.html" style="color:#0A6A72">H1 假说</a>
       <a href="docs/kc-calibration.html" style="color:#0A6A72">k_c 标定门槛</a>
+      <a href="docs/sensitivity.html" style="color:#0A6A72">敏感度</a>
       <a href="docs/roadmap.html" style="color:#0A6A72">推进路径</a>
       <a href="docs/listing-kit.html" style="color:#0A6A72">上架物料</a>
       <a href="docs/data/model-parameters.csv" style="color:#0A6A72">参数清单 CSV</a>

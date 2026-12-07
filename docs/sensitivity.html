@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>敏感度与替换顺序 · 哪个数在推动读数</title>
+<link rel="canonical" href="https://jinghua65.github.io/orcs/docs/sensitivity.html">
+<meta name="application-name" content="ORCS">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#0A6A72">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ORCS · 器官替代与功能补偿推演台">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:url" content="https://jinghua65.github.io/orcs/docs/sensitivity.html">
+<meta property="og:title" content="敏感度与替换顺序 · 哪个数在推动读数">
+<meta property="og:description" content="对 52 个参数做单因素 ±10% 扰动，看谁真正在推动回补与成本：K 占 6.4%、EPI 占 3.6%、k_c 关掉后读数掉 10%。并给出「影响 × 证据不确定性」的参数替换顺序。示例参数，非医疗器械。">
+<meta property="og:image" content="https://jinghua65.github.io/orcs/assets/share-card-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ORCS 分享卡：左侧主张，右侧 B 方案三项读数">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="敏感度与替换顺序 · 哪个数在推动读数">
+<meta name="twitter:description" content="对 52 个参数做单因素 ±10% 扰动，看谁真正在推动回补与成本：K 占 6.4%、EPI 占 3.6%、k_c 关掉后读数掉 10%。并给出「影响 × 证据不确定性」的参数替换顺序。示例参数，非医疗器械。">
+<meta name="twitter:image" content="https://jinghua65.github.io/orcs/assets/share-card-1200x630.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/orcs/assets/icon-320.png">
+<link rel="manifest" href="/orcs/manifest.webmanifest">
+<meta name="description" content="对 52 个参数做单因素 ±10% 扰动，看谁真正在推动回补与成本：K 占 6.4%、EPI 占 3.6%、k_c 关掉后读数掉 10%。并给出「影响 × 证据不确定性」的参数替换顺序。示例参数，非医疗器械。">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@600&amp;display=swap">
+<style>
+:root{--bg:#EDF1F2;--panel:#FBFCFC;--line:#CBD6D9;--ink:#0B1A20;--sub:#4A5C63;--mute:#586D74;--accent:#0A6A72;--alert:#A2402A;--serif:'Noto Serif SC',Georgia,serif;--sans:'Noto Sans SC',-apple-system,'Segoe UI',sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.75 var(--sans)}
+.wrap{max-width:1100px;margin:0 auto;padding:40px 22px 64px}
+.kicker{font-size:11px;letter-spacing:.18em;color:var(--mute);text-transform:uppercase}
+h1{font:600 30px/1.35 var(--serif);margin:10px 0 12px}
+.lead{max-width:720px;color:var(--sub)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:12px;color:var(--mute);margin:16px 0 30px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.meta b{color:var(--alert);font-weight:600}
+.grid{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:720px){.grid{grid-template-columns:1fr 1fr}}
+.card{display:block;padding:18px 18px 16px;background:var(--panel);border:1px solid var(--line);text-decoration:none;color:inherit;transition:border-color .15s}
+.card:hover{border-color:var(--accent)}
+.card .t{font:600 17px/1.4 var(--serif);display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.card .v{font-size:10.5px;letter-spacing:.06em;color:var(--accent);border:1px solid #B7CFD1;padding:1px 6px;font-family:var(--sans)}
+.card .d{margin-top:7px;font-size:13px;color:var(--sub);line-height:1.7}
+.card .p{margin-top:10px;font-size:11px;color:var(--mute);font-family:ui-monospace,Menlo,monospace;word-break:break-all}
+.card.primary{border-left:3px solid var(--accent);background:#F4F9F9}
+h2{font:600 19px/1.5 var(--serif);margin:38px 0 10px;padding-top:16px;border-top:1px solid var(--line)}
+ol,ul{margin:10px 0 10px 20px;padding:0}
+li{margin:6px 0;color:var(--sub)}
+code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:#E3E9EB;padding:1px 5px}
+.foot{margin-top:42px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--mute);display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between}
+.foot b{color:var(--alert);font-weight:600}
+a{color:var(--accent)}
+
+h2{font:600 19px/1.5 var(--serif);margin:38px 0 10px;padding-top:16px;border-top:1px solid var(--line)}
+h3{font:600 15.5px/1.5 var(--serif);margin:22px 0 6px;color:#123F45}
+p{margin:10px 0}
+ul,ol{margin:10px 0 10px 20px;padding:0;color:var(--sub)}
+li{margin:6px 0}
+code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:#E3E9EB;padding:1px 5px;word-break:break-all}
+.kpis{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);margin:22px 0 8px;grid-template-columns:1fr}
+@media(min-width:760px){.kpis{grid-template-columns:repeat(3,1fr)}}
+.kpi{background:var(--panel);padding:14px 16px}
+.kpi .k{font-size:11px;color:var(--mute);letter-spacing:.04em}
+.kpi .v{font:600 26px/1.2 var(--serif);margin:4px 0 2px;font-variant-numeric:tabular-nums}
+.kpi .n{font-size:11.5px;color:var(--sub);line-height:1.6}
+.kpi.bad .v{color:var(--alert)}
+.kpi.ok .v{color:var(--accent)}
+.tw{overflow-x:auto;border:1px solid var(--line);margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:12.5px;min-width:620px}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line)}
+th{background:#E6EDEE;font-weight:600;color:#123F45;white-space:nowrap}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+.ev{display:inline-block;font:600 10.5px/1.5 ui-monospace,Menlo,monospace;padding:0 5px;border:1px solid var(--line)}
+.ev-a{background:#E7F1EE;border-color:#9DBFB6;color:#0A5C51}
+.ev-b{background:#EDF3F4;border-color:#B7CFD1;color:#0A6A72}
+.ev-c{background:#FBF3E6;border-color:#DCC49B;color:#7A5A21}
+.ev-d{background:#FBEDE9;border-color:#D9AEA4;color:#A2402A}
+.cap{font-size:11.5px;color:var(--mute);margin:6px 0 0;line-height:1.65}
+.bar{display:inline-block;height:8px;background:var(--accent);vertical-align:middle;margin-right:6px;min-width:2px}
+.bar.b2{background:#7FA9AD}
+.foot{margin-top:42px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--mute);display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between}
+.foot b{color:var(--alert);font-weight:600}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="sitebar" style="background:#123F45;color:#DCE7E8;font:400 12px/1.3 'Noto Sans SC',-apple-system,'Segoe UI',sans-serif">
+  <div style="max-width:1240px;margin:0 auto;padding:0 16px;min-height:34px;display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap">
+    <span style="font-size:10px;letter-spacing:.16em;color:#8FB0B4">ORCS 文档站</span>
+    <nav aria-label="站点导航" style="display:flex;gap:14px;overflow-x:auto;padding:7px 0;scrollbar-width:none"><a href="../" style="color:#DCE7E8;text-decoration:none;white-space:nowrap;padding-bottom:2px;border-bottom:1px solid transparent;">推演台</a><a href="index.html" style="color:#DCE7E8;text-decoration:none;white-space:nowrap;padding-bottom:2px;border-bottom:1px solid transparent;">文档索引</a><a href="listing-kit.html" style="color:#DCE7E8;text-decoration:none;white-space:nowrap;padding-bottom:2px;border-bottom:1px solid transparent;">物料包</a><a href="listing-copy.html" style="color:#DCE7E8;text-decoration:none;white-space:nowrap;padding-bottom:2px;border-bottom:1px solid transparent;">文案</a><a href="value-review.html" style="color:#DCE7E8;text-decoration:none;white-space:nowrap;padding-bottom:2px;border-bottom:1px solid transparent;">评审</a><a href="roadmap.html" style="color:#DCE7E8;text-decoration:none;white-space:nowrap;padding-bottom:2px;border-bottom:1px solid transparent;">路径</a><a href="hypothesis.html" style="color:#DCE7E8;text-decoration:none;white-space:nowrap;padding-bottom:2px;border-bottom:1px solid transparent;">假说</a><a href="kc-calibration.html" style="color:#DCE7E8;text-decoration:none;white-space:nowrap;padding-bottom:2px;border-bottom:1px solid transparent;">标定</a><a href="sensitivity.html" style="color:#7FD0D6;text-decoration:none;white-space:nowrap;padding-bottom:2px;border-bottom:1px solid #7FD0D6;font-weight:500;" aria-current="page">敏感度</a></nav>
+  </div>
+</div>
+<div class="wrap">
+<div class="kicker">ORCS · 方法 · 单因素敏感度</div>
+<h1>哪个数在推动读数：<br>52 个参数各扰 ±10%</h1>
+<p class="lead">模型给出 9.9 年、1,236 万这样的数字，但没人看得出它靠什么站着。这一页把每个参数单独抬起、单独压下 10%，量出它到底能挪动多少——然后按「影响 × 证据不确定性」排出该先换哪个。</p>
+<div class="meta"><span>产品 <b>v3.8</b></span><span>基准方案 <b>B</b>（9.95 年 / 1,236 万）</span><span>扰动 ±10%</span><span>档案 SUB-0117 / D4</span><span>更新 2026-12-07</span></div>
+
+<div class="kpis">
+  <div class="kpi bad"><div class="k">k_c 关掉的代价</div><div class="v">0.97 年</div><div class="n">把 k_c 视为 1（纯可加），B 方案回补 9.95 → 8.98 年，10% 的读数完全来自一个未标定参数</div></div>
+  <div class="kpi"><div class="k">最强单参数（K）</div><div class="v">6.4%</div><div class="n">模型斜率 K 扰 ±10%（54–66），回补变动 ±0.63 年；它是全模型最"重"的旋钮</div></div>
+  <div class="kpi ok"><div class="k">前 3 名合计</div><div class="v">13.4%</div><div class="n">K 6.4% + EPI 3.6% + 再细胞化恢复率 3.4%；其余 49 个参数加起来 20.6%，平均每个 0.4%</div></div>
+</div>
+
+<h2>一、怎么量的</h2>
+<ul>
+  <li>基准：推荐方案 <b>B</b>，依从性 0.95、k_c 1.18、含重编程增益，回补 <b>9.95 年</b>、十年成本 <b>1,236 万</b>、基线 66.40 岁。</li>
+  <li>单因素（OAT）：一次只动一个参数 ±10%，其余固定，重算回补与十年成本，取偏离更大的一侧。</li>
+  <li>权重特殊处理：抬高某个系统的权重后，其余系统按原比例摊薄，合计仍为 1.00——否则会同时改变了整个模型的量纲。</li>
+  <li>名次分两套：改回补的能力、改钱的能力不是一回事，混在一张榜里会把「不动回补但改成本」的参数误判为无关。</li>
+  <li>优先级 = max(Δ回补%, Δ成本%) × 证据不确定性权重（A 0.2 / B 0.4 / C 0.7 / D 1.0）。含义直白：<b>影响大且证据弱的，先换。</b></li>
+</ul>
+
+<h2>二、谁在推动回补</h2>
+<div class="tw"><table>
+<caption class="cap" style="caption-side:top;text-align:left;padding:0 0 6px">表 1 · 回补影响前 12（±10% 单侧最大偏离，占基准 9.95 年）</caption>
+<thead><tr><th scope="col">名次</th><th scope="col">参数 · 对象</th><th scope="col">Δ回补</th><th scope="col">相对幅度</th><th scope="col">证据</th></tr></thead>
+<tbody>
+  <tr><td class="num">1</td><td>全局 · <b>模型斜率 K</b></td><td class="num">0.63 年</td><td class="num"><span class="bar" style="width:90px"></span>6.38%</td><td><span class="ev ev-c">C</span></td></tr>
+  <tr><td class="num">2</td><td>全局 · <b>重编程增益 EPI</b></td><td class="num">0.36 年</td><td class="num"><span class="bar" style="width:51px"></span>3.62%</td><td><span class="ev ev-d">D</span></td></tr>
+  <tr><td class="num">3</td><td>路径恢复率 · <b>脱细胞基质再细胞化</b></td><td class="num">0.34 年</td><td class="num"><span class="bar" style="width:48px"></span>3.43%</td><td><span class="ev ev-b">B</span></td></tr>
+  <tr><td class="num">4</td><td>器官储备 · <b>肾</b></td><td class="num">0.27 年</td><td class="num"><span class="bar" style="width:38px"></span>2.71%</td><td><span class="ev ev-b">B</span></td></tr>
+  <tr><td class="num">5</td><td>路径恢复率 · <b>自体细胞重编程</b></td><td class="num">0.22 年</td><td class="num"><span class="bar" style="width:32px"></span>2.25%</td><td><span class="ev ev-b">B</span></td></tr>
+  <tr><td class="num">6</td><td>器官储备 · <b>胰腺（内分泌）</b></td><td class="num">0.22 年</td><td class="num"><span class="bar" style="width:32px"></span>2.24%</td><td><span class="ev ev-b">B</span></td></tr>
+  <tr><td class="num">7</td><td>器官储备 · <b>骨髓与免疫</b></td><td class="num">0.19 年</td><td class="num"><span class="bar" style="width:27px"></span>1.88%</td><td><span class="ev ev-b">B</span></td></tr>
+  <tr><td class="num">8</td><td>器官储备 · <b>骨骼肌</b></td><td class="num">0.15 年</td><td class="num"><span class="bar" style="width:21px"></span>1.52%</td><td><span class="ev ev-b">B</span></td></tr>
+  <tr><td class="num">9</td><td>器官储备 · <b>肠道与菌群</b></td><td class="num">0.14 年</td><td class="num"><span class="bar" style="width:20px"></span>1.42%</td><td><span class="ev ev-b">B</span></td></tr>
+  <tr><td class="num">10</td><td>器官权重 · <b>肾</b></td><td class="num">0.11 年</td><td class="num"><span class="bar" style="width:16px"></span>1.10%</td><td><span class="ev ev-c">C</span></td></tr>
+  <tr><td class="num">11</td><td>器官权重 · <b>心脏</b></td><td class="num">0.10 年</td><td class="num"><span class="bar" style="width:15px"></span>1.04%</td><td><span class="ev ev-c">C</span></td></tr>
+  <tr><td class="num">12</td><td>器官储备 · <b>皮肤与屏障</b></td><td class="num">0.08 年</td><td class="num"><span class="bar" style="width:12px"></span>0.85%</td><td><span class="ev ev-b">B</span></td></tr>
+</tbody></table></div>
+<p>读法有三条，都能直接从表里看出来：</p>
+<ul>
+  <li><b>K 是隐形的老大。</b>它不是器官、不是路径，是那个「亏欠到年龄」的斜率。改它 10%，等于改掉六年模型口径的东西，却几乎没人会在参数表里注意它。</li>
+  <li><b>EPI（重编程增益 3.6 年）排第二，而它是 D 级。</b>这是全模型最危险的一格：影响 3.6%，证据只有工程判断，且它是不参与 k_c 缩放的独立加项——也就是说，最不稳的一项被写成了固定值。</li>
+  <li><b>器官储备（F）比器官权重（w）更重要。</b>肾、胰腺、免疫储备都在前列，权重只有一个进前十。这意味着「把某个系统的功能估准」比「争论它该占多少权重」更值钱。</li>
+</ul>
+
+<h2>三、谁在推动钱</h2>
+<div class="tw"><table>
+<caption class="cap" style="caption-side:top;text-align:left;padding:0 0 6px">表 2 · 成本影响前 5（±10%，占基准 1,236 万）</caption>
+<thead><tr><th scope="col">名次</th><th scope="col">参数 · 对象</th><th scope="col">Δ十年成本</th><th scope="col">相对幅度</th><th scope="col">证据</th></tr></thead>
+<tbody>
+  <tr><td class="num">1</td><td>路径单次成本 · <b>脱细胞基质再细胞化</b></td><td class="num">54 万</td><td class="num">4.37%</td><td><span class="ev ev-b">B</span></td></tr>
+  <tr><td class="num">2</td><td>路径耐久 · <b>脱细胞基质再细胞化</b></td><td class="num">51 万</td><td class="num">4.13%</td><td><span class="ev ev-c">C</span></td></tr>
+  <tr><td class="num">3</td><td>路径单次成本 · <b>3D 生物打印自体器官</b></td><td class="num">18 万</td><td class="num">1.46%</td><td><span class="ev ev-b">B</span></td></tr>
+  <tr><td class="num">4</td><td>路径耐久 · <b>3D 生物打印自体器官</b></td><td class="num">18 万</td><td class="num">1.46%</td><td><span class="ev ev-c">C</span></td></tr>
+  <tr><td class="num">5</td><td>路径单次成本 · <b>自体细胞重编程</b></td><td class="num">8 万</td><td class="num">0.65%</td><td><span class="ev ev-b">B</span></td></tr>
+</tbody></table></div>
+<p>成本这侧几乎全压在<b>脱细胞基质再细胞化</b>一条路径上：单次成本 180 万、耐久 10 年，按十年翻修计提后它自己就占了 268 万。它对回补的影响也进前三——这条路径既是钱的大头，也是效果的大头，所以它的参数最该按真实报价与随访数据替换。耐久（dur）是 C 级，且通过翻修次数放大成本，属于「小参数、大杠杆」。</p>
+
+<h2>四、该先换哪个</h2>
+<div class="tw"><table>
+<caption class="cap" style="caption-side:top;text-align:left;padding:0 0 6px">表 3 · 替换优先级 = 影响 × 证据不确定性（需要先换的在前）</caption>
+<thead><tr><th scope="col">顺序</th><th scope="col">参数 · 对象</th><th scope="col">影响幅度</th><th scope="col">证据</th><th scope="col">优先级分</th></tr></thead>
+<tbody>
+  <tr><td class="num">1</td><td>全局 · <b>模型斜率 K</b></td><td class="num">6.38%</td><td><span class="ev ev-c">C</span></td><td class="num">4.47</td></tr>
+  <tr><td class="num">2</td><td>全局 · <b>重编程增益 EPI</b></td><td class="num">3.62%</td><td><span class="ev ev-d">D</span></td><td class="num">3.62</td></tr>
+  <tr><td class="num">3</td><td>路径耐久 · <b>脱细胞基质再细胞化</b></td><td class="num">4.13%</td><td><span class="ev ev-c">C</span></td><td class="num">2.89</td></tr>
+  <tr><td class="num">4</td><td>路径单次成本 · <b>脱细胞基质再细胞化</b></td><td class="num">4.37%</td><td><span class="ev ev-b">B</span></td><td class="num">1.75</td></tr>
+  <tr><td class="num">5</td><td>路径恢复率 · <b>脱细胞基质再细胞化</b></td><td class="num">3.43%</td><td><span class="ev ev-b">B</span></td><td class="num">1.37</td></tr>
+  <tr><td class="num">6</td><td>器官储备 · <b>肾</b></td><td class="num">2.71%</td><td><span class="ev ev-b">B</span></td><td class="num">1.08</td></tr>
+</tbody></table></div>
+<p>这张表比前两张更有用，因为它直接给出行动顺序：</p>
+<ol>
+  <li><b>先换 EPI。</b>它不是第一名，但它是「影响大 + 证据 D」的唯一组合。3.6 年固定增益如果站不住，C 方案的读数会整体下移，且不经过任何缩放。</li>
+  <li><b>再换再细胞化的成本与耐久。</b>一条路径同时决定 22% 的成本和 3.4% 的回补，且耐久只有 C 级。这两格一改，B 与 C 的对比结论可能翻转。</li>
+  <li><b>K 需要一次专门的口径确认，而不是「换个数字」。</b>它排在第一位却不好直接替换——它是模型假设（每 1 单位亏欠折几年），要和 CA、D_REF 一起重新标定，单改 K 会让基线年龄同时漂移。</li>
+</ol>
+
+<h2>五、和另外两页的关系</h2>
+<ul>
+  <li><a href="kc-calibration.html">k_c 标定门槛</a>：k_c 不在这张表里。它是乘性系数，单因素 ±10% 的扰动方式对它没有意义（会与「标定到 ±0.05」的口径打架），所以它单独按证据等级处理：当前 0 例实测、D 级、关掉后掉 0.97 年。</li>
+  <li><a href="../">推演台</a> 10 章参数来源表：那里列的是每格参数的取值与证据等级，这一页回答「先动哪一格」。两页共用同一份 CSV 口径。</li>
+  <li><a href="hypothesis.html">H1 方案</a>：唯一能把 D 级变成 C 级以上的通道，靠实测队列，不靠重新讨论。</li>
+</ul>
+
+<h2>六、局限（说明白比藏起来强）</h2>
+<ul>
+  <li><b>OAT 不可加。</b>三名单参数影响相加（13.4%）只是量级提示，不是联合效应；参数之间有耦合（例如 K 与 CA 同时改，基线年龄的漂移会互相抵消一部分）。</li>
+  <li><b>±10% 是统一尺度，不是各自的真实不确定度。</b>真实做法应按每个参数的置信区间扰动（σ、区间宽度各自不同），这里先用统一尺度换可解释性。</li>
+  <li><b>只管模型内部。</b>敏感度高说明「模型对这个数反应大」，不代表「现实中这个数真的会变这么多」。外部效度仍要靠 P2 专家盲评与 P3 病例回溯。</li>
+  <li><b>没做交互项与全局敏感度。</b>方差分解（Sobol / Morris）会给出更完整的答案，但需要先明确各参数的分布假设——在参数还是示例值的时候，那一步的精度是假的。</li>
+</ul>
+
+<h2>七、交付物</h2>
+<ul>
+  <li><a href="data/sensitivity.csv">data/sensitivity.csv</a> — 52 行全量结果（含两侧取值、两条名次、证据等级、优先级分）。</li>
+  <li><code>scripts/sensitivity.js</code> — 复算脚本：直接从 <code>index.html</code> 抽取内核，改参数后重算；<code>--check</code> 比对 CSV，CI 用它防止页面数字与模型漂移。</li>
+  <li><a href="data/model-parameters.csv">data/model-parameters.csv</a> — 每格参数的取值与证据等级（本页证据列的来源口径）。</li>
+</ul>
+
+<div class="foot"><span>示例参数 · <b>非医疗器械</b> · 不替代临床判断</span><span>ORCS v3.8 · 敏感度页 v1.0 · MIT + 内容 CC BY-NC 4.0</span></div>
+</div>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/orcs/sw.js',{scope:'/orcs/'}).catch(function(){});});}</script>
+</body>
+</html>

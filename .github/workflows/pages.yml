@@ -36,6 +36,9 @@ jobs:
       - name: k_c 样本量矩阵与公式一致（kc-power --check）
         run: node scripts/kc-power.js --check
 
+      - name: 敏感度结果与内核一致（sensitivity --check）
+        run: node scripts/sensitivity.js --check
+
       - name: 产品内部一致性校验（P1，18 断言）
         run: node scripts/p1-consistency.js
 

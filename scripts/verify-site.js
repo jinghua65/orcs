@@ -36,6 +36,9 @@ const REQUIRED = [
   'docs/kc-calibration.html',
   'docs/data/kc-power.csv',
   'scripts/kc-power.js',
+  'docs/sensitivity.html',
+  'docs/data/sensitivity.csv',
+  'scripts/sensitivity.js',
   'scripts/p1-consistency.js', 'scripts/h1-analyzer.js', 'scripts/verify-site.js',
   'assets/icon-1024.png', 'assets/icon-512.png', 'assets/icon-320.png',
   'assets/share-card-1200x630.png', 'assets/feature-graphic-1024x500.png'
@@ -45,7 +48,7 @@ REQUIRED.forEach((f) => (exists(f) ? ok('存在 ' + f) : bad('缺失 ' + f)));
 /* ---------- 2. 页面清单 ---------- */
 const PAGES = ['index.html', '404.html', 'docs/index.html', 'docs/listing-kit.html', 'docs/listing-copy.html',
   'docs/value-review.html', 'docs/roadmap.html', 'docs/hypothesis.html',
-  'docs/kc-calibration.html']
+  'docs/kc-calibration.html', 'docs/sensitivity.html']
   .filter((p) => exists(p));
 
 /* ---------- 3. 元信息 ---------- */
@@ -204,6 +207,26 @@ if (exists('docs/kc-calibration.html') && exists('docs/data/kc-power.csv')) {
   !/返老还童|逆转衰老|延寿|疗效|治愈/.test(kc) ? ok('标定页无禁用词') : bad('标定页出现禁用词');
 }
 
+/* ---------- 7.7 敏感度页与结果一致 ---------- */
+console.log('\n[7.7] 敏感度');
+if (exists('docs/sensitivity.html') && exists('docs/data/sensitivity.csv')) {
+  const sp = read('docs/sensitivity.html');
+  const srows = read('docs/data/sensitivity.csv').trim().split('\n');
+  const shead = srows[0].split(',');
+  const sbody = srows.slice(1).map((l) => l.split(','));
+  sbody.length === 52 && shead.length === 13 ? ok('敏感度结果 52 行 × 13 列') : bad('敏感度列结构异常：' + sbody.length + '×' + shead.length);
+  const top = sbody.filter((c) => c[9] === '1')[0];
+  top && top[1] === 'K' && sp.includes('<td class="num">1</td><td>全局 · <b>模型斜率 K</b>')
+    ? ok('表 1 首位与 CSV 一致（K）') : bad('表 1 首位与 CSV 不一致');
+  top && sp.includes(top[6] + '%') ? ok('表 1 相对幅度与 CSV 一致（' + top[6] + '%）') : bad('表 1 相对幅度漂移');
+  const costTop = sbody.filter((c) => c[10] === '1')[0];
+  costTop && sp.includes(costTop[7] + ' 万') ? ok('表 2 首位金额与 CSV 一致（' + costTop[7] + ' 万）') : bad('表 2 金额漂移');
+  /0\.97 年/.test(sp) ? ok('k_c 依赖度 0.97 年已写明') : bad('k_c 依赖度缺失');
+  (sp.match(/class="ev ev-[abcd]"/g) || []).length >= 20 ? ok('证据等级 chip ≥20 个') : bad('证据 chip 不足');
+  /scripts\/sensitivity\.js/.test(sp) ? ok('页面标注了复算脚本') : bad('页面未标注脚本');
+  /非医疗器械/.test(sp) && !/返老还童|逆转衰老|延寿|疗效|治愈/.test(sp) ? ok('合规声明在场且无禁用词') : bad('合规声明或禁用词异常');
+}
+
 /* ---------- 8. 离线与外链预算 ---------- */
 console.log('\n[8] 依赖预算');
 // 只统计真正会阻塞首屏渲染的 stylesheet / script，preconnect、icon 不计入预算
@@ -227,9 +250,9 @@ DOC_PAGES.forEach((p) => {
 });
 if (exists('docs/index.html')) {
   const hub = read('docs/index.html');
-  const need = ['../', 'listing-kit.html', 'listing-copy.html', 'value-review.html', 'roadmap.html', 'hypothesis.html', 'kc-calibration.html'];
+  const need = ['../', 'listing-kit.html', 'listing-copy.html', 'value-review.html', 'roadmap.html', 'hypothesis.html', 'kc-calibration.html', 'sensitivity.html'];
   const miss = need.filter((u) => !hub.includes('href="' + u + '"'));
-  miss.length === 0 ? ok('文档索引页覆盖 7 个入口') : bad('文档索引页缺入口：' + miss.join('、'));
+  miss.length === 0 ? ok('文档索引页覆盖 8 个入口') : bad('文档索引页缺入口：' + miss.join('、'));
 }
 if (exists('sw.js')) {
   const sw = read('sw.js');
