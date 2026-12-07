@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ORCS · 上架物料包 v1.2</title>
+<title>ORCS · 上架物料包 v1.3</title>
 <link rel="canonical" href="https://jinghua65.github.io/orcs/docs/listing-kit.html">
 <meta name="application-name" content="ORCS">
 <meta name="color-scheme" content="light">
@@ -12,14 +12,14 @@
 <meta property="og:site_name" content="ORCS · 器官替代与功能补偿推演台">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:url" content="https://jinghua65.github.io/orcs/docs/listing-kit.html">
-<meta property="og:title" content="ORCS · 上架物料包 v1.2">
+<meta property="og:title" content="ORCS · 上架物料包 v1.3">
 <meta property="og:description" content="ORCS 器官替代推演台的上架物料包：路径判定、名称与定位、商店文案、视觉资产、隐私与免责、审核问答、发布清单、版本回滚。">
 <meta property="og:image" content="https://jinghua65.github.io/orcs/assets/share-card-1200x630.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="ORCS 分享卡：左侧主张，右侧 B 方案三项读数">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ORCS · 上架物料包 v1.2">
+<meta name="twitter:title" content="ORCS · 上架物料包 v1.3">
 <meta name="twitter:description" content="ORCS 器官替代推演台的上架物料包：路径判定、名称与定位、商店文案、视觉资产、隐私与免责、审核问答、发布清单、版本回滚。">
 <meta name="twitter:image" content="https://jinghua65.github.io/orcs/assets/share-card-1200x630.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/orcs/assets/icon-320.png">
@@ -223,13 +223,19 @@ ol.steps span{display:block;min-width:0}
   details summary::after{content:""}
   .band,figure{break-inside:avoid}
 }
+
+  .shots{display:grid;gap:14px;grid-template-columns:1fr 1fr;margin-top:10px}
+  @media(min-width:900px){.shots{grid-template-columns:repeat(3,1fr)}}
+  .shots figure{margin:0}
+  .shots img{display:block;width:100%;height:auto;border:1px solid var(--line);background:#fff}
+  .shots figcaption{margin-top:6px;font-size:11.5px;color:var(--ink3);line-height:1.5}
 </style>
 </head>
 <body>
 <div class="sitebar" style="background:#123F45;color:#DCE7E8;font:400 12px/1.3 'Noto Sans SC',-apple-system,'Segoe UI',sans-serif">
   <div style="max-width:1240px;margin:0 auto;padding:0 16px;min-height:34px;display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap">
     <span style="font-size:10px;letter-spacing:.16em;color:#8FB0B4">ORCS 文档站</span>
-    <nav aria-label="站点导航" style="display:flex;gap:14px;overflow-x:auto;padding:7px 0;scrollbar-width:none"><a href="../" style="color:#DCE7E8;text-decoration:none;white-space:nowrap;padding-bottom:2px;border-bottom:1px solid transparent;">推演台</a><a href="index.html" style="color:#DCE7E8;text-decoration:none;white-space:nowrap;padding-bottom:2px;border-bottom:1px solid transparent;">文档索引</a><a href="listing-kit.html" style="color:#7FD0D6;text-decoration:none;white-space:nowrap;padding-bottom:2px;border-bottom:1px solid #7FD0D6;font-weight:500;" aria-current="page">物料包</a><a href="listing-copy.html" style="color:#DCE7E8;text-decoration:none;white-space:nowrap;padding-bottom:2px;border-bottom:1px solid transparent;">文案</a><a href="value-review.html" style="color:#DCE7E8;text-decoration:none;white-space:nowrap;padding-bottom:2px;border-bottom:1px solid transparent;">评审</a><a href="roadmap.html" style="color:#DCE7E8;text-decoration:none;white-space:nowrap;padding-bottom:2px;border-bottom:1px solid transparent;">路径</a><a href="hypothesis.html" style="color:#DCE7E8;text-decoration:none;white-space:nowrap;padding-bottom:2px;border-bottom:1px solid transparent;">假说</a><a href="kc-calibration.html" style="color:#DCE7E8;text-decoration:none;white-space:nowrap;padding-bottom:2px;border-bottom:1px solid transparent;">标定</a><a href="sensitivity.html" style="color:#DCE7E8;text-decoration:none;white-space:nowrap;padding-bottom:2px;border-bottom:1px solid transparent;">敏感度</a></nav>
+    <nav aria-label="站点导航" style="display:flex;gap:14px;overflow-x:auto;padding:7px 0;scrollbar-width:none"><a href="../" style="color:#DCE7E8;text-decoration:none;white-space:nowrap;padding-bottom:2px;border-bottom:1px solid transparent;">推演台</a><a href="index.html" style="color:#DCE7E8;text-decoration:none;white-space:nowrap;padding-bottom:2px;border-bottom:1px solid transparent;">文档索引</a><a href="listing-kit.html" style="color:#7FD0D6;text-decoration:none;white-space:nowrap;padding-bottom:2px;border-bottom:1px solid #7FD0D6;font-weight:500;" aria-current="page">物料包</a><a href="listing-copy.html" style="color:#DCE7E8;text-decoration:none;white-space:nowrap;padding-bottom:2px;border-bottom:1px solid transparent;">文案</a><a href="value-review.html" style="color:#DCE7E8;text-decoration:none;white-space:nowrap;padding-bottom:2px;border-bottom:1px solid transparent;">评审</a><a href="roadmap.html" style="color:#DCE7E8;text-decoration:none;white-space:nowrap;padding-bottom:2px;border-bottom:1px solid transparent;">路径</a><a href="hypothesis.html" style="color:#DCE7E8;text-decoration:none;white-space:nowrap;padding-bottom:2px;border-bottom:1px solid transparent;">假说</a><a href="kc-calibration.html" style="color:#DCE7E8;text-decoration:none;white-space:nowrap;padding-bottom:2px;border-bottom:1px solid transparent;">标定</a><a href="sensitivity.html" style="color:#DCE7E8;text-decoration:none;white-space:nowrap;padding-bottom:2px;border-bottom:1px solid transparent;">敏感度</a><a href="privacy.html" style="color:#DCE7E8;text-decoration:none;white-space:nowrap;padding-bottom:2px;border-bottom:1px solid transparent;">隐私</a></nav>
   </div>
 </div>
 
@@ -237,7 +243,7 @@ ol.steps span{display:block;min-width:0}
   <div class="wrap tbin">
     <div class="brand">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#0A6A72"/><path d="M4.5 19V5M4.5 12h6.5a3.5 3.5 0 0 1 7-3.5" fill="none" stroke="#EDF1F2" stroke-width="2"/></svg>
-      <b>ORCS 上架物料包</b><em>v1.2</em>
+      <b>ORCS 上架物料包</b><em>v1.3</em>
     </div>
     <div class="tbright">
       <span><i class="dot"></i>全部在本地生成</span>
@@ -463,7 +469,7 @@ ol.steps span{display:block;min-width:0}
       <div class="cell mono"><span class="k">文件</span>图标-蒙版预览-1080x420</div><div class="cell"><span class="k">尺寸</span>1080×420</div><div class="cell"><span class="k">格式</span>PNG</div><div class="cell"><span class="k">用途</span>三种蒙版下的裁切与安全区检查</div><div class="cell"><span class="k">状态</span><span class="chip ok">就位</span></div>
     </div>
     <div class="row">
-      <div class="cell mono"><span class="k">文件</span>商店组图-01-一眼看清代价-1080x1920.png</div><div class="cell"><span class="k">尺寸</span>1080×1920</div><div class="cell"><span class="k">格式</span>PNG</div><div class="cell"><span class="k">用途</span>商店截图位 01 · 首图位</div><div class="cell"><span class="k">状态</span><span class="chip ok">就位</span></div>
+      <div class="cell mono"><span class="k">文件</span>商店组图-01-一眼看清代价-1080x1920.png</div><div class="cell"><span class="k">尺寸</span>1080×1920</div><div class="cell"><span class="k">格式</span>PNG</div><div class="cell"><span class="k">用途</span>商店截图位 01 · 首图位（v1.2 版，已由 03.1 的 v3.8 组图替下）</div><div class="cell"><span class="k">状态</span><span class="chip">已归档</span></div>
     </div>
     <div class="row">
       <div class="cell mono"><span class="k">文件</span>商店组图-02-每个数字都能追-1080x1920.png</div><div class="cell"><span class="k">尺寸</span>1080×1920</div><div class="cell"><span class="k">格式</span>PNG</div><div class="cell"><span class="k">用途</span>商店截图位 02 · 怎么算</div><div class="cell"><span class="k">状态</span><span class="chip ok">就位</span></div>
@@ -583,6 +589,19 @@ ol.steps span{display:block;min-width:0}
 
 <!-- ===== 04 隐私与免责 ===== -->
 <section class="sec wrap" id="s4">
+  <h3 id="s3-1" style="font:600 17px/1.5 var(--serif);margin:26px 0 8px">03.1 v3.8 重拍组图（六张，1080×1920）</h3>
+  <p class="sub">2026-12 按 v3.8 页面重拍：读数未变，改的是「能看见证据」——第 2 张直接拍参数来源表，第 6 张拍「在约束内排序」。每张的角标写的是同一套 B 方案参数，评审一开页面就能对上；点开可看原图。</p>
+  <div class="shots">
+    <figure><a href="../assets/store/store-01-一眼看清代价-1080x1920.png"><img loading="lazy" src="../assets/store/store-01-一眼看清代价-1080x1920.png" alt="商店组图 01：首屏读数与 80% 区间" width="1080" height="1920"></a><figcaption>01 一眼看清代价 · 66.4→56.5 岁 / 9.9 年 / 1,236 万</figcaption></figure>
+    <figure><a href="../assets/store/store-02-每个数字都能追-1080x1920.png"><img loading="lazy" src="../assets/store/store-02-每个数字都能追-1080x1920.png" alt="商店组图 02：参数来源表与证据等级" width="1080" height="1920"></a><figcaption>02 每个数字都能追 · 26 参数 / A–D 四级 / 94 行 CSV</figcaption></figure>
+    <figure><a href="../assets/store/store-03-三种做法摆一起-1080x1920.png"><img loading="lazy" src="../assets/store/store-03-三种做法摆一起-1080x1920.png" alt="商店组图 03：三方案对比表" width="1080" height="1920"></a><figcaption>03 三种做法摆一起 · A 64.9 / B 56.5 / C 52.3 岁</figcaption></figure>
+    <figure><a href="../assets/store/store-04-钱该先花在哪-1080x1920.png"><img loading="lazy" src="../assets/store/store-04-钱该先花在哪-1080x1920.png" alt="商店组图 04：十年总成本拆解" width="1080" height="1920"></a><figcaption>04 钱该先花在哪 · 十年总成本拆到四项</figcaption></figure>
+    <figure><a href="../assets/store/store-05-先说清楚靠什么站着-1080x1920.png"><img loading="lazy" src="../assets/store/store-05-先说清楚靠什么站着-1080x1920.png" alt="商店组图 05：假设与失效条件" width="1080" height="1920"></a><figcaption>05 先说清楚靠什么站着 · H1–H5 与 500 次抽样</figcaption></figure>
+    <figure><a href="../assets/store/store-06-在约束内给答案-1080x1920.png"><img loading="lazy" src="../assets/store/store-06-在约束内给答案-1080x1920.png" alt="商店组图 06：约束内排序器" width="1080" height="1920"></a><figcaption>06 在约束内给答案 · 六维度评分与约束优先</figcaption></figure>
+  </div>
+  <p class="sub" style="margin-top:12px">特色图（Google Play 必需位）与分享卡同源：<a href="../assets/feature-graphic-1024x500.png">feature-graphic-1024x500.png</a>（1024×500，v3.8 版，深底左主张右三数）。</p>
+
+
   <h2><b>04</b>隐私与免责</h2>
   <p class="sub">本产品不上传数据，这让合规成本很低，但不能因此省掉条款页。下面两段可直接作为隐私政策与免责声明发布，替换末尾联系方式即可。</p>
 
@@ -716,7 +735,7 @@ ol.steps span{display:block;min-width:0}
     <div class="hrow"><span>对象</span><span>当前版本</span><span>本次变更</span><span>回滚方式</span></div>
     <div class="row"><div class="cell"><span class="k">对象</span><b>推演台页面</b></div><div class="cell"><span class="k">当前版本</span>v3.8</div><div class="cell"><span class="k">本次变更</span>10 章新增参数来源表（12 系统 × 6 路径 × 4 全局常量，逐项标证据等级 A/B/C/D）+ CSV 由脚本导出、CI 防漂移；v3.7 的回补符号统一已并入，读数未变</div><div class="cell"><span class="k">回滚方式</span>_backup/ 内保留 v3.0–v3.6 快照</div></div>
     <div class="row"><div class="cell"><span class="k">对象</span><b>H1 检验页</b></div><div class="cell"><span class="k">当前版本</span>v1.4</div><div class="cell"><span class="k">本次变更</span>未改动；其判词决定“证据 D 级”的口径</div><div class="cell"><span class="k">回滚方式</span>_backup/ 内 v1.0–v1.4 快照</div></div>
-    <div class="row"><div class="cell"><span class="k">对象</span><b>上架物料包</b></div><div class="cell"><span class="k">当前版本</span>v1.2</div><div class="cell"><span class="k">本次变更</span>三版：补齐 1080×1920 商店组图 6 张与 1024×500 特色图；六图叙事按实拍文案对齐；产品升至 v3.8</div><div class="cell"><span class="k">回滚方式</span>本页与 assets/ 一并归档，按日期留副本</div></div>
+    <div class="row"><div class="cell"><span class="k">对象</span><b>上架物料包</b></div><div class="cell"><span class="k">当前版本</span>v1.3</div><div class="cell"><span class="k">本次变更</span>v1.3：按 v3.8 重拍六张 1080×1920 组图（第 2 张直接拍参数来源表、第 6 张拍约束内排序），特色图同源重制；物料清单与文案包同步升版；增「三条可核对承诺」</div><div class="cell"><span class="k">回滚方式</span>本页与 assets/ 一并归档，按日期留副本</div></div>
   </div>
 
   <h3>上线后 7 天看三个数<span>不是看「好不好」，是看有没有人在用</span></h3>
@@ -732,7 +751,7 @@ ol.steps span{display:block;min-width:0}
 </section>
 
 <footer class="wrap pfoot">
-  <span>ORCS · 上架物料包 v1.2 · 2026-12-07 · 档案 SUB-0117 / D4</span>
+  <span>ORCS · 上架物料包 v1.3 · 2026-12-07 · 档案 SUB-0117 / D4</span>
   <span class="st">
     <span><i class="dot"></i>本机计算</span>
     <span><i class="dot"></i>无上传</span>

@@ -21,6 +21,7 @@ const CORE = [
   '/orcs/docs/hypothesis.html',
   '/orcs/docs/kc-calibration.html',
   '/orcs/docs/sensitivity.html',
+  '/orcs/docs/privacy.html',
   '/orcs/assets/icon-320.png',
   '/orcs/assets/icon-512.png'
 ];

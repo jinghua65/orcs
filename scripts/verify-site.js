@@ -37,6 +37,8 @@ const REQUIRED = [
   'docs/data/kc-power.csv',
   'scripts/kc-power.js',
   'docs/sensitivity.html',
+  'docs/privacy.html',
+  'assets/store/store-01-一眼看清代价-1080x1920.png',
   'docs/data/sensitivity.csv',
   'scripts/sensitivity.js',
   'scripts/p1-consistency.js', 'scripts/h1-analyzer.js', 'scripts/verify-site.js',
@@ -48,7 +50,7 @@ REQUIRED.forEach((f) => (exists(f) ? ok('存在 ' + f) : bad('缺失 ' + f)));
 /* ---------- 2. 页面清单 ---------- */
 const PAGES = ['index.html', '404.html', 'docs/index.html', 'docs/listing-kit.html', 'docs/listing-copy.html',
   'docs/value-review.html', 'docs/roadmap.html', 'docs/hypothesis.html',
-  'docs/kc-calibration.html', 'docs/sensitivity.html']
+  'docs/kc-calibration.html', 'docs/sensitivity.html', 'docs/privacy.html']
   .filter((p) => exists(p));
 
 /* ---------- 3. 元信息 ---------- */
@@ -164,10 +166,10 @@ const idx = read('index.html');
 /版本记录（v3\.0 → v3\.8）/.test(idx) ? ok('产品版本记录 v3.0 → v3.8') : bad('产品版本记录缺失或未升级');
 /ORCS · v3\.7|v3\.7/.test(idx) ? ok('产品页标注 v3.8') : bad('产品页未标注 v3.8');
 if (exists('docs/listing-kit.html')) {
-  /上架物料包 v1\.2/.test(read('docs/listing-kit.html')) ? ok('物料包标注 v1.2') : bad('物料包版本串不符');
+  /上架物料包 v1\.3/.test(read('docs/listing-kit.html')) ? ok('物料包标注 v1.3') : bad('物料包版本串不符');
 }
 if (exists('docs/listing-copy.md')) {
-  /v1\.2/.test(read('docs/listing-copy.md')) ? ok('文案包标注 v1.2') : bad('文案包版本串不符');
+  /上架文案包 v1\.3/.test(read('docs/listing-copy.md')) && /文案包 v1\.3/.test(read('docs/listing-copy.html')) ? ok('文案包标注 v1.3（md + html 一致）') : bad('文案包版本串不符');
 }
 
 /* ---------- 7.5 参数清单与内核一致 ---------- */
@@ -227,6 +229,22 @@ if (exists('docs/sensitivity.html') && exists('docs/data/sensitivity.csv')) {
   /非医疗器械/.test(sp) && !/返老还童|逆转衰老|延寿|疗效|治愈/.test(sp) ? ok('合规声明在场且无禁用词') : bad('合规声明或禁用词异常');
 }
 
+/* ---------- 7.8 上架素材与隐私页 ---------- */
+console.log('\n[7.8] 上架素材');
+if (exists('docs/privacy.html')) {
+  const pv = read('docs/privacy.html');
+  const need = ['适用范围', '处理方式', '不收集的信息', '本机存储', '共享与转让', '未成年人', '用户权利', '变更与联系'];
+  const miss = need.filter((k) => !pv.includes(k));
+  miss.length === 0 ? ok('隐私政策八条齐备') : bad('隐私政策缺条：' + miss.join('、'));
+  /不上传|不向任何服务器上传/.test(pv) ? ok('隐私页写明不上传') : bad('隐私页未写明不上传');
+  /非医疗器械/.test(pv) ? ok('隐私页含合规声明') : bad('隐私页缺合规声明');
+}
+if (exists('assets/store/store-02-每个数字都能追-1080x1920.png')) {
+  const buf = require('fs').readFileSync(require('path').join(__dirname, '..', 'assets/store/store-02-每个数字都能追-1080x1920.png'));
+  buf.readUInt32BE(16) === 1080 && buf.readUInt32BE(20) === 1920 ? ok('组图 02 为 1080×1920') : bad('组图尺寸不符');
+  /store-06-在约束内给答案-1080x1920\.png/.test(read('docs/listing-kit.html')) ? ok('物料包引用 v3.8 组图') : bad('物料包未引用新组图');
+}
+
 /* ---------- 8. 离线与外链预算 ---------- */
 console.log('\n[8] 依赖预算');
 // 只统计真正会阻塞首屏渲染的 stylesheet / script，preconnect、icon 不计入预算
@@ -250,9 +268,9 @@ DOC_PAGES.forEach((p) => {
 });
 if (exists('docs/index.html')) {
   const hub = read('docs/index.html');
-  const need = ['../', 'listing-kit.html', 'listing-copy.html', 'value-review.html', 'roadmap.html', 'hypothesis.html', 'kc-calibration.html', 'sensitivity.html'];
+  const need = ['../', 'listing-kit.html', 'listing-copy.html', 'value-review.html', 'roadmap.html', 'hypothesis.html', 'kc-calibration.html', 'sensitivity.html', 'privacy.html'];
   const miss = need.filter((u) => !hub.includes('href="' + u + '"'));
-  miss.length === 0 ? ok('文档索引页覆盖 8 个入口') : bad('文档索引页缺入口：' + miss.join('、'));
+  miss.length === 0 ? ok('文档索引页覆盖 9 个入口') : bad('文档索引页缺入口：' + miss.join('、'));
 }
 if (exists('sw.js')) {
   const sw = read('sw.js');

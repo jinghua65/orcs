@@ -1,7 +1,7 @@
 # ORCS · 器官替代与功能补偿推演台
 
 [![Deploy to GitHub Pages](https://github.com/jinghua65/orcs/actions/workflows/pages.yml/badge.svg)](https://github.com/jinghua65/orcs/actions/workflows/pages.yml)
-[![站点校验](https://img.shields.io/badge/verify--site-172%20PASS-0A6A72)](scripts/verify-site.js)
+[![站点校验](https://img.shields.io/badge/verify--site-189%20PASS-0A6A72)](scripts/verify-site.js)
 [![P1 一致性](https://img.shields.io/badge/P1-18%20PASS-0A6A72)](scripts/p1-consistency.js)
 [![License](https://img.shields.io/badge/code-MIT%20%C2%B7%20content-CC%20BY--NC%204.0-4A5C63)](LICENSE)
 
@@ -89,6 +89,8 @@ python3 -m http.server 8080     # 或直接双击 index.html
 | `docs/kc-calibration.html` | k_c 标定门槛 v1.0：每例观测定义、固定/随机效应样本量矩阵、升级阶梯 D→C→B、含交互计算器 |
 | `docs/data/kc-power.csv` | k_c 样本量矩阵 42 行（σ × 半宽、τ × 中心数 → 总例数），由 `kc-power.js` 生成 |
 | `docs/sensitivity.html` | 敏感度与替换顺序 v1.0：52 个参数 ±10% 扰动，回补/成本两条名次 + 优先级 |
+| `docs/privacy.html` | 隐私政策 v1.0：八条，不收集/不上传/一键清除；商店提审用 URL |
+| `assets/store/` | 商店组图 6 张（1080×1920）+ 特色图（1024×500），由 `verify-store.js` 校验 |
 | `docs/data/sensitivity.csv` | 敏感度全量结果 52 行，由 `sensitivity.js` 生成 |
 | `docs/hypothesis-verdict.md` | H1 判决摘要（示例队列，指纹 a273d5a8） |
 | `docs/data/` | H1 CRF 模板与示例队列 CSV |
@@ -99,6 +101,7 @@ python3 -m http.server 8080     # 或直接双击 index.html
 | `scripts/h1-analyzer.js` | H1 命令行分析器（随机效应、分层判词、回写 k_c），自带 `--selftest` |
 | `scripts/kc-power.js` | k_c 标定样本量计算：固定/随机效应矩阵、`grade()` 升级判词、`--check` 比对 CSV |
 | `scripts/sensitivity.js` | 单因素敏感度：抽内核→逐参数 ±10% 重算→两条名次与优先级，`--check` 比对 CSV |
+| `scripts/verify-store.js` | 上架素材校验：像素尺寸、单张体积、物料包引用完整性 |
 | `assets/` | 图标（1024 / 512 / 320）、蒙版预览、分享卡、真机截图、商店组图 6 张、特色图 |
 | `.github/workflows/pages.yml` | CI：先跑三项校验（verify / P1 / H1 冒烟），全绿才发布到 Pages |
 
@@ -108,7 +111,8 @@ python3 -m http.server 8080     # 或直接双击 index.html
 node scripts/export-params.js --check   # 参数清单与内核一致
 node scripts/kc-power.js --check       # k_c 样本量矩阵与公式一致
 node scripts/sensitivity.js --check     # 敏感度结果与内核一致（52 行）
-node scripts/verify-site.js           # 172 项站点检查（含信息架构、可读性、参数清单与 SW），退出码 0 = 可发布
+node scripts/verify-store.js           # 上架素材尺寸/体积/引用（6 组图 + 特色图 + 图标）
+node scripts/verify-site.js           # 189 项站点检查（含信息架构、可读性、参数清单与 SW），退出码 0 = 可发布
 node scripts/p1-consistency.js        # 18 条断言，退出码 0 = 全部通过
 node scripts/h1-analyzer.js --selftest  # 15/15 自检
 node scripts/h1-analyzer.js docs/data/h1-sample-cohort.csv
