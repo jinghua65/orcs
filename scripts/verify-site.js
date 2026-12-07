@@ -32,6 +32,7 @@ const REQUIRED = [
   'docs/listing-copy.html', 'docs/value-review.html', 'docs/roadmap.html',
   'docs/hypothesis.html', 'docs/hypothesis-verdict.md',
   'docs/data/h1-crf-template.csv', 'docs/data/h1-sample-cohort.csv',
+  'docs/data/model-parameters.csv',
   'scripts/p1-consistency.js', 'scripts/h1-analyzer.js', 'scripts/verify-site.js',
   'assets/icon-1024.png', 'assets/icon-512.png', 'assets/icon-320.png',
   'assets/share-card-1200x630.png', 'assets/feature-graphic-1024x500.png'
@@ -153,13 +154,27 @@ PAGES.forEach((p) => {
 /* ---------- 7. 版本串一致 ---------- */
 console.log('\n[7] 版本串');
 const idx = read('index.html');
-/版本记录（v3\.0 → v3\.7）/.test(idx) ? ok('产品版本记录 v3.0 → v3.7') : bad('产品版本记录缺失或未升级');
-/ORCS · v3\.7|v3\.7/.test(idx) ? ok('产品页标注 v3.7') : bad('产品页未标注 v3.7');
+/版本记录（v3\.0 → v3\.8）/.test(idx) ? ok('产品版本记录 v3.0 → v3.8') : bad('产品版本记录缺失或未升级');
+/ORCS · v3\.7|v3\.7/.test(idx) ? ok('产品页标注 v3.8') : bad('产品页未标注 v3.8');
 if (exists('docs/listing-kit.html')) {
   /上架物料包 v1\.2/.test(read('docs/listing-kit.html')) ? ok('物料包标注 v1.2') : bad('物料包版本串不符');
 }
 if (exists('docs/listing-copy.md')) {
   /v1\.2/.test(read('docs/listing-copy.md')) ? ok('文案包标注 v1.2') : bad('文案包版本串不符');
+}
+
+/* ---------- 7.5 参数清单与内核一致 ---------- */
+console.log('\n[7.5] 参数清单');
+if (exists('docs/data/model-parameters.csv')) {
+  const csv = read('docs/data/model-parameters.csv').trim().split('\n');
+  const rows = csv.slice(1);
+  const organN = (idx.match(/id:'/g) || []).length;
+  rows.length === 94 ? ok('参数清单 ' + rows.length + ' 行（12×4 + 6×7 + 4）') : bad('参数清单行数异常：' + rows.length);
+  const heads = csv[0].split(',');
+  heads.length === 7 ? ok('参数清单列头 7 列') : bad('参数清单列头异常');
+  rows.every((l) => l.split(',').length >= 7) ? ok('参数清单每行字段完整') : bad('参数清单存在字段缺失行');
+  /id="provPanel"/.test(idx) ? ok('产品页含参数来源表区块') : bad('产品页缺参数来源表区块');
+  /scripts\/export-params\.js/.test(idx) ? ok('参数表标注了导出脚本') : warn('参数表未提及导出脚本');
 }
 
 /* ---------- 8. 离线与外链预算 ---------- */

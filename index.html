@@ -221,6 +221,27 @@ a{color:var(--accent-deep);text-decoration:none;border-bottom:1px solid var(--li
 .vsc.is-pass{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-deep)}
 .vs p{margin-top:8px;font-size:11.5px;color:var(--ink-2);line-height:1.7}
 
+/* 参数来源表（10 章） */
+.prov{min-width:760px}
+.prov-cap{caption-side:top;text-align:left;font-size:11.5px;line-height:1.65;color:var(--ink-3);padding:0 0 7px}
+.prov .nm{font-weight:500;white-space:nowrap}
+.prov .sub{display:inline-block;margin-left:5px;font:400 10px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink-3)}
+.prov .num{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:left}
+.prov .prov-mix{text-align:left}
+.prov .grade{white-space:nowrap}
+.ev-sep{margin:0 3px;color:var(--line-2)}
+.prov-leg{display:flex;flex-wrap:wrap;gap:5px 16px;margin:10px 0;font-size:11.5px;color:var(--ink-3)}
+.prov-leg b{color:var(--ink-2);font-weight:600;margin-right:3px}
+.ev{display:inline-block;min-width:19px;text-align:center;font:500 10px/1.6 ui-monospace,Menlo,monospace;padding:1px 4px;border:1px solid var(--line);color:var(--ink-2)}
+.ev-a{border-color:#0A6A72;color:#0A6A72;background:var(--accent-soft)}
+.ev-b{border-color:#5B8A8F;color:#2C5E63}
+.ev-c{border-color:var(--line);color:var(--ink-2)}
+.ev-d{border-color:#C98B78;color:var(--alert)}
+.prov-how{display:grid;gap:7px;margin-top:13px;padding:12px 14px;background:var(--surface-2);border:1px solid var(--line);font-size:12.5px;line-height:1.75;color:var(--ink-2)}
+.prov-how b{color:var(--ink);font-weight:500}
+.prov-how code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;background:var(--bg-2);padding:1px 5px}
+@media(max-width:759px){.prov-cap{font-size:11px}.prov-how{font-size:12px;padding:11px 12px}}
+
 /* 协同负向提示 */
 .warnbar{display:none;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid #E0C3BB;background:var(--alert-soft);padding:11px 13px;margin-top:12px}
 .warnbar.is-on{display:flex}
@@ -631,7 +652,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;background:var(--acce
 <a class="skiplink" href="#guideSection">跳到主要内容</a>
 
 <div class="print-head" aria-hidden="true">
-  <div class="ph-l"><b>ORCS v3.7 · 器官替代与功能补偿推演</b><span>档案 SUB-0117 / D4</span></div>
+  <div class="ph-l"><b>ORCS v3.8 · 器官替代与功能补偿推演</b><span>档案 SUB-0117 / D4</span></div>
   <div class="ph-r"><span id="phDate"></span></div>
   <div class="ph-params"><span id="phParams"></span><span class="ph-note">示例参数，非临床决策依据；不含个体诊断结论。</span></div>
 </div>
@@ -641,7 +662,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;background:var(--acce
     <div class="brand">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#0A6A72"/><path d="M4.5 19V5M4.5 12h6.5a3.5 3.5 0 007-3.5" fill="none" stroke="#EDF1F2" stroke-width="2"/></svg>
       <span class="brand-name">器官替代与功能补偿推演系统</span>
-      <span class="brand-sub">ORCS · v3.7</span>
+      <span class="brand-sub">ORCS · v3.8</span>
     </div>
     <div class="topmeta">
       <span><i class="dot"></i>模型在线</span>
@@ -1508,6 +1529,81 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;background:var(--acce
       </div>
     </div>
 
+
+    <div class="panel" style="margin-top:14px" id="provPanel">
+      <div class="panel-h"><span class="t">参数来源表：每个数字从哪来、怎么换</span><span class="s">逐参数 · 可用脚本导出</span></div>
+      <p class="note" style="margin:2px 0 8px">这张表的目的不是让参数显得权威，而是让它们<strong>可以被替换</strong>。下表三组参数就是模型里的全部可调项：改哪个、改成什么、改完要重跑什么，都写在同一行里。机器可读版见 <code>docs/data/model-parameters.csv</code>，由 <code>node scripts/export-params.js</code> 从本页内核直接导出，不是手抄。</p>
+
+      <div class="prov-leg">
+        <span><b>A</b> 注册或指南级来源</span>
+        <span><b>B</b> 多中心或大样本队列</span>
+        <span><b>C</b> 单队列、器械说明书或文献量级</span>
+        <span><b>D</b> 工程判断或示例估值</span>
+      </div>
+
+      <div class="tblwrap" style="border:0">
+        <table class="tbl prov" style="min-width:840px">
+          <caption class="prov-cap">表 1 · 器官储备（12 系统）· 等级列：左＝权重（D），右＝储备与衰减（C）；权重合计 1.00，储备与衰减为示例个体估值</caption>
+          <colgroup><col style="width:19%"><col style="width:8%"><col style="width:8%"><col style="width:9%"><col style="width:8%"><col style="width:28%"><col style="width:10%"></colgroup>
+          <thead><tr><th scope="col">系统</th><th scope="col">权重</th><th scope="col">储备 %</th><th scope="col">衰减 %/年</th><th scope="col">优先级</th><th scope="col">关键指标（示例个体）</th><th scope="col">等级</th></tr></thead>
+          <tbody>
+            <tr><td class="nm">心脏</td><td class="num">0.14</td><td class="num">68</td><td class="num">0.9</td><td class="num">80</td><td>LVEF 52%</td><td class="grade"><span class="ev ev-d">D</span><span class="ev-sep">/</span><span class="ev ev-c">C</span></td></tr>
+            <tr><td class="nm">肺</td><td class="num">0.09</td><td class="num">74</td><td class="num">0.7</td><td class="num">38</td><td>FEV1 78% 预计值</td><td class="grade"><span class="ev ev-d">D</span><span class="ev-sep">/</span><span class="ev ev-c">C</span></td></tr>
+            <tr><td class="nm">肝</td><td class="num">0.10</td><td class="num">82</td><td class="num">0.5</td><td class="num">26</td><td>白蛋白 41 g/L</td><td class="grade"><span class="ev ev-d">D</span><span class="ev-sep">/</span><span class="ev ev-c">C</span></td></tr>
+            <tr><td class="nm">肾</td><td class="num">0.12</td><td class="num">61</td><td class="num">1.1</td><td class="num">91</td><td>eGFR 68</td><td class="grade"><span class="ev ev-d">D</span><span class="ev-sep">/</span><span class="ev ev-c">C</span></td></tr>
+            <tr><td class="nm">胰腺（内分泌）</td><td class="num">0.08</td><td class="num">70</td><td class="num">1.3</td><td class="num">50</td><td>HbA1c 6.3%</td><td class="grade"><span class="ev ev-d">D</span><span class="ev-sep">/</span><span class="ev ev-c">C</span></td></tr>
+            <tr><td class="nm">肠道与菌群</td><td class="num">0.06</td><td class="num">66</td><td class="num">0.8</td><td class="num">35</td><td>菌群多样性下降</td><td class="grade"><span class="ev ev-d">D</span><span class="ev-sep">/</span><span class="ev ev-c">C</span></td></tr>
+            <tr><td class="nm">骨髓与免疫</td><td class="num">0.11</td><td class="num">58</td><td class="num">1.4</td><td class="num">100</td><td>naive T 22%</td><td class="grade"><span class="ev ev-d">D</span><span class="ev-sep">/</span><span class="ev ev-c">C</span></td></tr>
+            <tr><td class="nm">骨骼肌</td><td class="num">0.09</td><td class="num">63</td><td class="num">1.0</td><td class="num">62</td><td>握力 32 kg</td><td class="grade"><span class="ev ev-d">D</span><span class="ev-sep">/</span><span class="ev ev-c">C</span></td></tr>
+            <tr><td class="nm">皮肤与屏障</td><td class="num">0.04</td><td class="num">55</td><td class="num">1.2</td><td class="num">36</td><td>经皮失水升高</td><td class="grade"><span class="ev ev-d">D</span><span class="ev-sep">/</span><span class="ev ev-c">C</span></td></tr>
+            <tr><td class="nm">神经与认知</td><td class="num">0.10</td><td class="num">78</td><td class="num">0.6</td><td class="num">34</td><td>MoCA 27</td><td class="grade"><span class="ev ev-d">D</span><span class="ev-sep">/</span><span class="ev ev-c">C</span></td></tr>
+            <tr><td class="nm">视网膜</td><td class="num">0.03</td><td class="num">71</td><td class="num">0.7</td><td class="num">14</td><td>RNFL 88 μm</td><td class="grade"><span class="ev ev-d">D</span><span class="ev-sep">/</span><span class="ev ev-c">C</span></td></tr>
+            <tr><td class="nm">内分泌轴</td><td class="num">0.04</td><td class="num">64</td><td class="num">0.9</td><td class="num">26</td><td>游离睾酮偏低</td><td class="grade"><span class="ev ev-d">D</span><span class="ev-sep">/</span><span class="ev ev-c">C</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="tblwrap" style="border:0;margin-top:12px">
+        <table class="tbl prov" style="min-width:820px">
+          <caption class="prov-cap">表 2 · 替代路径（6 条）· 成本单位万元（单次 / 年维持 / 并发症期望）· 耐久为年</caption>
+          <colgroup><col style="width:24%"><col style="width:11%"><col style="width:10%"><col style="width:10%"><col style="width:22%"><col style="width:10%"><col style="width:9%"></colgroup>
+          <thead><tr><th scope="col">路径</th><th scope="col">恢复率</th><th scope="col">免疫负荷</th><th scope="col">可及性</th><th scope="col">成本 单次/年/并发症</th><th scope="col">耐久</th><th scope="col">等级</th></tr></thead>
+          <tbody>
+            <tr><td class="nm">同种异体移植<span class="sub">M1</span></td><td class="num">0.92</td><td class="num">82</td><td class="num">32</td><td class="num prov-mix">85 / 12 / 45</td><td class="num">12</td><td><span class="ev ev-a">A</span></td></tr>
+            <tr><td class="nm">基因编辑异种移植<span class="sub">M2</span></td><td class="num">0.88</td><td class="num">88</td><td class="num">88</td><td class="num prov-mix">120 / 15 / 55</td><td class="num">9</td><td><span class="ev ev-b">B</span></td></tr>
+            <tr><td class="nm">脱细胞基质再细胞化<span class="sub">M3</span></td><td class="num">0.76</td><td class="num">38</td><td class="num">70</td><td class="num prov-mix">180 / 6 / 28</td><td class="num">10</td><td><span class="ev ev-b">B</span></td></tr>
+            <tr><td class="nm">3D 生物打印自体器官<span class="sub">M4</span></td><td class="num">0.70</td><td class="num">30</td><td class="num">62</td><td class="num prov-mix">150 / 5 / 30</td><td class="num">8</td><td><span class="ev ev-c">C</span></td></tr>
+            <tr><td class="nm">机械与血流辅助<span class="sub">M5</span></td><td class="num">0.58</td><td class="num">26</td><td class="num">85</td><td class="num prov-mix">65 / 9 / 35</td><td class="num">6</td><td><span class="ev ev-a">A</span></td></tr>
+            <tr><td class="nm">自体细胞重编程<span class="sub">M6</span></td><td class="num">0.52</td><td class="num">12</td><td class="num">90</td><td class="num prov-mix">35 / 4 / 10</td><td class="num">15</td><td><span class="ev ev-d">D</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="tblwrap" style="border:0;margin-top:12px">
+        <table class="tbl prov" style="min-width:760px">
+          <caption class="prov-cap">表 3 · 全局常量（4 个）· 这四个决定「亏欠怎么换成年」，换人用先换 CA</caption>
+          <colgroup><col style="width:20%"><col style="width:13%"><col style="width:34%"><col style="width:8%"><col style="width:25%"></colgroup>
+          <thead><tr><th scope="col">参数</th><th scope="col">取值</th><th scope="col">含义</th><th scope="col">等级</th><th scope="col">替换方式</th></tr></thead>
+          <tbody>
+            <tr><td class="nm">实际年龄 CA</td><td class="num">58 岁</td><td>模型的年龄起点；页面所有读数都从这里出发</td><td><span class="ev ev-d">D</span></td><td>换成使用者的真实年龄，读数整体平移</td></tr>
+            <tr><td class="nm">换算斜率 K</td><td class="num">60</td><td>把「加权功能亏欠」折算成年数的比例常数：每 0.10 亏欠≈6 年</td><td><span class="ev ev-c">C</span></td><td>有队列标定时改为实测斜率，K 一动全部读数变</td></tr>
+            <tr><td class="nm">参考亏欠 D_REF</td><td class="num">0.18</td><td>同龄参考人群的加权亏欠基线，用于把亏欠换算成「比同龄人老多少」</td><td><span class="ev ev-d">D</span></td><td>换成目标人群基线；不同人群不可直接比读数</td></tr>
+            <tr><td class="nm">重编程增益 EPI</td><td class="num">3.6 年</td><td>M6「自体细胞重编程」的独立增益项，不随覆盖系统数缩放</td><td><span class="ev ev-d">D</span></td><td>证据不足时置 0 或关掉 02 章开关，得到保守下限</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="prov-how">
+        <div><b>替换四步（改完必须走完）</b></div>
+        <div><b>1 定位</b>　在页面脚本区找到 <code>var ORGANS = [ … ]</code>（器官）或 <code>var MODS = [ … ]</code>（路径），全局量在 <code>var CA = 58, K = 60, DREF = 0.18, EPI = 3.6;</code> 一行。</div>
+        <div><b>2 改值</b>　只改数值，不改字段名；器官权重改完请保持 12 项合计为 1.00，否则读数会被静默放大或缩小。</div>
+        <div><b>3 重导出</b>　<code>node scripts/export-params.js</code> 重新生成参数清单；CI 会用 <code>--check</code> 比对，漏了这一步会直接拦下发布。</div>
+        <div><b>4 重跑校验</b>　<code>node scripts/p1-consistency.js</code>。<b>它会红</b>——因为断言里写死了上一版的读数。这不是 bug：改参数就必须同步改断言里的期望值，并在版本记录里写清改了什么，否则模型被改动过而没人审。</div>
+      </div>
+
+      <p class="note" style="margin-top:10px">口径提醒：表中成本是<strong>示例价格区间中位</strong>，不是任何一家医院或厂商的报价；免疫负荷与可及性是<strong>分级指数</strong>，不是检验值；储备与衰减是<strong>示例个体的估值</strong>，不来自任何一次具体检查。任何一行被替换成真实数据后，本页结论都只对那一组输入成立。</p>
+    </div>
+
     <div class="mcards">
       <div class="mc"><div class="mch"><span class="code">H1</span><span class="nm">器官亏欠可线性相加</span><span class="vsc">假设</span></div><p><b>处置</b>：标注「可加性为模型假设」，只给整体回补；03 章构成拆分仅示相对权重，不作归因。</p></div>
       <div class="mc"><div class="mch"><span class="code">H2</span><span class="nm">多系统协同 1.18</span><span class="vsc">未标定</span></div><p><b>处置</b>：参数名加「未标定」；免疫负荷 ≥62 时弹出负向提示，可一键按 0.95 保守协同重算对照。</p></div>
@@ -1527,8 +1623,9 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;background:var(--acce
     </div>
 
     <details class="g-faq vlog" style="margin-top:14px">
-      <summary>版本记录（v3.0 → v3.7）</summary>
+      <summary>版本记录（v3.0 → v3.8）</summary>
       <ul>
+        <li><b>v3.8</b><span>10 章新增「参数来源表」：12 系统储备/权重/衰减、6 条路径的恢复率·免疫·可及·成本·耐久·并发症、4 个全局常量逐项标明取值与证据等级（A/B/C/D），并给出替换四步；参数清单由 <code>scripts/export-params.js</code> 从内核导出为 CSV，CI 用 <code>--check</code> 防止文档与模型漂移。<b>读数未变</b>。</span></li>
         <li><b>v3.7</b><span>术语与符号统一：方案表与快照卡片的「回补」取正值，与顶部读数一致，仅读数板「相对基线」保留负号；打印页同步。</span></li>
         <li><b>v3.6</b><span>平台层：页面元信息与检索策略、图表库 CDN 兜底与运行状态、数据与隐私声明及一键清除、快照导入导出、版本记录、图表无障碍标注。</span></li>
         <li><b>v3.5</b><span>用户层：章节导航、一句话结论、术语速查、方案适用人群、两处打印入口。</span></li>
@@ -1544,7 +1641,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;background:var(--acce
   </section>
 
   <div class="pfoot">
-    <span>ORCS · 器官替代与功能补偿推演系统 v3.7 · 档案 SUB-0117 / D4</span>
+    <span>ORCS · 器官替代与功能补偿推演系统 v3.8 · 档案 SUB-0117 / D4</span>
     <span>模型常量 CA 58 / K 60 / D_REF 0.18 / EPI 3.6 · 器官系统 12 · 替代路径 6</span>
     <span>决策支持原型，非医疗器械，不替代临床判断</span>
     <span>本地计算 · 无上传 · 无埋点</span>
@@ -1565,7 +1662,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;background:var(--acce
 <script defer src="https://fastly.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js" onerror="window.__ecFail=1"></script>
 <script>
 /* ============================================================
-   ORCS v3.7 — 平台层（元信息 / CDN 兜底 / 隐私与清除 / 快照导入导出 / 版本记录 / 无障碍）+ 用户层
+   ORCS v3.8 — 平台层（元信息 / CDN 兜底 / 隐私与清除 / 快照导入导出 / 版本记录 / 无障碍）+ 用户层
    数据：12 器官系统 × 6 替代路径适配矩阵（示例参数）
    ============================================================ */
 (function () {
@@ -2314,7 +2411,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;background:var(--acce
   /* ---------- 平台层：快照导入导出 / 本机数据清除 ---------- */
   function snapPayload(){
     return {
-      app: 'ORCS', version: 'v3.7', exportedAt: new Date().toISOString(),
+      app: 'ORCS', version: 'v3.8', exportedAt: new Date().toISOString(),
       note: '示例参数，非临床决策依据；快照只存参数组合，导入后按当前模型重算。',
       state: {organ: state.organ, mod: state.mod, basket: state.basket,
         adh: state.adh, syn: state.syn, epi: state.epi, budget: state.budget, tol: state.tol},

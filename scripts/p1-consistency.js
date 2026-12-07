@@ -10,7 +10,7 @@ const FILE = CANDIDATES.find(f => fs.existsSync(f));
 if (!FILE) { console.error('找不到产物 HTML：' + CANDIDATES.join(' | ')); process.exit(2); }
 const html = fs.readFileSync(FILE, 'utf8');
 const body = html.match(/<script>([\s\S]*?)<\/script>/)[1];
-const core = body.slice(body.indexOf('var CA ='), body.indexOf('/* ---------- DOM ---------- */'));
+const core = body.slice(body.lastIndexOf('var CA ='), body.indexOf('/* ---------- DOM ---------- */'));
 const mod = { exports: {} };
 new Function('module', core + '\nmodule.exports={calc,tcoOf,band,scores,composite,costScore,gainCalc,ORGANS,MODS,PRESETS:{A:PRESET_A,B:PRESET_B,C:PRESET_C},K};')(mod);
 const M = mod.exports;
@@ -64,11 +64,11 @@ ck('首年兑现 0.34×增益 ≈ 3.4 岁（B）', Math.abs(gB * RAMP1 - 3.4) < 
 
 ck('打印头字段与口径已接入', html.includes('id="phParams"') && html.includes('id="phDate"') && /十年总成本/.test(html.slice(html.indexOf('function fillPrintHead'), html.indexOf('function fillPrintHead')+900)), 'phParams/phDate/十年总成本');
 
-/* v3.7 平台层入口：元信息、CDN 兜底、隐私清除、导入导出、版本记录、无障碍 */
+/* v3.8 平台层入口：元信息、CDN 兜底、隐私清除、导入导出、版本记录、无障碍 */
 const platNeed = ['name="color-scheme"', 'name="theme-color"', 'name="robots"',
   'cdnjs.cloudflare.com/ajax/libs/echarts', 'id="sysChart"', 'id="sysStore"',
   'id="wipeBtn"', 'id="snapExport"', 'id="snapImportBtn"',
-  '版本记录（v3.0 → v3.7）', "setAttribute('aria-current'", 'role="img"'];
+  '版本记录（v3.0 → v3.8）', "setAttribute('aria-current'", 'role="img"'];
 const platMiss = platNeed.filter(k => !html.includes(k));
 ck('平台层入口齐备（元信息/兜底/隐私/迁移/记录/无障碍）', !platMiss.length, platMiss.join(',') || platNeed.length + '/' + platNeed.length);
 
