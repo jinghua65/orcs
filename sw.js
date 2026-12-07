@@ -7,24 +7,29 @@
 const BUILD = '__BUILD__';
 const CACHE = 'orcs-shell-' + BUILD;
 
-const CORE = [
-  '/orcs/',
-  '/orcs/index.html',
-  '/orcs/404.html',
-  '/orcs/manifest.webmanifest',
-  '/orcs/docs/',
-  '/orcs/docs/index.html',
-  '/orcs/docs/listing-kit.html',
-  '/orcs/docs/listing-copy.html',
-  '/orcs/docs/value-review.html',
-  '/orcs/docs/roadmap.html',
-  '/orcs/docs/hypothesis.html',
-  '/orcs/docs/kc-calibration.html',
-  '/orcs/docs/sensitivity.html',
-  '/orcs/docs/privacy.html',
-  '/orcs/assets/icon-320.png',
-  '/orcs/assets/icon-512.png'
+/* 站点根路径由「注册作用域」推出，而不是写死 /orcs/：
+   GitHub Pages 部署在子路径 /orcs/，Vercel 部署在根 /，两者用同一份代码。 */
+const BASE = new URL(self.registration.scope).pathname.replace(/\/?$/, '/');
+
+const CORE_PATHS = [
+  '',
+  'index.html',
+  '404.html',
+  'manifest.webmanifest',
+  'docs/',
+  'docs/index.html',
+  'docs/listing-kit.html',
+  'docs/listing-copy.html',
+  'docs/value-review.html',
+  'docs/roadmap.html',
+  'docs/hypothesis.html',
+  'docs/kc-calibration.html',
+  'docs/sensitivity.html',
+  'docs/privacy.html',
+  'assets/icon-320.png',
+  'assets/icon-512.png'
 ];
+const CORE = CORE_PATHS.map((u) => BASE + u);
 
 self.addEventListener('install', (e) => {
   e.waitUntil(

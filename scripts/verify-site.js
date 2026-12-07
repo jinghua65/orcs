@@ -275,7 +275,7 @@ if (exists('docs/index.html')) {
 if (exists('sw.js')) {
   const sw = read('sw.js');
   /orcs-shell-/.test(sw) && /__BUILD__/.test(sw) ? ok('Service Worker 带可注入的缓存版本') : bad('sw.js 版本占位缺失');
-  /\/orcs\/docs\//.test(sw) ? ok('Service Worker 预缓存文档站') : warn('sw.js 未预缓存文档站');
+  /'docs\/listing-kit.html'/.test(sw) ? ok('Service Worker 预缓存文档站') : warn('sw.js 未预缓存文档站');
   /serviceWorker/.test(read('index.html')) ? ok('产品页已注册 Service Worker（离线可用）') : bad('产品页未注册 Service Worker');
   /serviceWorker/.test(read('docs/index.html')) ? ok('文档索引页已注册 Service Worker') : warn('文档索引页未注册 Service Worker');
 }
@@ -331,16 +331,39 @@ PAGES.forEach((p) => {
 console.log('\n[12] 离线缓存');
 if (exists('sw.js')) {
   const sw = read('sw.js');
-  const core = [...sw.matchAll(/'(\\?\/orcs[^']*)'/g)].map((m) => m[1].replace(/\\/g, ''));
+  const block = (sw.match(/const CORE_PATHS = \[([\s\S]*?)\];/) || [, ''])[1];
+  const core = [...block.matchAll(/'([^']*)'/g)].map((m) => m[1]);
+  /new URL\(self\.registration\.scope\)/.test(sw)
+    ? ok('站点根路径由注册作用域推出（Pages 子路径 / Vercel 根路径通用）')
+    : bad('sw.js 未用注册作用域推导 BASE，换部署域名会整段失效');
   const miss = core.filter((u) => {
-    const rel = u.replace(/^\/orcs\/?/, '').replace(/\/$/, '');
+    const rel = u.replace(/\/$/, '');
     if (rel === '') return !exists('index.html');
     if (u.endsWith('/')) return !exists(rel + '/index.html');
     return !exists(rel);
   });
   if (miss.length === 0) ok('预缓存清单 ' + core.length + ' 项均存在');
   else bad('预缓存指向不存在的文件：' + miss.join('、'));
+  core.includes('docs/privacy.html') ? ok('预缓存含隐私政策页') : bad('预缓存缺隐私政策页');
 }
+
+/* ---------- 13. 多环境部署 ---------- */
+console.log('\n[13] 多环境部署（Pages / Vercel 同源）');
+if (exists('vercel.json')) {
+  let v = null;
+  try { v = JSON.parse(read('vercel.json')); } catch (e) { bad('vercel.json 不是合法 JSON：' + e.message); }
+  if (v) {
+    const rw = JSON.stringify(v.rewrites || []);
+    rw.includes('/orcs/:path*') ? ok('vercel.json 保留 /orcs/* 旧链接（重写到根）') : bad('vercel.json 未重写 /orcs/*');
+    JSON.stringify(v.headers || []).includes('/sw.js') ? ok('sw.js 不缓存（缓存版本靠 BUILD 换）') : bad('vercel.json 缺 sw.js 缓存头');
+  }
+  const mf = read('manifest.webmanifest');
+  !/"\/orcs\//.test(mf) ? ok('manifest 用相对路径（不绑死 /orcs/）') : bad('manifest 仍写死 /orcs/');
+} else bad('缺 vercel.json');
+
+const regPages = ['index.html', ...require('fs').readdirSync(require('path').join(__dirname, '..', 'docs')).filter((f) => f.endsWith('.html')).map((f) => 'docs/' + f)];
+const regBad = regPages.filter((f) => exists(f) && read(f).includes('serviceWorker.register(') && !read(f).includes("indexOf('/orcs/')===0"));
+regBad.length === 0 ? ok('SW 注册均按路径前缀推导基准（' + regPages.filter((f) => exists(f) && read(f).includes('serviceWorker.register(')).length + ' 页）') : bad('SW 注册写死 /orcs/：' + regBad.join('、'));
 
 /* ---------- 汇总 ---------- */
 console.log('\n================ 汇总 ================');

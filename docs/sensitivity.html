@@ -196,6 +196,6 @@ a{color:var(--accent)}
 
 <div class="foot"><span>示例参数 · <b>非医疗器械</b> · 不替代临床判断</span><span>ORCS v3.8 · 敏感度页 v1.0 · MIT + 内容 CC BY-NC 4.0</span></div>
 </div>
-<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/orcs/sw.js',{scope:'/orcs/'}).catch(function(){});});}</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){var b=location.pathname.indexOf('/orcs/')===0?'/orcs/':'/';navigator.serviceWorker.register(b+'sw.js',{scope:b}).catch(function(){});});}</script>
 </body>
 </html>
