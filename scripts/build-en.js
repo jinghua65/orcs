@@ -102,8 +102,11 @@ function build() {
 
   // 样式表整块保护起来：下面的空格与标点收口是给正文/脚本用的，
   // 一旦作用到 CSS 上，`.kpi .k` 会被压成 `.kpi.k`，整站样式就废了。
+  // 分享卡要跟着语言走：英文页挂中文卡，转发出去就是一张看不懂的图
+  const shareCard = src.replace(/assets\/share-card-1200x630\.png/g, 'assets/share-card-en-1200x630.png');
+
   const styles = [];
-  let out = src.replace(/<style>[\s\S]*?<\/style>/g, (m) => {
+  let out = shareCard.replace(/<style>[\s\S]*?<\/style>/g, (m) => {
     styles.push(m);
     return `<!--ORCS_STYLE_${styles.length - 1}-->`;
   });

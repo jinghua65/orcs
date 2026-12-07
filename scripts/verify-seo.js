@@ -57,7 +57,15 @@ locs.forEach((loc) => {
   const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || '';
   ck(short + ' 标题 ≤ 70 字符', title.length > 0 && title.length <= 70, title.length + ' 字符');
   const ogImg = (html.match(/<meta property="og:image" content="([^"]+)"/) || [])[1] || '';
-  ck(short + ' 有分享卡图', /^https:\/\//.test(ogImg), ogImg ? 'ok' : '缺失');
+  const wantCard = loc.includes('/en/') ? 'share-card-en-1200x630.png' : 'share-card-1200x630.png';
+  ck(short + ' 分享卡与语言一致', ogImg.endsWith(wantCard), ogImg.split('/').pop() || '缺失');
+  const cardFile = p('assets', wantCard);
+  let cardOk = false;
+  if (fs.existsSync(cardFile)) {
+    const b = fs.readFileSync(cardFile);
+    cardOk = b.length > 24 && b.readUInt32BE(0) === 0x89504e47 && b.readUInt32BE(16) === 1200 && b.readUInt32BE(20) === 630;
+  }
+  ck(short + ' 分享卡落盘且 1200×630', cardOk);
   // hreflang 互指：本页声明的 en/zh 对端，必须在对端页面也声明回来
   const alts = [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)];
   const selfZh = alts.find((a) => a[1] === 'zh-CN');

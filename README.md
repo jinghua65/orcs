@@ -65,6 +65,7 @@
 
 - 构建：`node scripts/build-en.js` 读 `docs/i18n/{text,js,attrs}.txt`（536 / 244 / 12 条，按「序号 + 制表符 + 译文」存放），生成 `en/index.html`；`--check` 只比对不写入，用来阻止有人手改英文页。
 - 校验：`node scripts/verify-i18n.js`（37 项）——界面零残留中文、无孤立全角标点、section 与 id 同构、关键读数同在、`en/` 下相对链接可解析、hreflang 成对、英文文档层与 PWA 清单齐全，并跑一遍 `build-en --check`。
+- 分享卡：`assets/share-card-1200x630.png`（中）与 `assets/share-card-en-1200x630.png`（英），由 `tools/store/share-card.py` 生成，版本号自动取自产品页。
 - 英文组图：`assets/store/en/`（六张 1080×1920，由 `tools/store/shoot-en.py` 从线上 `/en/` 取帧合成，改英文文案后重跑该脚本即可）。
 - 英文文档层：`en/docs/index.html`（文档索引，中文技术文档逐篇给一句英文摘要）、`en/docs/privacy.html`（隐私政策英文版，条款数与中文一致）、`en/docs/listing-copy.html`（上架文案英文版，字段按商店字符上限裁好）。
 - 词条纪律：中文里「按」「条」「年」这类单字到处出现，构建器只做**整段替换**（文本节点、属性值、JS 单引号字面量三者全等才算命中），不做子串替换；样式表整块先占位，避免空格收口规则把 `.kpi .k` 压成 `.kpi.k`。
