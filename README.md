@@ -114,6 +114,8 @@ python3 -m http.server 8080     # 或直接双击 index.html
 | `scripts/kc-power.js` | k_c 标定样本量计算：固定/随机效应矩阵、`grade()` 升级判词、`--check` 比对 CSV |
 | `scripts/sensitivity.js` | 单因素敏感度：抽内核→逐参数 ±10% 重算→两条名次与优先级，`--check` 比对 CSV |
 | `scripts/verify-store.js` | 上架素材校验：像素尺寸、单张体积、物料包引用完整性 |
+| `scripts/verify-seo.js` | 收录校验：sitemap 结构、canonical、hreflang 互指、分享卡语言、未收录页必须 noindex |
+| `scripts/verify-a11y.js` | 无障碍校验 122 项：lang / 单一 h1 / 图片 alt / 控件可命名 / 对比度 / 读数播报 / 减少动效 |
 | `assets/` | 图标（1024 / 512 / 320）、蒙版预览、分享卡、真机截图、商店组图 6 张、特色图 |
 | `.github/workflows/pages.yml` | CI：先跑三项校验（verify / P1 / H1 冒烟），全绿才发布到 Pages |
 
@@ -124,6 +126,8 @@ node scripts/export-params.js --check   # 参数清单与内核一致
 node scripts/kc-power.js --check       # k_c 样本量矩阵与公式一致
 node scripts/sensitivity.js --check     # 敏感度结果与内核一致（52 行）
 node scripts/verify-store.js           # 上架素材尺寸/体积/引用（6 组图 + 特色图 + 图标）
+node scripts/verify-seo.js             # 收录（sitemap / canonical / hreflang / 分享卡）
+node scripts/verify-a11y.js            # 无障碍（语义 / 可命名 / 对比度 / 播报）
 node scripts/verify-site.js           # 195 项站点检查（含信息架构、可读性、参数清单与 SW），退出码 0 = 可发布
 node scripts/p1-consistency.js        # 18 条断言，退出码 0 = 全部通过
 node scripts/h1-analyzer.js --selftest  # 15/15 自检
