@@ -69,7 +69,14 @@ const miss = KEY.filter((k) => !en.includes(k));
 miss.length === 0 ? ok(`关键读数全部在场（${KEY.length} 个）`) : bad('英文页缺读数：' + miss.join('、'));
 
 console.log('\n[4] 路径与互链');
-!/href="docs\//.test(en) ? ok('en/ 下无 docs/ 相对路径（应为 ../docs/）') : bad('en/index.html 仍有 href="docs/，在 /en/ 下会 404');
+// 相对链接只要在 en/ 下解析得到文件就算对（en/docs/ 是英文文档层，../docs/ 是中文技术文档）
+const rel = [...new Set([...en.matchAll(/(?:href|src)="([^"#][^"]*)"/g)].map((m) => m[1]))]
+  .filter((u) => !/^(https?:|data:|mailto:|tel:|javascript:|\/\/|\/)/.test(u));
+const deadRel = rel.filter((u) => {
+  const t = path.posix.normalize(path.posix.join('en', u.split('#')[0].split('?')[0]));
+  return !fs.existsSync(path.join(ROOT, t)) && !fs.existsSync(path.join(ROOT, t, 'index.html'));
+});
+deadRel.length === 0 ? ok(`en/ 下相对链接 ${rel.length} 条全部可解析`) : bad('en/ 断链：' + deadRel.slice(0, 5).join('、'));
 !/"\/orcs\//.test(noScript(en)) ? ok('无 /orcs/ 绝对资源路径') : bad('仍有 /orcs/ 绝对路径，Vercel 根部署会断');
 /<html lang="en">/.test(en) ? ok('en 页 lang="en"') : bad('en 页 lang 不是 en');
 /hreflang="zh-CN"/.test(en) && /hreflang="en"/.test(en) ? ok('en 页有 zh-CN / en 互链') : bad('en 页缺 hreflang 互链');
@@ -85,6 +92,55 @@ try {
 } catch (e) {
   bad('build-en --check 失败：' + String(e.stderr || e.message).split('\n')[0]);
 }
+
+
+console.log('\n[6] 英文文档层（hub / 隐私 / PWA 清单）');
+const exists = (q) => fs.existsSync(path.join(ROOT, q));
+['en/docs/index.html', 'en/docs/privacy.html', 'en/manifest.webmanifest'].forEach((f) =>
+  exists(f) ? ok('存在 ' + f) : bad('缺失 ' + f)
+);
+if (exists('en/docs/privacy.html')) {
+  const pv = read('en/docs/privacy.html');
+  const zhPv = read('docs/privacy.html');
+  /<html lang="en">/.test(pv) ? ok('隐私页 lang="en"') : bad('隐私页 lang 不是 en');
+  /canonical" href="https:\/\/jinghua65\.github\.io\/orcs\/en\/docs\/privacy\.html"/.test(pv)
+    ? ok('隐私页 canonical 指向 /en/docs/') : bad('隐私页 canonical 不对');
+  /hreflang="zh-CN"/.test(pv) && /hreflang="en"/.test(pv) ? ok('隐私页 hreflang 成对') : bad('隐私页缺 hreflang');
+  const h2 = (pv.match(/<h2>/g) || []).length;
+  const zhH2 = (zhPv.match(/<h2>/g) || []).length;
+  h2 === zhH2 ? ok(`隐私条款数一致（${h2} 条）`) : bad(`隐私条款数不一致：zh ${zhH2} / en ${h2}`);
+  const claims = ['not a medical device', 'localStorage', 'github.com/jinghua65/orcs/issues', '2026-12-07'];
+  const missC = claims.filter((c) => !pv.includes(c));
+  missC.length === 0 ? ok('隐私页关键承诺齐全') : bad('隐私页缺：' + missC.join('、'));
+  const visPv = [...noScript(pv).matchAll(/>([^<>]+)</g)].map((m) => m[1].trim()).filter((t) => CJK.test(t) && t !== '中文');
+  visPv.length === 0 ? ok('隐私页无残留中文') : bad('隐私页仍有中文：' + visPv.slice(0, 3).join(' / '));
+}
+if (exists('en/docs/index.html')) {
+  const hub = read('en/docs/index.html');
+  const visHub = [...noScript(hub).matchAll(/>([^<>]+)</g)].map((m) => m[1].trim()).filter((t) => CJK.test(t) && t !== '中文');
+  visHub.length === 0 ? ok('文档索引无残留中文') : bad('文档索引仍有中文：' + visHub.slice(0, 3).join(' / '));
+  const links = [...new Set([...hub.matchAll(/href="\.\.\/\.\.\/(docs\/[^"#]+)"/g)].map((m) => m[1]))];
+  const dead = links.filter((u) => !exists(u) && !exists(u.replace(/\/$/, '/index.html')));
+  dead.length === 0 ? ok(`文档索引 ${links.length} 条中文文档链接全部可解析`) : bad('文档索引断链：' + dead.join('、'));
+  links.length >= 8 ? ok('英文索引覆盖 8 份以上中文文档') : bad('英文索引文档数偏少：' + links.length);
+}
+if (exists('en/manifest.webmanifest')) {
+  try {
+    const mf = JSON.parse(read('en/manifest.webmanifest'));
+    mf.lang === 'en' ? ok('英文清单 lang="en"') : bad('英文清单 lang 不是 en');
+    /ORCS/.test(mf.name || '') && /Simulator/.test(mf.name || '') ? ok('英文清单名称已本地化') : bad('英文清单名称未本地化');
+    const badIcons = (mf.icons || []).filter((i) => !exists(path.posix.join('en', i.src)));
+    badIcons.length === 0 ? ok('英文清单图标路径可解析') : bad('英文清单图标缺失：' + badIcons.map((i) => i.src).join('、'));
+  } catch (e) {
+    bad('英文清单不是合法 JSON');
+  }
+}
+/rel="manifest" href="manifest\.webmanifest"/.test(en) ? ok('英文页指向自己的 PWA 清单') : bad('英文页未指向 en/manifest.webmanifest');
+/href="docs\/index\.html"/.test(en) ? ok('英文页文档入口指向英文索引') : bad('英文页文档入口未指向 en/docs/');
+const zhDocsLinks = [...en.matchAll(/href="\.\.\/docs\/[a-z0-9-]+\.html"/g)].length;
+const tagged = [...en.matchAll(/href="\.\.\/docs\/[a-z0-9-]+\.html" hreflang="zh-CN"/g)].length;
+zhDocsLinks > 0 && zhDocsLinks === tagged ? ok(`中文技术文档链接已标注语言（${tagged} 条）`) : bad(`中文文档链接标注不全：${tagged}/${zhDocsLinks}`);
+/'en\/docs\/privacy\.html'/.test(read('sw.js')) ? ok('离线缓存含英文文档层') : bad('sw.js 未缓存英文文档层');
 
 console.log(`\n================ 英文版校验 ================\nPASS ${pass} · FAIL ${fails.length}`);
 if (fails.length) {

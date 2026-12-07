@@ -165,6 +165,10 @@ function build() {
   out = out.replace(/"\/orcs\/assets\//g, '"../assets/');
   out = out.replace(/"\/orcs\/manifest\.webmanifest"/g, '"../manifest.webmanifest"');
   out = out.replace(/href="docs\//g, 'href="../docs/');
+  // 英文版有独立的文档入口与 PWA 清单：入口指到 en/docs/，其余中文技术文档显式标注语言
+  out = out.replace(/href="\.\.\/docs\/index\.html"/g, 'href="docs/index.html"');
+  out = out.replace(/href="\.\.\/docs\/([a-z0-9-]+)\.html"/g, 'href="../docs/$1.html" hreflang="zh-CN" lang="zh-CN"');
+  out = out.replace(/href="\.\.\/manifest\.webmanifest"/g, 'href="manifest.webmanifest"');
 
   // 33 /100、1,236 / 10k 这类「数字 + 空格 + 斜杠」收成紧凑写法
   out = out.replace(/(\d) \/(?=\d)/g, '$1/');

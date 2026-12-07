@@ -1,0 +1,19 @@
+{
+  "name": "ORCS · Organ Replacement & Functional Compensation Simulator",
+  "short_name": "ORCS",
+  "description": "Local simulation of 12 organ systems × 6 replacement pathways: biological-age rollback, ten-year cost, immune load and uncertainty interval. Illustrative parameters; not a medical device.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#EDF1F2",
+  "theme_color": "#0A6A72",
+  "categories": ["medical", "productivity", "utilities"],
+  "icons": [
+    { "src": "../assets/icon-320.png", "sizes": "320x320", "type": "image/png", "purpose": "any" },
+    { "src": "../assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "../assets/icon-1024.png", "sizes": "1024x1024", "type": "image/png", "purpose": "maskable" }
+  ]
+}
