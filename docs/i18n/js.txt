@@ -1,0 +1,244 @@
+1	Heart
+2	Circulation
+3	Lungs
+4	Respiration
+5	FEV1 78% predicted
+6	Liver
+7	Metabolism
+8	Albumin 41 g/L
+9	Kidney
+10	Filtration & excretion
+11	Pancreas (endocrine)
+12	Metabolic control
+13	Gut & microbiome
+14	Barrier & absorption
+15	Reduced microbial diversity
+16	Marrow & immunity
+17	Immune surveillance
+18	Skeletal muscle
+19	Movement & metabolism
+20	Grip 32 kg
+21	Skin & barrier
+22	Barrier
+23	Raised water loss
+24	Neuro & cognition
+25	Central
+26	Retina
+27	Sensory
+28	Endocrine axis
+29	Endocrine
+30	Low free testosterone
+31	Allogeneic transplant
+32	Whole-organ replacement after vascular anastomosis; lifelong immunosuppression.
+33	Gene-edited xenotransplant
+34	Multi-gene-edited donor; heavy immunosuppression plus pathogen monitoring.
+35	Decellularised recellularisation
+36	Decellularised scaffold seeded with autologous cells, vascular bed preserved.
+37	3D-bioprinted autologous organ
+38	Imaging-derived model printed layer by layer into thin-walled structures.
+39	Mechanical & circulatory support
+40	Bypass or continuous support; functional replacement, not anatomical.
+41	Autologous reprogramming
+42	Partial reprogramming plus senescent-cell clearance to restore endogenous repair.
+43	Single organ first
+44	Address only the highest-priority system
+45	6–9 months
+46	Best for: fixing the tightest item first, budget under 300 (¥10k)
+47	Multi-system steady state (recommended)
+48	Six systems stacked; synergy applies
+49	12–18 months
+50	Best for: the default in most cases, six systems together
+51	Full-system rejuvenation
+52	Nine systems covered, reprogramming included
+53	24–36 months
+54	Best for: bearing high immune load in pursuit of maximum rollback
+55	Low
+56	Low–mod
+57	Mid
+58	High
+59	 grade
+60	 (¥10k)
+61	 (¥10k)/yr
+62	 · weight 
+63	 · decline 
+64	 pp/yr
+65	<span class="tg">Key markers <b>
+66	<span class="tg">Priority <b>
+67	<span class="tg">Compatible paths <b>
+68	 paths</b></span>
+69	 grade evidence</span></span>
+70	<span class="st">Functional recovery<span class="sv">
+71	<span class="st">Immune load<span class="sv">
+72	<span class="st">Ten-year cost<span class="sv">
+73	 (¥10k)</span></span>
+74	<span class="st">Durability<span class="sv">
+75	 yrs</span></span>
+76	<span class="composite"><span class="lb">Composite</span>
+77	 <small>yrs</small>
+78	 <small>¥10k</small>
+79	Functional recovery
+80	Immune safety
+81	Access
+82	Durability
+83	Cost efficiency
+84	Evidence maturity
+85	Fit score
+86	<div class="empty">Combination empty: simulating the untreated path.</div>
+87	" aria-label="Remove 
+88	 yrs
+89	Untreated
+90	− 
+91	+ 
+92	 yrs
+93	Combination · 
+94	 items
+95	10-yr total · single 
+96	 (¥10k)
+97	Plan empty
+98	, peak 
+99	 <small>grade</small>
+100	Weakest item sets the grade; reprogramming is D
+101	No interventions yet
+102	 items · 
+103	<p class="sens-note" style="margin:0">Plan empty, rollback is 0. Pick an organ and pathway and add it; this block will then split the share by each item's weight in the model.</p>
+104	 · weight share 
+105	 <small>yrs</small></span></div>
+106	<div class="crow"><span class="cn" title="Experimental gain · autologous reprogramming (grade D)">Reprogramming gain G</span>
+107	Adherence
+108	Fit
+109	±8 pts
+110	Recovery rate
+111	Organ weight
+112	Synergy k<sub>c</sub>
+113	Experimental gain G
+114	±0.80 yrs
+115	<p class="sens-note" style="margin:0">Plan empty; parameter perturbation has no observable reading.</p>
+116	</b> yrs</span></div>
+117	Plan empty; readings return to the untreated baseline of <b>
+118	</b> yrs. Pick an organ and pathway in chapter 02, add it, then come back.
+119	No inputs yet.
+120	No interventions; immune load is 0.
+121	With the current <b>
+122	 items</b>, biological age <b>
+123	</b> yrs, rollback <b>
+124	</b> yrs (80% interval 
+125	vs chronological age 
+126	 yrs, younger by <b>
+127	</b> yrs
+128	still above chronological age 
+129	 yrs by <b>
+130	Ten-year cost <b>
+131	</b> ¥10k (single 
+132	 ¥10k), incremental cost 
+133	 ¥10k per rollback-year
+134	Immune load <b>
+135	), evidence <b>
+136	</b>, weakest link is 
+137	 grade)
+138	Plan 
+139	 items · biological age 
+140	 yrs (
+141	) · ten-year cost 
+142	 · adherence 
+143	Printed 
+144	Start
+145	No. 
+146	Interval
+147	 yrs</b>
+148	<br><span style="color:#9FB3B9">80% interval 
+149	 yrs</span>
+150	80% interval
+151	Natural ageing
+152	Natural 
+153	Current plan
+154	Chronological 58
+155	Loaded plan 
+156	 items)
+157	Snapshot 
+158	</b><span class="sub">Snapshot 
+159	 yrs</td>
+160	">Restore</button> 
+161	">Delete</button></td></tr>
+162	 items</b><span>
+163	<div class="kv"><span>Biological age <b>
+164	<span>Rollback <b>
+165	 yrs</b></span>
+166	<span>10-yr <b>
+167	<span>Incr. <b>
+168	<span>Risk <b>
+169	">Restore</button>
+170	">Delete</button></div></div>
+171	Deleted snapshot 
+172	Restored snapshot 
+173	, parameters restored
+174	Up to 3 snapshots; delete one first
+175	 single item
+176	by
+177	+ · 
+178	Empty plan (untreated)
+179	Saved snapshot 
+180	Illustrative parameters, not a basis for clinical decisions; snapshots store the parameter set and recompute on import.
+181	Exported 
+182	 snapshots and current parameters
+183	Wrong file format: use a file produced by “Export .json” on this page
+184	Import will overwrite local snapshots and current parameters. Continue?
+185	Import snapshots
+186	Imported 
+187	 snapshots
+188	 and parameters
+189	This clears local parameter memory and all snapshots and returns to the default combination. Continue?
+190	Cleared; returning to defaults
+191	<span class="pick is-cur">Current</span>
+192	">Load</button>
+193	 items<span class="sub">
+194	<span>Coverage <b>
+195	 items</b></span>
+196	<span>Biological <b>
+197	 yrs</b></span>
+198	<span>Evidence <b>
+199	Low · <45
+200	Mid · <62
+201	High · no cap
+202	Over budget
+203	Over risk
+204	Preferred
+205	Alternative
+206	</b> yrs</td>
+207	 (¥10k)<span class="sub">10 yr · immune 
+208	<div class="kv"><span>Fit <b>
+209	<span>Conservative gain <b>
+210	<span>Incremental cost <b>
+211	 (¥10k)</b></span>
+212	<span>Immune <b>
+213	Current organ: <b>
+214	</b>; budget 
+215	 (¥10k) (ten-year total), risk tolerance 
+216	 — feasible under <b>
+217	 / 6</b> pathways.
+218	Preferred <b>
+219	</b>: conservative +
+220	 yrs, ten-year 
+221	 (¥10k) (incremental 
+222	 (¥10k)/yr), immune load 
+223	No pathway meets both the budget and risk constraints; relax one of them.
+224	Loaded 
+225	, functional reserve 
+226	Already in the plan
+227	Added 
+228	Plan switched to single-item simulation
+229	Recommended combination restored
+230	Combination cleared; back to the untreated path
+231	Removed 
+232	Recomputed at conservative 0.95 synergy; compare the readings
+233	Grade-D reprogramming gain included
+234	Experimental gain removed
+235	Chart library · loaded
+236	Chart library · degraded
+237	Local storage · available
+238	Local storage · limited
+239	Local storage unavailable: snapshots and parameter memory will not persist
+240	<div data-fb="1" style="padding:26px 16px;font-size:12px;color:#586D74">Chart library not loaded; trajectory conclusions are in the chapter-05 comparison table.</div>
+241	Chart library · fallback loading
+242	Primary source unavailable; switched to the backup source
+243	Chart library · not loaded
+244	Restored your last combination and parameters

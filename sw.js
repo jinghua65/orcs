@@ -14,6 +14,8 @@ const BASE = new URL(self.registration.scope).pathname.replace(/\/?$/, '/');
 const CORE_PATHS = [
   '',
   'index.html',
+  'en/',
+  'en/index.html',
   '404.html',
   'manifest.webmanifest',
   'docs/',

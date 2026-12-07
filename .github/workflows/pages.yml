@@ -36,6 +36,9 @@ jobs:
       - name: k_c 样本量矩阵与公式一致（kc-power --check）
         run: node scripts/kc-power.js --check
 
+      - name: 英文版校验（verify-i18n：漏译 / 同构 / 互链 / 可重建）
+        run: node scripts/verify-i18n.js
+
       - name: 上架素材校验（verify-store）
         run: node scripts/verify-store.js
 

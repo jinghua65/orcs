@@ -1,0 +1,12 @@
+1	ORCS · Organ Replacement & Functional Compensation Simulator
+2	Organ Replacement & Functional Compensation Simulator · ORCS
+3	A simulation platform for organ replacement and functional compensation decisions: organ reserve assessment, pathway fit, compensation-gain accounting and biological-age trajectories.
+4	ORCS share card: claim on the left, three Combination-B readings on the right
+5	Section navigation
+6	Pathway selection
+7	Six-dimension fit radar
+8	Plan adherence, 50% to 100%
+9	Multi-system synergy gain, 0.85 to 1.25
+10	Ten-year biological-age trajectory with 80% interval
+11	Ten-year total-cost ceiling, unit ¥10,000
+12	Docs and data

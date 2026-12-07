@@ -1,0 +1,536 @@
+1	Organ Replacement & Functional Compensation Simulator · ORCS
+2	Skip to main content
+3	ORCS v3.8 · organ replacement & functional compensation
+4	Dossier SUB-0117 / D4
+5	Illustrative parameters. Not a basis for clinical decisions; contains no individual diagnosis.
+6	Organ Replacement & Functional Compensation Simulator
+7	Model online
+8	Basis: illustrative data + literature-scale parameters
+9	Jump to
+10	00 Guide
+11	01 Organs
+12	02 Simulate
+13	03 Parameters
+14	04 Trajectory
+15	05 Compare
+16	06 Sequencing
+17	07 Risk
+18	08 Access
+19	09 Ranking
+20	10 Method
+21	Systemic replacement / functional compensation / biological-age accounting
+22	Turn organ replacement from a one-off
+23	surgical event
+24	into an auditable biological-age curve
+25	Using
+26	functional reserve of 12 organ systems
+27	as input, every replacement choice is converted into recovered function, adjusted by a compensation gain, and placed on one biological-age axis. Pathways are not picked by intuition but scored on six dimensions:
+28	fit, immune load, access, durability, cost efficiency, evidence maturity
+29	 — a six-dimension score.
+30	How to use
+31	Decision-support prototype
+32	Single organ → multi-system combination
+33	Illustrative parameters; not a substitute for clinical judgement
+34	Biological age
+35	Combination B · 6 items
+36	yrs
+37	−9.9 yrs
+38	vs baseline 66.4 yrs
+39	Chronological age
+40	Baseline biological age
+41	vs chronological age
+42	− 1.5
+43	80% uncertainty interval
+44	Scale 30–80 yrs. The grey band runs from the left edge to baseline; the teal band marks the position under the current plan.
+45	Biological-age rollback
+46	yrs
+47	Ten-year plan cost
+48	¥10k
+49	10-yr total · single course 760
+50	Composite immune load
+51	Low–moderate, mostly autologous
+52	Evidence maturity
+53	grade
+54	Weakest item sets the grade
+55	In one line
+56	With the current 6-item combination, biological age moves 66.4 → 56.5 yrs, a rollback of 9.9 yrs.
+57	What it costs
+58	Ten-year total cost 1,236 ¥10k.
+59	Where the risk sits
+60	Immune load 33 / 100.
+61	See top-ranked pathways
+62	Print / save PDF
+63	This combination's immune load has reached
+64	/ 100: when several strong immunosuppressive items stack, cross-system gains are often cancelled by infection and malignancy risk and net synergy can turn negative. Recompute once with the conservative 0.95 synergy.
+65	Recompute at 0.95
+66	How to use: four steps to a comparable plan
+67	This is a simulator, not a lookup table—every number is computed live from the organs, pathways and three sliders you select. Walk the four steps once on a first visit and you will have completed a full simulation; “Restore recommended” always returns you to the example state.
+68	Pick an organ system
+69	Click any system in the organ bus: the simulator loads its functional reserve and annual decline, and the six pathways on the right re-sort by fit.
+70	View all 12 systems
+71	Choose a pathway
+72	Each organ has six pathways with fit, immune load and ten-year cost side by side. “Add to combination” accumulates; “Use this one only” cuts the plan down to a single-item comparison.
+73	Open the simulator
+74	Calibrate three parameters
+75	Access 50–100%, synergy 0.85–1.25, and the grade-D gain switched off in one click. Dragging updates the reading panel, trajectory chart and formula line together.
+76	Adjust parameters
+77	Read the result and rank
+78	The ten-year trajectory shows whether rollback holds, the three delivery models compare side by side, and the ranker returns the preferred and alternative pathways within budget and risk constraints.
+79	See the ranker
+80	Read the interval, not a point
+81	: the 80% interval comes from 500 parameter-perturbation draws (fixed seed, reproducible). It reflects input uncertainty only, not events such as graft failure or infection.
+82	The weakest link sets the grade
+83	: plan evidence maturity takes the lowest item in the combination, so adding one grade-D pathway drops the whole plan to D.
+84	Risk and benefit carry equal weight
+85	: immune load and rollback sit side by side and are never merged into a single “benefit score”; ranking happens only inside constraints.
+86	Common questions (4)
+87	Why did adding an item barely move the readings?
+88	Low-fit, low-weight combinations have limited marginal effect—intestinal mechanical support, for example, scores 24/100 on fit and adds under 0.3 yrs. If the combination is already in the plan, the page says “already in the plan” and does not double-count it.
+89	I dragged a slider to 70 but it reads 100%?
+90	Access is fixed to the 50–100% range; values outside are clamped to the endpoint. That is control behaviour, not a calculation error.
+91	Why are there still numbers after clearing the combination?
+92	Clearing returns to the untreated baseline of 66.4 yrs and the 80% interval shows “—”, because there is nothing left to perturb.
+93	Why does the ranker place a high-fit pathway lower?
+94	The sort key is conservative gain (fit −6, recovery rate ×0.95, access −8 points), not fit itself. Over-budget or over-risk pathways are still listed, only flagged.
+95	Glossary (6 terms, open when a word is unclear)
+96	Years obtained by mapping each organ's recovered function onto one age axis. It is not a lab value and not a life-expectancy forecast.
+97	η · plan adherence
+98	The share of the plan actually carried out (rehabilitation, immunosuppression and follow-up all count). Lowering it asks: if the plan is not followed, how much rollback remains?
+99	k_c · synergy factor
+100	The cross-system gain multiplier when several systems are treated together. Uncalibrated, hence the “uncalibrated” label and the prompt to recompute at a conservative 0.95 when immune load is high.
+101	How many cases to calibrate ›
+102	Immune load
+103	A 0–100 composite of immunosuppressive intensity, half mean and half peak of the plan. The higher it is, the more likely rollback is cancelled by infection or malignancy.
+104	Incremental cost
+105	Ten-year total cost ÷ years of rollback, answering “what does one more year of youth cost?” Plan comparison uses model values; the ranker uses a conservative lower bound.
+106	Evidence maturity A–D
+107	Takes the lowest item in the plan; the weakest link governs. The reprogramming pathway is grade D, so adding it lowers the whole package.
+108	Data and privacy: where this page keeps your data
+109	All computation runs locally in the browser
+110	There is no backend. Readings never leave this machine. The only outbound requests are for a static chart library and fonts, and they carry file paths, not your parameters.
+111	No analytics, no cookies
+112	No tracking scripts and no third-party cookies. After a refresh nothing persists except the two items below.
+113	The only persistence: two keys on this machine
+114	Parameter memory and three snapshots live in browser localStorage (keys prefixed orcs.), valid only on this machine and this browser; a new machine or a cache wipe ends them.
+115	Clearable at any time
+116	Clear local parameters and snapshots
+117	Organ-system function bus
+118	Functional reserve is the system's functional redundancy, with 100% as the healthy young-adult ceiling. The priority index combines weight, deficit and annual decline to order replacement and compensation; it does not indicate a clinical indication. Select any system to load the simulator below.
+119	No.
+120	System
+121	Key markers
+122	Functional reserve
+123	Annual decline
+124	Priority
+125	Heart
+126	LVEF 52%, NT-proBNP 20% above upper limit
+127	0.9 pp/yr
+128	Lungs
+129	FEV1 78% predicted, mildly reduced diffusion
+130	0.7 pp/yr
+131	Liver
+132	Albumin 41 g/L, elastography stage F1
+133	0.5 pp/yr
+134	Kidney
+135	eGFR 68, creatinine 96 μmol/L, microalbuminuria
+136	1.1 pp/yr
+137	Pancreas (endocrine)
+138	HbA1c 6.3%, HOMA-IR 2.8, low C-peptide
+139	1.3 pp/yr
+140	Gut and microbiome
+141	Reduced microbial diversity, increased barrier permeability
+142	0.8 pp/yr
+143	Bone marrow & immunity
+144	Naive T 22%, high immune-ageing score, reduced thymic shadow
+145	1.4 pp/yr
+146	Skeletal muscle
+147	Grip 32 kg, skeletal muscle index 6.9, gait speed 0.9 m/s
+148	1.0 pp/yr
+149	Skin & barrier
+150	Raised transepidermal water loss, lower collagen density, delayed healing
+151	1.2 pp/yr
+152	Nervous system & cognition
+153	MoCA 27, hippocampal volume 25th percentile, fragmented sleep
+154	0.6 pp/yr
+155	Retina
+156	RNFL 88 μm, mild macular pigment change
+157	Endocrine axis
+158	TSH 4.2 mIU/L, free testosterone below age-matched quartile
+159	Weights sum to 1.00, calibrated by each system's marginal contribution to biological age; annual decline is a model parameter, not an individually measured rate.
+160	Pathway fit and single-system simulation
+161	Six pathway classes are scored on a tissue-engineering feasibility scale: A ≥ 80, B 65–79, C 50–64, D &lt; 50. Fit reflects technical feasibility in that organ only, not product availability or indication. A single-item simulation computes the yield of one intervention under current parameters.
+162	Filtration & excretion · weight 0.12 · decline 1.1 pp/yr
+163	Compatible pathways
+164	Six-dimension fit radar
+165	Kidney · decellularised recellularisation
+166	Chart library not loaded; six-dimension scores appear in the readings and cards below.
+167	Single-item functional recovery
+168	Single-item biological-age rollback
+169	Ten-year total cost
+170	Add to combination
+171	Use this one only
+172	Combination
+173	6 items · 1,236 (¥10k)
+174	Restore recommended
+175	Clear
+176	Compensation-gain accounting engine
+177	Each organ's functional deficit becomes whole-body load and is multiplied by the multi-system synergy factor. Synergy describes cross-gains between metabolic, immune and musculoskeletal systems; it is a model assumption whose range comes from reported multi-organ intervention effects and is not individually calibrated. Below, total rollback is split by weight (composition), and every parameter is perturbed ±1σ one at a time to show how far the readings swing.
+178	Simulation parameters
+179	Recomputes on change
+180	Plan adherence η
+181	How fully rehabilitation and immunosuppression are carried out; below 70% recovery is scaled down proportionally.
+182	Synergy gain k
+183	(uncalibrated)
+184	Cross-compensation between metabolic, immune and musculoskeletal systems; not applied to single-item plans.
+185	Include autologous reprogramming gain
+186	3.6 yrs
+187	Applies only when the plan includes M6 · evidence grade D
+188	Parameter sensitivity
+189	One at a time ±1σ
+190	Each parameter is nudged once up and once down by the Monte Carlo standard deviation, with everything else held fixed; the left bar is more rollback (younger), the right bar is less. This is not a joint-distribution extreme and the moves do not add up.
+191	Substituted item by item
+192	Age in years
+193	α is pathway fit, r the pathway's recovery ceiling, η plan adherence and G the reprogramming gain. The constant 60 is the biological-age equivalent per unit of whole-body load; 0.18 is the healthy same-age reference load.
+194	Whole-body functional deficit D
+195	Deficit removed ΔD
+196	Synergy factor k
+197	Experimental gain G
+198	Rollback composition
+199	Split under the additivity assumption
+200	The split only shows how much weight an organ carries in the model; it is not causal attribution. Cross-organ effects are booked into the synergy factor (see H1 in chapter 10). Total rollback
+201	yrs (reprogramming gain included when the plan enables it).
+202	Ten-year biological-age trajectory
+203	Interventions cluster in months 0–18: recovery decays with a six-month half-life, after which ageing resumes at 0.62 yrs/yr; the untreated path is modelled at 0.92 yrs/yr. Both curves share one axis and one load basis.
+204	Natural ageing path
+205	Current combination
+206	Intervention window 0–18 months
+207	Curves are model extrapolations and exclude events such as graft failure, infection or malignancy; a real trajectory needs rolling re-estimation from follow-up markers.
+208	Three delivery models compared
+209	All three routes share one parameter set and one model; they differ only in organ coverage and synergy, and recompute with the parameters above. The wider the coverage, the harder immune load and budget are to reconcile.
+210	Each route loads into the simulator in one click; incremental cost = ten-year total ÷ years of rollback, the price of “one more year”.
+211	Delivery model
+212	Coverage · window
+213	Biological age
+214	Rollback
+215	Risk
+216	Evidence
+217	Incremental cost uses model rollback years (the ranker uses a conservative lower bound); risk is the immune-load index (half mean, half peak); evidence shows the range within the plan, main item on the left and weakest link on the right; narrow screens switch to a card list.
+218	Plan snapshots
+219	Up to 3 · stored in this browser
+220	Save plan
+221	Export .json
+222	Import .json
+223	Snapshots store the parameter set, not the result, and recompute on restore; clearing browser data removes them.
+224	Snapshot
+225	Action
+226	No snapshots yet. Adjust the plan and press “Save plan” to compare across refreshes on this machine.
+227	Sequencing
+228	Scheduled by priority index and overlapping windows: first the systems with heavy load weight and reliable recovery, then immune and musculoskeletal compensation, finally low-intensity steady-state maintenance.
+229	The readings below follow the current combination and parameters: immune load is half mean and half peak; cumulative rollback is model gain; first-year rollback uses a first-year realisation coefficient of 0.34 (a modelling assumption, uncalibrated).
+230	Months 0–2
+231	T0 · baseline freeze and risk gate
+232	Measure organ function, immune matching and physical reserve to freeze a comparable metric set; systems that fail the gate do not enter the replacement schedule.
+233	D baseline
+234	66.4 yrs
+235	Gate
+236	Matching / cardiac function / infection screen
+237	Months 3–12
+238	T1 · first organ replacement (kidney + immune)
+239	Take the two highest-priority systems first: kidney filtration through a bioengineered pathway, immune surveillance through an autologous cell pathway, avoiding two strong immunosuppressive starts at once.
+240	Coverage
+241	items
+242	First-year rollback
+243	~
+244	Months 12–18
+245	T2 · multi-system compensation (pancreas / muscle / skin / gut)
+246	Once the first grafts are stable, add metabolic and barrier systems. Synergy starts to apply here, and this is also where infection and metabolic swings concentrate.
+247	Cumulative
+248	uncalibrated
+249	Cumulative rollback
+250	18 months +
+251	T3 · steady-state maintenance and rolling re-estimation
+252	Move to low-intensity maintenance: immune monitoring, graft imaging, musculoskeletal training and metabolic management; re-estimate the load index every 6 months and trigger revision or extension windows.
+253	Re-estimation cycle
+254	6 months
+255	Ageing rate
+256	0.62 yrs/yr
+257	Revision budget
+258	Accrued over durability years
+259	Risk and compliance boundaries
+260	The risks below carry the same weight as the model: none is offset by a benefit figure. The system only ranks and accounts; it issues no indication judgement.
+261	Infection under immunosuppression
+262	Moderate
+263	Long-term immunosuppression raises opportunistic infection and latent-virus reactivation; stratified prophylaxis, vaccine re-sequencing and drug-level monitoring are required.
+264	Post-transplant malignancy
+265	Falling immune surveillance plus oncogenic virus reactivation calls for annual skin, lymphoid and solid-tumour screening.
+266	Graft failure and revision
+267	Mechanical and biological replacements both have 6–15 year durability ceilings; revision windows must be budgeted and scheduled up front, not treated as one-off capex.
+268	Xenogeneic pathogen risk
+269	High · M2 only
+270	Endogenous retroviruses and cross-species transmission lack long-term population data; choosing a xenogeneic pathway accepts a risk that cannot be fully excluded.
+271	Tumorigenicity of reprogramming
+272	High · M6 only
+273	Long-term safety of partial reprogramming and epigenetic editing has no cohort evidence; the gain stays grade D in this system and can be switched off.
+274	Ethics and compliance
+275	Preconditions
+276	Human organ transplant regulation, ethics review, informed consent and special xenotransplant approval are all preconditions; missing any one invalidates the plan.
+277	Scope-of-use statement
+278	This page is a decision-support prototype. Subject data and all parameters are illustrative, used to demonstrate the accounting logic and ranking method; it constitutes no medical advice, diagnosis or indication judgement. Any organ replacement decision must be made by a qualified transplant and ethics team on the basis of individual findings. “Biological age” here is a functional composite, not equal to any single clinical test value.
+279	Global practice and access rules
+280	The same organ-replacement technology meets different access routes, allocation rules and payment boundaries in different jurisdictions. The table lists verifiable rules in force and public progress in 2024–2026, used to calibrate the real bounds of this system's access, evidence and cost parameters.
+281	Jurisdiction
+282	Access route
+283	Allocation mechanism
+284	Key developments 2024–2026
+285	Constraint on model parameters
+286	United States
+287	Dual track for biologics and devices: regenerative medicine can seek RMAT designation (21st Century Cures Act); organ preservation and perfusion devices go through PMA / De Novo—OrganOx metra, TransMedics OCS Liver and XVIVO XPS are cleared, and VitaSmart received De Novo in Jan 2026.
+288	OPTN / UNOS national allocation; kidneys ranked by KDRI, EPTS and similar indices; AI ranking not yet adopted.
+289	Xenogeneic kidney entering registered trials: UKidney's EXPAND study performed its first case at NYU Langone in Nov 2025; eGenesis EGEN-2784 holds an IND, with RESTORE 1/2/3 planning to enrol 33 waitlisted patients aged 50–70.
+290	M1 access stays high; M2 is still discounted as “investigational”; M5 reaches grade-A evidence because the devices are mature.
+291	European Union
+292	SoHO · member states
+293	The SoHO Regulation (published 17 Jul 2024, applicable mid-2027) harmonises quality and safety for blood, tissues, cells and organs, replacing the 2010/53/EU organ directive framework and clarifying interfaces with ATMP and device rules.
+294	Set separately by national organ bodies and transnational organisations (e.g. Eurotransplant); there is no single EU allocation algorithm.
+295	In 2024 the Council adopted conclusions on improving donation and transplantation; donation after circulatory death (DCD) keeps rising.
+296	Tissue-engineering pathways (M3 / M4) must satisfy both SoHO and ATMP tracks, front-loading compliance cost and pressing access down.
+297	China
+298	State Council Decree 767
+299	The Regulations on Human Organ Donation and Transplantation were published 4 Dec 2023 and took effect 1 May 2024; deceased-donor organs must be allocated through the national system run by the health authority, and institutions must record and execute allocation results faithfully.
+300	One national allocation system; spouses, direct blood relatives, or relatives within three generations who have donated a deceased organ receive priority under otherwise equal conditions.
+301	After the regulation took effect, retrieval, allocation and transplantation form a closed regulatory loop; xenotransplantation requires ethics review and special approval as preconditions.
+302	Allocation waiting time is a hard constraint on M1; M2 is practically out of reach in this jurisdiction; M5 lands more easily as a device.
+303	Global supply and demand
+304	The WHO global strategy urges national self-sufficiency and opposes organ trafficking and transplant tourism, as a shared baseline for national legislation.
+305	No cross-border allocation; cross-border collaboration is limited to specific bilateral and regional mechanisms.
+306	GODT 2024 report: 173,727 solid-organ transplants worldwide (+2% year on year, a record), 668,160 people on waiting lists, 31,853 deaths while waiting (75 countries covered).
+307	The shortfall is a premise of the system: expanding M1 alone cannot close it, so compensation pathways M3–M6 carry structural weight.
+308	Dual track for biologics and devices; regenerative medicine can seek RMAT designation; organ preservation and perfusion devices go through PMA / De Novo—OrganOx metra, OCS Liver and XVIVO XPS are cleared, VitaSmart received De Novo in Jan 2026.
+309	OPTN / UNOS national allocation; kidneys ranked by KDRI and EPTS; AI ranking not yet adopted.
+310	Key developments
+311	UKidney EXPAND performed its first case at NYU Langone in Nov 2025; eGenesis EGEN-2784 holds an IND, with RESTORE 1/2/3 planning to enrol 33 waitlisted patients aged 50–70.
+312	Constraint on parameters
+313	The SoHO Regulation (published 17 Jul 2024, applicable mid-2027) harmonises quality and safety requirements for blood, tissues, cells and organs, replacing the 2010/53/EU organ directive framework.
+314	In 2024 the Council adopted conclusions on improving donation and transplantation; the DCD share keeps rising.
+315	Tissue-engineering pathways (M3 / M4) must satisfy both the SoHO and ATMP tracks, front-loading compliance cost.
+316	The Regulations on Human Organ Donation and Transplantation were published 4 Dec 2023 and took effect 1 May 2024; deceased-donor organs must go through the national allocation system.
+317	Retrieval, allocation and transplantation form a closed regulatory loop; xenotransplantation requires ethics review and special approval as preconditions.
+318	Allocation waiting time is a hard constraint on M1; M2 is practically out of reach in this jurisdiction.
+319	The WHO global strategy urges national self-sufficiency and opposes organ trafficking and transplant tourism.
+320	Key data
+321	GODT 2024 report: 173,727 transplants worldwide (+2%), 668,160 waiting, 31,853 deaths while waiting (75 countries).
+322	The shortfall is a premise: expanding M1 alone cannot close it, so M3–M6 carry structural weight.
+323	Access (avail)
+324	Set by access route and payer,
+325	not a reading of technical capability
+326	. The same M3 pathway can differ by an order of magnitude in reachability across the US, the EU and China.
+327	Evidence (ev)
+328	Set by whether a pathway is in registered trials and whether endpoints are hard (graft survival / dialysis-free).
+329	Case reports do not raise a grade
+330	Cost (cost)
+331	Measured as
+332	ten-year total cost
+333	: one-off input + annual maintenance ×10 + expected complication cost + revision accrual (10/dur−1 times, 85% residual). It still excludes lost work, caregiving and indirect costs.
+334	Rules and data are sourced below under “Sources and basis”; this system's parameters are illustrative estimates and are not drawn from those statistics.
+335	AI capability layer: from prediction to ranking under constraints
+336	Through 2024–2026, AI in the transplant chain moved from predicting single endpoints to ranking under constraints, yet few systems actually enter allocation. The five capabilities below are ordered by maturity, each tagged with the parameter column it affects; the interactive ranker follows.
+337	Donor organ quality assessment
+338	In clinical workflow
+339	Deep learning quantifies glomerulosclerosis on donor kidney biopsies, correlates with post-transplant survival and reads at clinical speed; meanwhile hypothermic oxygenation and normothermic machine perfusion devices hold PMA / De Novo, turning donors from “static cold storage” into “monitorable and intervenable”.
+340	Affects M1 / M5: mature assessment and preservation raise access and support grade-A evidence.
+341	Recipient risk and graft survival prediction
+342	Well studied, thinly deployed
+343	Systematic reviews show deep learning and ensemble methods beating KDRI, EPTS and similar scores for graft survival (C-index around 0.65–0.72); most studies stop at retrospective validation and never enter real allocation. Revised KDRI has also shown calibration problems.
+344	Affects the immune and risk columns: prediction is more credible but still insufficient for individual decisions, which is why this system reports intervals rather than point values.
+345	Biological age clocks
+346	Research tool
+347	Transformer-based models predict biological age from infancy to old age using routine EHR and lab data (2025: about 9.68 million people, 24.63 million visits); methylation clocks are converging on standardisation with uncertainty and fairness calibration.
+348	Affects the observability of biological age: the “biological age” on this page is a functional composite, directionally consistent with such clocks but not equal to any clinical test value.
+349	Plan search and robust ranking
+350	Implemented on this page
+351	“What to choose, in what order” is framed as constrained optimisation: budget, risk tolerance and organ priority form the feasible region, and the sort key uses the 80% lower bound (conservative gain) rather than the mean, so optimistic expectations cannot mask uncertainty.
+352	Affects the whole flow: this is the step that turns an accounting tool into decision support; see the ranker below.
+353	Partial epigenetic reprogramming
+354	Local phase I
+355	First human data published Oct 2026: OSK (without c-Myc) delivered intravitreally; three open-angle glaucoma subjects reached day 56 with no dose-limiting toxicity and no serious adverse events, two showed early visual-field improvement, and the independent data monitoring committee recommended dose escalation.
+356	Affects M6: local, ophthalmic, short-term safety holds, but systemic anti-ageing has no indication evidence, so this system keeps grade D and lists it as a switchable term in the formula.
+357	Pathway ranker
+358	Ranked by the 80% lower bound within constraints
+359	Ten-year cost ceiling
+360	300 (¥10k)
+361	Risk tolerance (immune-load ceiling)
+362	Low · &lt;45
+363	Low
+364	High
+365	Pathway
+366	Fit
+367	Conservative gain
+368	Verdict
+369	Sources and basis
+370	Public material, 2024–2026
+371	GODT 2024 report: global donation and transplantation statistics
+372	WHO global strategy on donation and transplantation
+373	Regulations on Human Organ Donation and Transplantation (State Council Decree 767)
+374	Overview of the EU SoHO rules
+375	FDA PMA: OrganOx metra perfusion system
+376	Systematic review of AI-driven kidney allocation
+377	Whole-life biological clock from routine clinical data (EHRFormer)
+378	eGenesis EGEN-2784 IND and clinical update
+379	United Therapeutics: first UKidney EXPAND transplant
+380	ER-100 first-in-human safety data (phase I)
+381	These sources describe the state of the field and the regulatory framing; this system's parameters are illustrative estimates, not drawn from those statistics, and imply no judgement on the efficacy of any investigational therapy.
+382	Method and evidence status: an auditable list of six assumptions
+383	Model credibility rests not on the interface but on the six assumptions below. Each carries a verdict and the corresponding treatment on the page—anything not externally calibrated is labelled an assumption, never stated as a finding; verdicts map one to one onto the independent review report.
+384	Key assumptions and how the interface treats them
+385	Self-assessment · 2026-11
+386	Assumption
+387	Verdict
+388	Treatment in the interface
+389	Organ deficits add linearly
+390	weight × deficit
+391	The formula block labels additivity as a model assumption and reports only total rollback; the chapter-03 composition split shows relative weight only and makes no per-organ attribution.
+392	Multi-system synergy 1.18
+393	adjustable 0.85–1.25
+394	The parameter is labelled “uncalibrated”; when immune load ≥62 a negative-direction notice appears with a one-click recompute at 0.95. Upgrade thresholds (cases / heterogeneity / centres) are in
+395	k_c calibration threshold
+396	Biological age as a common output
+397	functional age ≠ biological age
+398	Partly holds
+399	Stated as a functional composite, not interchangeable with methylation clocks, EHRFormer-type models or any clinical test value.
+400	Access is set by rules and payment
+401	not a technical reading
+402	Holds
+403	Assigned by jurisdiction; the regulatory basis sits in chapter 08, and the sources panel keeps the original links.
+404	Plan costs are comparable across routes
+405	changed from one-off to ten-year
+406	Basis changed
+407	Unified to ten-year total cost: one-off input + annual maintenance ×10 + expected complications + revision accrual; incremental cost added (¥10k per rollback year); cost efficiency normalised against the largest ten-year cost of the six pathways (100 − 70 × tco / max), so linear scoring cannot bottom out; lost work, caregiving and indirect costs still excluded.
+408	Model ranking can replace expert ranking
+409	heuristic ranking
+410	The ranker is positioned as a within-constraint heuristic: its output is a discussion starting point, not an allocation recommendation, and it claims no individual outcome prediction.
+411	Parameter source table: where every number comes from, and how to replace it
+412	Per parameter · exportable by script
+413	The point of this table is not to make the parameters look authoritative but to make them
+414	replaceable
+415	. The three groups below are every adjustable item in the model: which one to change, what to change it to, and what must be re-run afterwards, all on one row. A machine-readable version is in
+416	, generated by
+417	directly from the page kernel rather than copied by hand.
+418	Registry or guideline-grade source
+419	Multi-centre or large-sample cohort
+420	Single cohort, device label or literature scale
+421	Engineering judgement or illustrative estimate
+422	Table 1 · Organ reserve (12 systems) · grade column: left = weight (D), right = reserve and decline (C); weights sum to 1.00, reserve and decline are illustrative subject estimates
+423	Weight
+424	Reserve %
+425	Decline %/yr
+426	Key markers (illustrative subject)
+427	Grade
+428	FEV1 78% predicted
+429	Albumin 41 g/L
+430	Reduced microbial diversity
+431	Grip 32 kg
+432	Raised transepidermal water loss
+433	Low free testosterone
+434	Table 2 · Pathways (6) · cost unit ¥10k (single / annual maintenance / expected complications) · durability in years
+435	Pathway
+436	Recovery rate
+437	Access
+438	Cost single/yr/complication
+439	Durability
+440	Allogeneic transplant
+441	Gene-edited xenotransplant
+442	Decellularised matrix recellularisation
+443	3D bioprinted autologous organ
+444	Mechanical and circulatory support
+445	Autologous cell reprogramming
+446	Table 3 · Global constants (4) · these four decide how deficit becomes years; to re-target a person, change CA first
+447	Parameter
+448	Value
+449	Meaning
+450	How to replace
+451	Chronological age CA
+452	58 yrs
+453	The model's age origin; every reading on the page starts here
+454	Set to the user's real age and all readings shift together
+455	Conversion slope K
+456	The proportionality constant turning weighted functional deficit into years: every 0.10 of deficit ≈ 6 years
+457	Switch to a measured slope once a cohort is calibrated; moving K moves every reading
+458	Reference deficit D_REF
+459	The weighted-deficit baseline of a healthy same-age population, used to express deficit as “how much older than peers”
+460	Set to the target population baseline; readings from different populations are not directly comparable
+461	Reprogramming gain EPI
+462	The standalone gain of M6 “autologous cell reprogramming”, not scaled by how many systems are covered
+463	Set to 0 or switch it off in chapter 02 when evidence is thin, for a conservative floor
+464	Four steps to replace a parameter (all four are mandatory)
+465	1 Locate
+466	Find
+467	(organ) or
+468	(pathway) in the page script; globals sit on the
+469	line.
+470	2 Change the value
+471	Change numbers only, never field names; after editing organ weights keep the 12 items summing to 1.00, or readings will silently inflate or shrink.
+472	3 Re-export
+473	Regenerate the parameter list; CI compares it with
+474	and will block the release if this step is skipped.
+475	Which to change first
+476	Not every cell is worth touching first. Sorted by impact × evidence uncertainty,
+477	EPI (reprogramming gain)
+478	and
+479	the cost/durability of recellularisation
+480	come first; K has the largest effect but should not be moved alone—it must be recalibrated together with CA and D_REF.
+481	See the perturbation results for 52 parameters ›
+482	4 Re-run the checks
+483	It will go red
+484	—because the assertions hard-code the previous readings. That is not a bug: change a parameter and you must update the expected values and record what changed, or the model will have moved without review.
+485	Basis note: costs in the table are
+486	mid-points of illustrative price ranges
+487	, not quotes from any hospital or vendor; immune load and access are
+488	graded indices
+489	, not lab values; reserve and decline are
+490	estimates for an illustrative subject
+491	, not drawn from any specific examination. Once any row is replaced with real data, this page's conclusions hold only for that input set.
+492	Treatment
+493	: labelled “additivity is a model assumption”, with total rollback only; the chapter-03 split shows relative weights, not attribution.
+494	: the parameter is labelled “uncalibrated”; when immune load ≥62 a negative-direction notice appears with a one-click recompute at 0.95.
+495	: stated as a functional composite, not interchangeable with methylation clocks, EHRFormer-type models or clinical test values.
+496	: assigned by jurisdiction; the regulatory basis sits in chapter 08 and the sources panel keeps original links.
+497	: unified to ten-year total cost (one-off + maintenance + complications + revision accrual), with incremental cost (¥10k per rollback year); cost efficiency normalised against the largest of the six pathways; lost work, caregiving and indirect costs still excluded.
+498	: the ranker is a within-constraint heuristic; its output is a discussion starting point, not an allocation recommendation.
+499	Verification status
+500	Three stages, released one gate at a time
+501	P1 passed
+502	Internal consistency: dimensional closure, monotonic extremes, reproducible parameter sensitivity (fixed seed 20261117).
+503	P2 not started
+504	Expert blind review: 8–12 experts independently rank three plans; a ≥70% top-choice agreement is required to pass.
+505	P3 not started
+506	Case back-testing: 20–30 cases with 12-month follow-up; ≥80% directional accuracy and error ≤±3 years.
+507	Version record (v3.0 → v3.8)
+508	Chapter 10 gained the “parameter source table”: reserve, weight and decline for 12 systems, recovery rate, immune load, access, cost, durability and complications for 6 pathways, and 4 global constants, each with value and evidence grade (A/B/C/D), plus the four replacement steps; the parameter list is
+509	exported from the kernel as CSV, and CI uses
+510	to stop documentation drifting from the model.
+511	Readings unchanged
+512	Terminology and signs unified: “rollback” in the plan table and snapshot cards is positive, matching the top readings; only the “vs baseline” value on the panel keeps a minus sign; print layout follows.
+513	Platform layer: page metadata and indexing policy, chart-library CDN fallback and runtime status, data and privacy statement with one-click clear, snapshot import/export, version record, accessible chart labelling.
+514	User layer: section navigation, one-line conclusion, glossary, who the plans suit, two print entry points.
+515	Rollback composition split, one-at-a-time sensitivity, print header, first-year realisation coefficient shown separately.
+516	A/B/C presets, incremental cost, three snapshot slots, print styles, cost-efficiency normalisation, P1 consistency script.
+517	Ten-year total-cost basis, k_c labelled uncalibrated with a negative-direction notice, method and evidence chapters.
+518	How-to-use guide, chapter 08 regulatory framing, chapter 09 AI capability layer, 500-draw Monte Carlo interval.
+519	First single-file version: 12 organs × 6 pathways, trajectory and risk readings.
+520	External wording constraints: no reading on this page is called “efficacy”, and none enters a medical record, ethics application or regulatory submission; parameters are illustrative estimates, replaceable as evidence arrives, and any replacement requires re-running the P1 consistency check.
+521	ORCS · Organ Replacement & Functional Compensation Simulator v3.8 · Dossier SUB-0117 / D4
+522	Model constants CA 58 / K 60 / D_REF 0.18 / EPI 3.6 · 12 organ systems · 6 pathways
+523	Decision-support prototype, not a medical device, not a substitute for clinical judgement
+524	Local computation · no upload · no analytics
+525	Docs and data
+526	Index
+527	Value review
+528	H1 hypothesis
+529	Sensitivity
+530	Roadmap
+531	Listing kit
+532	Parameter CSV
+533	Chart library · pending
+534	Local storage · pending
+535	Computation · local
+536	Build 2026-11-22 · single-file delivery · change log in chapter 10
