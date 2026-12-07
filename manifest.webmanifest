@@ -1,0 +1,19 @@
+{
+  "name": "ORCS · 器官替代与功能补偿推演台",
+  "short_name": "ORCS",
+  "description": "12 个器官系统 × 6 条替代路径的本地推演：生理年龄回补、十年总成本、免疫负荷与不确定区间。示例参数，非医疗器械。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "/orcs/",
+  "scope": "/orcs/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#EDF1F2",
+  "theme_color": "#0A6A72",
+  "categories": ["medical", "productivity", "utilities"],
+  "icons": [
+    { "src": "/orcs/assets/icon-320.png", "sizes": "320x320", "type": "image/png", "purpose": "any" },
+    { "src": "/orcs/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/orcs/assets/icon-1024.png", "sizes": "1024x1024", "type": "image/png", "purpose": "maskable" }
+  ]
+}

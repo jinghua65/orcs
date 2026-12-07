@@ -15,7 +15,29 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # 门禁：站点完整性 + 模型一致性。任一失败则不部署，避免把坏页面推到线上。
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 站点完整性校验（链接 / 元信息 / 合规 / 版本）
+        run: node scripts/verify-site.js
+
+      - name: 产品内部一致性校验（P1，18 断言）
+        run: node scripts/p1-consistency.js
+
+      - name: H1 分析器冒烟（示例队列）
+        run: node scripts/h1-analyzer.js docs/data/h1-sample-cohort.csv
+
   deploy:
+    needs: verify
     runs-on: ubuntu-latest
     environment:
       name: github-pages

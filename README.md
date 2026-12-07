@@ -1,5 +1,10 @@
 # ORCS · 器官替代与功能补偿推演台
 
+[![Deploy to GitHub Pages](https://github.com/jinghua65/orcs/actions/workflows/pages.yml/badge.svg)](https://github.com/jinghua65/orcs/actions/workflows/pages.yml)
+[![站点校验](https://img.shields.io/badge/verify--site-70%20PASS-0A6A72)](scripts/verify-site.js)
+[![P1 一致性](https://img.shields.io/badge/P1-18%20PASS-0A6A72)](scripts/p1-consistency.js)
+[![License](https://img.shields.io/badge/code-MIT%20%C2%B7%20content-CC%20BY--NC%204.0-4A5C63)](LICENSE)
+
 把器官替代从一次**手术事件**，折算成一条**可核算的生理年龄曲线**。
 
 12 个器官系统 × 6 条替代路径，在浏览器本地推演三件事：回补多少年、十年花多少钱、免疫负荷扛不扛得住。所有参数、公式、敏感性分析与不确定区间都写在页面里，任何一个数字都能倒推回去。
@@ -71,7 +76,10 @@ python3 -m http.server 8080     # 或直接双击 index.html
 | 路径 | 内容 |
 | --- | --- |
 | `index.html` | 主产品 v3.7，单文件自包含（11 个章节 + 打印样式） |
+| `404.html` | 站点兜底页：四个入口 + 合规三句话 |
+| `robots.txt` / `manifest.webmanifest` | 抓取策略（允许抓取、页面自带 noindex）与可安装元信息 |
 | `docs/listing-kit.html` | 上架物料包 v1.2：路径判定、名称初筛、商店文案、视觉资产、隐私与免责、审核问答、14 项清单、7 天指标 |
+| `docs/listing-copy.html` | 上架文案包 v1.2 的可阅读版（与 `.md` 同源，表格已排版） |
 | `docs/listing-copy.md` | 上架文案包 v1.2（可直接取用的成品文字） |
 | `docs/value-review.html` | 系统作用与价值评审（R-0117-01） |
 | `docs/roadmap.html` | 推进路径与预测模型（六道门 S1–S6） |
@@ -79,16 +87,30 @@ python3 -m http.server 8080     # 或直接双击 index.html
 | `docs/hypothesis-verdict.md` | H1 判决摘要（示例队列，指纹 a273d5a8） |
 | `docs/data/` | H1 CRF 模板与示例队列 CSV |
 | `scripts/p1-consistency.js` | P1 内部一致性校验：18 条断言，从产物 HTML 抽取内核重算 |
+| `scripts/verify-site.js` | 站点发布门禁：70 项检查（必需文件 / 元信息 / 断链 / 合规声明 / 禁用词 / 版本串 / 依赖预算 / 标题唯一） |
 | `scripts/h1-analyzer.js` | H1 命令行分析器（随机效应、分层判词、回写 k_c），自带 `--selftest` |
 | `assets/` | 图标（1024 / 512 / 320）、蒙版预览、分享卡、真机截图、商店组图 6 张、特色图 |
+| `.github/workflows/pages.yml` | CI：先跑三项校验（verify / P1 / H1 冒烟），全绿才发布到 Pages |
 
 ## 复算与校验
 
 ```bash
+node scripts/verify-site.js           # 70 项站点检查，退出码 0 = 可发布
 node scripts/p1-consistency.js        # 18 条断言，退出码 0 = 全部通过
 node scripts/h1-analyzer.js --selftest  # 15/15 自检
 node scripts/h1-analyzer.js docs/data/h1-sample-cohort.csv
 ```
+
+CI 把这三条串成门禁：`verify` 作业任一失败，`deploy` 作业不会启动，线上不会出现断链页或缺元信息的页面。
+
+## 发布与收录策略
+
+站点是**可访问但不进搜索索引**的状态，这是刻意的合规选择，不是遗漏：
+
+- 各页 `<meta name="robots" content="noindex">`；`robots.txt` 却**允许**抓取——只有让爬虫读到 `noindex`，页面才会被正式移除；直接 `Disallow` 反而会留下无描述快照。
+- `docs/data/` 与 `scripts/` 在 `robots.txt` 里单独排除，避免 CSV 与脚本被当成内容页收录。
+- 要转成公开收录：删掉各页 `noindex`，再把 `robots.txt` 的 `Disallow` 两行去掉即可，无需改结构。
+- 分享仍然正常：`og:*` + `twitter:card` 指向 `assets/share-card-1200x630.png`，微信/飞书/Telegram 抓到的都是同一张卡。
 
 P1 校验不复制参数，而是从 `index.html` 里抽取模型内核重新执行，再比对预设读数——所以**只要页面里的内核被改动而断言没跟上，它就会失败**。这是本仓库唯一的内置防回归机制，改模型后请先跑它。
 
@@ -107,4 +129,6 @@ H1 分析器对示例队列的当前判词：**分层成立（仅 ≥2 系统）
 
 ## 许可
 
-代码与文档以 MIT 许可发布，详见 [LICENSE](LICENSE)。模型参数为示例估值，不随许可授予任何医学用途的适格性。
+- **代码**（`index.html` 及其内联脚本样式、`scripts/`、`.github/`）：MIT。
+- **文字与图形内容**（`docs/` 正文、`assets/` 图、README）：CC BY-NC 4.0，署名 + 非商业使用。
+- 免责声明是**通知性声明**，不是对 MIT 的附加限制；它约束「以 ORCS 名义对外主张」的行为，不约束代码使用。详见 [LICENSE](LICENSE) 与 [DISCLAIMER.md](DISCLAIMER.md)。
