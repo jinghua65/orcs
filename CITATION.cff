@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "引用时请注明版本号与档案号（SUB-0117 / D4）。模型为示例参数，不构成诊断、治疗或临床决策依据；引用本仓库的读数时必须同时引用其假设与证据等级。"
+title: "ORCS — 器官替代与功能补偿推演台"
+abstract: "浏览器端本地推演的参数化沙盒：12 个器官系统 × 6 条替代路径、六维评分、器官间协同系数、500 次蒙特卡洛、十年全成本模型，52 个模型参数按扰动幅度排序。输出为生理年龄回补年数、免疫负荷与证据成熟度，全部可倒推复核。"
+type: software
+authors:
+  - alias: jinghua65
+    website: "https://jinghua65.github.io/orcs/"
+repository-code: "https://github.com/jinghua65/orcs"
+url: "https://jinghua65.github.io/orcs/"
+version: "3.8"
+date-released: "2026-12-08"
+license: MIT
+keywords:
+  - biological age
+  - organ replacement
+  - decision support
+  - Monte Carlo
+  - parameter sensitivity
+  - illustrative parameters

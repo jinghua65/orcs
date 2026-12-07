@@ -1,13 +1,19 @@
 # ORCS · 器官替代与功能补偿推演台
 
 [![Deploy to GitHub Pages](https://github.com/jinghua65/orcs/actions/workflows/pages.yml/badge.svg)](https://github.com/jinghua65/orcs/actions/workflows/pages.yml)
-[![站点校验](https://img.shields.io/badge/verify--site-195%20PASS-0A6A72)](scripts/verify-site.js)
+[![站点校验](https://img.shields.io/badge/verify--site-196%20PASS-0A6A72)](scripts/verify-site.js)
 [![P1 一致性](https://img.shields.io/badge/P1-18%20PASS-0A6A72)](scripts/p1-consistency.js)
 [![License](https://img.shields.io/badge/code-MIT%20%C2%B7%20content-CC%20BY--NC%204.0-4A5C63)](LICENSE)
 
 把器官替代从一次**手术事件**，折算成一条**可核算的生理年龄曲线**。
 
 12 个器官系统 × 6 条替代路径，在浏览器本地推演三件事：回补多少年、十年花多少钱、免疫负荷扛不扛得住。所有参数、公式、敏感性分析与不确定区间都写在页面里，任何一个数字都能倒推回去。
+
+### 引用与复核
+
+本仓库是为「可复算」而公开的：任何一条读数都应该能顺着 `docs/data/*.csv` 与 `docs/sensitivity.html` 倒推回去。引用时请一并注明**版本号**与**证据等级**——只引「回补 9.9 年」而不引「D 级」，等于把一条条件结论当成了事实结论。
+
+机器可读的引用元数据见 [`CITATION.cff`](CITATION.cff)。代码 MIT、内容 CC BY-NC 4.0（见 `LICENSE`）。
 
 > **示例参数 · 非医疗器械 · 不替代临床判断。** 本仓库的模型用于参数化沟通与决策演练，不构成诊断、治疗、用药或临床决策依据。
 
