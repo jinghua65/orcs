@@ -10,7 +10,9 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
-const BASE = 'https://jinghua65.github.io/orcs';
+const { ORIGIN, BASE_PATH } = require('./site-config');
+const BASE = ORIGIN;
+const SITEMAP_URL = ORIGIN + '/sitemap.xml';
 const p = (...xs) => path.join(ROOT, ...xs);
 
 let fail = 0;
@@ -35,7 +37,7 @@ const blocks = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => m[1]);
 const locs = blocks.map((b) => (b.match(/<loc>([^<]+)<\/loc>/) || [])[1]);
 ck('URL 数为 4（中英产品页 + 两版隐私）', locs.length === 4, locs.length + ' 条');
 ck('loc 无重复', new Set(locs).size === locs.length);
-ck('全部为 https 绝对地址', locs.every((u) => u && u.startsWith('https://jinghua65.github.io/orcs/')));
+ck('全部为 https 绝对地址', locs.every((u) => u && u.startsWith(BASE + '/')));
 
 const fileOf = (u) => {
   const rel = u.replace(BASE, '').replace(/^\//, '');
@@ -98,7 +100,7 @@ ck('无「未列入 sitemap 却可收录」的页面', openPages === 0, allHtml.
 
 console.log('\n[4] robots.txt');
 const robotsTxt = fs.readFileSync(p('robots.txt'), 'utf8');
-ck('指向 sitemap', /^Sitemap: https:\/\/jinghua65\.github\.io\/orcs\/sitemap\.xml$/m.test(robotsTxt));
+ck('指向 sitemap', robotsTxt.split('\n').some((l) => l.trim() === 'Sitemap: ' + SITEMAP_URL));
 ck('未 Disallow 首页', !/^Disallow: \/$/m.test(robotsTxt));
 ck('未 Disallow en/', !/^Disallow: \/en\//m.test(robotsTxt));
 
@@ -112,7 +114,7 @@ console.log('\n[5] 结构化数据');
   try { obj = JSON.parse(m[1]); } catch (e) { return ck(f + ' JSON-LD 可解析', false); }
   ck(f + ' JSON-LD 可解析', !!obj);
   ck(f + ' 声明 SoftwareApplication', obj && obj['@type'] === 'SoftwareApplication');
-  ck(f + ' JSON-LD 带 url', !!obj.url && /jinghua65\.github\.io\/orcs/.test(obj.url));
+  ck(f + ' JSON-LD 带 url', !!obj.url && String(obj.url).startsWith(BASE));
   ck(f + ' JSON-LD 无医疗宣称', obj && !/cure|treat|clinical efficacy|proven/i.test(String(obj.description || '')));
 });
 

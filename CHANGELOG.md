@@ -2,6 +2,18 @@
 
 语义化版本：主版本 = 模型口径或读数会变；次版本 = 新增章节/能力；修订 = 文案、样式、缺陷。
 
+## 域名可迁移化 v1.0 — 2026-12-08
+
+把"站点挂在哪"从代码里抽出来，换域名变成一条命令。
+
+**此前的问题**：origin 硬编码在 5 处——`verify-seo.js` 的 BASE、`verify-site.js` 的 BASE 与三条元信息正则、`verify-i18n.js` 的三条 canonical 断言、`build-en.js` 里**强行覆写**英文页 canonical 与 og:url。最后一条最危险：换域名后重建英文页，canonical 会被写回旧地址，而没有任何门禁会发现。
+
+**现在**：根目录 `site.json` 是唯一真源（`origin` + `basePath`），`scripts/site-config.js` 统一读取，五个调用方全部改为从它取。所有断言改为"对当前配置成立"，不再对某个固定域名成立。
+
+**`scripts/set-domain.js`**：`node scripts/set-domain.js orcs.run` 预演，`--write` 执行。处理三件事——origin 替换、`/orcs/x` 绝对路径退回 `/x`（根域名下 `/orcs/` 不存在，不改就是首页正常、样式与图表全 404）、`site.json` 置 `basePath` 为空。
+
+**演练**：在仓库副本上迁到 `https://orcs.run` 后重跑七个门禁，全部 PASS（site / seo / links / i18n / a11y / store / p1），英文页 canonical、og:url、manifest 均正确落到 `/en/`。演练中发现的三处残留耦合已一并修掉：verify-links 的 sitemap 前缀剥离、verify-i18n 的 canonical 断言与 `/orcs/` 绝对路径检查、build-en 的 assets/manifest 相对化（原来只在有子路径时才生效，根域名下英文页图标与 PWA 清单会失效）。
+
 ## 移动端与链接层 v1.0 — 2026-12-08
 
 **1. 英文页在手机上横向溢出（真 Bug）**

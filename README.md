@@ -121,6 +121,7 @@ python3 -m http.server 8080     # 或直接双击 index.html
 | `scripts/sensitivity.js` | 单因素敏感度：抽内核→逐参数 ±10% 重算→两条名次与优先级，`--check` 比对 CSV |
 | `scripts/verify-store.js` | 上架素材校验：像素尺寸、单张体积、物料包引用完整性 |
 | `scripts/verify-seo.js` | 收录校验：sitemap 结构、canonical、hreflang 互指、分享卡语言、未收录页必须 noindex、JSON-LD 合规 |
+| `scripts/set-domain.js` | 换域名：origin、绝对路径、sitemap、canonical 一次迁完（唯一真源 `site.json`） |
 | `scripts/verify-links.js` | 内部链接完整性：235 处 href/src 落盘、sitemap URL 落盘、`/orcs/` 双部署前缀规则 |
 | `scripts/verify-a11y.js` | 无障碍校验 122 项：lang / 单一 h1 / 图片 alt / 控件可命名 / 对比度 / 读数播报 / 减少动效 |
 | `assets/` | 图标（1024 / 512 / 320）、蒙版预览、分享卡、真机截图、商店组图 6 张、特色图 |

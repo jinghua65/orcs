@@ -10,6 +10,7 @@
  */
 const fs = require('fs');
 const path = require('path');
+const { ORIGIN, BASE_PATH } = require('./site-config');
 const { execFileSync } = require('child_process');
 
 const ROOT = path.join(__dirname, '..');
@@ -77,11 +78,11 @@ const deadRel = rel.filter((u) => {
   return !fs.existsSync(path.join(ROOT, t)) && !fs.existsSync(path.join(ROOT, t, 'index.html'));
 });
 deadRel.length === 0 ? ok(`en/ 下相对链接 ${rel.length} 条全部可解析`) : bad('en/ 断链：' + deadRel.slice(0, 5).join('、'));
-!/"\/orcs\//.test(noScript(en)) ? ok('无 /orcs/ 绝对资源路径') : bad('仍有 /orcs/ 绝对路径，Vercel 根部署会断');
+!(BASE_PATH && noScript(en).includes('"/' + BASE_PATH.slice(1) + '/')) ? ok('无部署前缀绝对资源路径') : bad('仍有部署前缀绝对路径，根部署会断');
 /<html lang="en">/.test(en) ? ok('en 页 lang="en"') : bad('en 页 lang 不是 en');
 /hreflang="zh-CN"/.test(en) && /hreflang="en"/.test(en) ? ok('en 页有 zh-CN / en 互链') : bad('en 页缺 hreflang 互链');
 /hreflang="en"/.test(zh) && /hreflang="x-default"/.test(zh) ? ok('zh 页有 en / x-default 互链') : bad('zh 页缺 hreflang');
-/canonical" href="https:\/\/jinghua65\.github\.io\/orcs\/en\/"/.test(en) ? ok('en 页 canonical 指向 /en/') : bad('en 页 canonical 不是 /en/');
+en.includes('canonical" href="' + ORIGIN + '/en/') ? ok('en 页 canonical 指向 /en/') : bad('en 页 canonical 不是 /en/');
 /href="en\/"/.test(zh) ? ok('中文页有 EN 切换入口') : bad('中文页缺 EN 入口');
 /href="\.\.\/" hreflang="zh-CN"/.test(en) ? ok('英文页有中文切换入口') : bad('英文页缺中文入口');
 
@@ -103,7 +104,7 @@ if (exists('en/docs/privacy.html')) {
   const pv = read('en/docs/privacy.html');
   const zhPv = read('docs/privacy.html');
   /<html lang="en">/.test(pv) ? ok('隐私页 lang="en"') : bad('隐私页 lang 不是 en');
-  /canonical" href="https:\/\/jinghua65\.github\.io\/orcs\/en\/docs\/privacy\.html"/.test(pv)
+  pv.includes('canonical" href="' + ORIGIN + '/en/docs/privacy.html')
     ? ok('隐私页 canonical 指向 /en/docs/') : bad('隐私页 canonical 不对');
   /hreflang="zh-CN"/.test(pv) && /hreflang="en"/.test(pv) ? ok('隐私页 hreflang 成对') : bad('隐私页缺 hreflang');
   const h2 = (pv.match(/<h2>/g) || []).length;
@@ -143,7 +144,7 @@ zhDocsLinks > 0 && zhDocsLinks === tagged ? ok(`中文技术文档链接已标�
 if (exists('en/docs/listing-copy.html')) {
   const lc = read('en/docs/listing-copy.html');
   /<html lang="en">/.test(lc) ? ok('英文上架文案页 lang="en"') : bad('英文上架文案页 lang 不对');
-  /canonical" href="https:\/\/jinghua65\.github\.io\/orcs\/en\/docs\/listing-copy\.html"/.test(lc)
+  lc.includes('canonical" href="' + ORIGIN + '/en/docs/listing-copy.html')
     ? ok('英文上架文案页 canonical 正确') : bad('英文上架文案页 canonical 不对');
   const visLc = [...noScript(lc).matchAll(/>([^<>]+)</g)].map((m) => m[1].trim()).filter((t) => CJK.test(t) && t !== '中文');
   visLc.length === 0 ? ok('英文上架文案页无残留中文') : bad('英文上架文案页仍有中文：' + visLc.slice(0, 3).join(' / '));

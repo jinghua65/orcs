@@ -11,7 +11,10 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
-const BASE = 'https://jinghua65.github.io/orcs/';
+const { ORIGIN, BASE_PATH } = require('./site-config');
+const BASE = ORIGIN + '/';
+const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const BASE_RE = esc(BASE);
 
 let pass = 0;
 const fails = [];
@@ -64,12 +67,12 @@ const META_RULES = [
   ['og:type', /<meta property="og:type" content="website"/],
   ['og:title', /<meta property="og:title" content="[^"]{4,}"/],
   ['og:description', /<meta property="og:description" content="[^"]{20,}"/],
-  ['og:url', /<meta property="og:url" content="https:\/\/jinghua65\.github\.io\/orcs\//],
-  ['og:image', /<meta property="og:image" content="https:\/\/jinghua65\.github\.io\/orcs\/assets\/[^"]+\.png"/],
+  ['og:url', new RegExp('<meta property="og:url" content="' + BASE_RE)],
+  ['og:image', new RegExp('<meta property="og:image" content="' + BASE_RE + 'assets/[^"]+\\.png"')],
   ['twitter:card', /<meta name="twitter:card" content="summary_large_image"/],
-  ['canonical', /<link rel="canonical" href="https:\/\/jinghua65\.github\.io\/orcs\//],
+  ['canonical', new RegExp('<link rel="canonical" href="' + BASE_RE)],
   ['apple-touch-icon', /<link rel="apple-touch-icon"/],
-  ['manifest', /<link rel="manifest" href="\/orcs\/manifest\.webmanifest"/]
+  ['manifest', { test: (s) => s.includes('<link rel="manifest" href="' + (BASE_PATH || '') + '/manifest.webmanifest"') }],
 ];
 PAGES.forEach((p) => {
   const s = read(p);
@@ -138,8 +141,8 @@ PAGES.forEach((p) => {
     const clean = u.split('#')[0].split('?')[0];
     if (!clean) return;
     let target;
-    if (clean.startsWith('/orcs/')) target = clean.slice(6);
-    else if (clean.startsWith('/')) return; // 站点根绝对路径，另由 404/robots 覆盖
+    if (BASE_PATH && clean.startsWith(BASE_PATH + '/')) target = clean.slice(BASE_PATH.length);
+    else if (clean.startsWith('/')) target = clean; // 站点根绝对路径：仓库根即站点根
     else target = path.posix.join(base, clean);
     if (!exists(target)) miss.push(u);
   });
@@ -359,15 +362,18 @@ if (exists('vercel.json')) {
   try { v = JSON.parse(read('vercel.json')); } catch (e) { bad('vercel.json 不是合法 JSON：' + e.message); }
   if (v) {
     const rw = JSON.stringify(v.rewrites || []);
-    rw.includes('/orcs/:path*') ? ok('vercel.json 保留 /orcs/* 旧链接（重写到根）') : bad('vercel.json 未重写 /orcs/*');
+    if (BASE_PATH) {
+      rw.includes(BASE_PATH + '/:path*') ? ok('vercel.json 保留 ' + BASE_PATH + '/* 旧链接（重写到根）') : bad('vercel.json 未重写 ' + BASE_PATH + '/*');
+    } else ok('根域名部署不需要重写前缀');
     JSON.stringify(v.headers || []).includes('/sw.js') ? ok('sw.js 不缓存（缓存版本靠 BUILD 换）') : bad('vercel.json 缺 sw.js 缓存头');
   }
   const mf = read('manifest.webmanifest');
-  !/"\/orcs\//.test(mf) ? ok('manifest 用相对路径（不绑死 /orcs/）') : bad('manifest 仍写死 /orcs/');
+  const mfBad = BASE_PATH ? mf.includes('"/' + BASE_PATH.slice(1) + '/') : /"\/[a-z]+\//.test(mf);
+  !mfBad ? ok('manifest 用相对路径（不绑死部署前缀）') : bad('manifest 仍写死部署前缀');
 } else bad('缺 vercel.json');
 
 const regPages = ['index.html', ...require('fs').readdirSync(require('path').join(__dirname, '..', 'docs')).filter((f) => f.endsWith('.html')).map((f) => 'docs/' + f)];
-const regBad = regPages.filter((f) => exists(f) && read(f).includes('serviceWorker.register(') && !read(f).includes("indexOf('/orcs/')===0"));
+const regBad = regPages.filter((f) => exists(f) && read(f).includes('serviceWorker.register(') && !/location\.pathname\.indexOf\(/.test(read(f)));
 regBad.length === 0 ? ok('SW 注册均按路径前缀推导基准（' + regPages.filter((f) => exists(f) && read(f).includes('serviceWorker.register(')).length + ' 页）') : bad('SW 注册写死 /orcs/：' + regBad.join('、'));
 
 /* ---------- 汇总 ---------- */

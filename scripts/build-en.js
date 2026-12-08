@@ -21,6 +21,7 @@
  */
 const fs = require('fs');
 const path = require('path');
+const { ORIGIN, BASE_PATH } = require('./site-config');
 
 const ROOT = path.join(__dirname, '..');
 const I18N = path.join(ROOT, 'docs', 'i18n');
@@ -162,11 +163,13 @@ function build() {
   // ---- 语言与路径改写 ----
   out = out.replace('<html lang="zh-CN">', '<html lang="en">');
   out = out.replace('content="zh_CN"', 'content="en_US"');
-  out = out.replace(/<link rel="canonical" href="[^"]*">/, '<link rel="canonical" href="https://jinghua65.github.io/orcs/en/">');
-  out = out.replace(/<meta property="og:url" content="[^"]*">/, '<meta property="og:url" content="https://jinghua65.github.io/orcs/en/">');
+  out = out.replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${ORIGIN}/en/">`);
+  out = out.replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${ORIGIN}/en/">`);
   out = out.replace(/<a class="lang"[^>]*>EN<\/a>/, '<a class="lang" href="../" hreflang="zh-CN" lang="zh-CN">中文</a>');
-  out = out.replace(/"\/orcs\/assets\//g, '"../assets/');
-  out = out.replace(/"\/orcs\/manifest\.webmanifest"/g, '"../manifest.webmanifest"');
+  // 英文页在子目录里，站点根绝对路径必须改回相对；否则换到根域名后 /assets 与
+  // /manifest 会指向站点根而不是 en/，图标与 PWA 清单双双失效。
+  out = out.split('"' + (BASE_PATH || '') + '/assets/').join('"../assets/');
+  out = out.split('"' + (BASE_PATH || '') + '/manifest.webmanifest"').join('"../manifest.webmanifest"');
   out = out.replace(/href="docs\//g, 'href="../docs/');
   // 英文版有独立的文档入口与 PWA 清单：入口指到 en/docs/，其余中文技术文档显式标注语言
   out = out.replace(/href="\.\.\/docs\/index\.html"/g, 'href="docs/index.html"');

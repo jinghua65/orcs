@@ -15,6 +15,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
+const { ORIGIN, BASE_PATH } = require('./site-config');
 const PREFIX = '/orcs/';
 let pass = 0;
 const fails = [];
@@ -69,7 +70,7 @@ broken.length === 0
 const sm = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
 const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((x) => x[1]);
 const smBad = locs.filter((u) => {
-  const rel = u.replace(/^https:\/\/jinghua65\.github\.io/, '');
+  const rel = u.startsWith(ORIGIN) ? u.slice(ORIGIN.length) : u.replace(/^https?:\/\/[^/]+/, '');
   const t = path.join(ROOT, rel.startsWith(PREFIX) ? rel.slice(PREFIX.length) || 'index.html' : rel);
   return !exists(t);
 });
