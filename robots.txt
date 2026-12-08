@@ -6,4 +6,4 @@ User-agent: *
 Allow: /
 Disallow: /docs/data/
 Disallow: /scripts/
-Sitemap: https://jinghua65.github.io/orcs/sitemap.xml
+Sitemap: https://getorcs.com/sitemap.xml

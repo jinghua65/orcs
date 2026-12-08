@@ -6,7 +6,7 @@
  *   node scripts/set-domain.js orcs.run --write    # 真的改
  *
  * 要处理的不止"换主机名"：
- *   1. origin 从 https://jinghua65.github.io/orcs 换成 https://<domain>
+ *   1. origin 从 https://getorcs.com 换成 https://<domain>
  *   2. 站内绝对路径 /orcs/x 要退回 /x —— 根域名下 /orcs/ 不存在，
  *      不改这一条，换完域名首页 shell 正常、样式与图表全 404。
  *   3. sitemap / canonical / hreflang / og:url / JSON-LD 一并跟随。
@@ -31,8 +31,8 @@ if (!/^[a-z0-9.-]+\.[a-z]{2,}(:[0-9]+)?$/i.test(host)) {
   process.exit(1);
 }
 const NEW_ORIGIN = 'https://' + host;
-const OLD_ORIGIN = 'https://jinghua65.github.io/orcs';
-const OLD_HOST = 'jinghua65.github.io/orcs';
+const OLD_ORIGIN = 'https://getorcs.com';
+const OLD_HOST = 'getorcs.com';
 
 const SKIP = new Set(['.git', 'node_modules', 'assets']); // assets 是二进制，不扫
 const CONFIG = path.join(ROOT, 'site.json');
@@ -62,12 +62,12 @@ for (const f of files) {
   s = s.split(OLD_ORIGIN).join(NEW_ORIGIN);
   // 2) 裸 host（CITATION.cff、README 徽章里出现过）
   s = s.split(OLD_HOST).join(host);
-  // 3) 站内绝对子路径："/orcs/ 与 '/orcs/ 收成根
-  s = s.split('"/orcs/').join('"/');
-  s = s.split("'/orcs/").join("'/");
-  // 4) 单独一条 href="/orcs/"
-  s = s.split('"/orcs/"').join('"/"');
-  s = s.split("'/orcs/'").join("'/");
+  // 3) 站内绝对子路径："/ 与 '/ 收成根
+  s = s.split('"/').join('"/');
+  s = s.split("'/").join("'/");
+  // 4) 单独一条 href="/"
+  s = s.split('"/"').join('"/"');
+  s = s.split("'/'").join("'/");
 
   if (s !== before) {
     changed++;

@@ -5,9 +5,9 @@ abstract: "浏览器端本地推演的参数化沙盒：12 个器官系统 × 6 
 type: software
 authors:
   - alias: jinghua65
-    website: "https://jinghua65.github.io/orcs/"
+    website: "https://getorcs.com/"
 repository-code: "https://github.com/jinghua65/orcs"
-url: "https://jinghua65.github.io/orcs/"
+url: "https://getorcs.com/"
 version: "3.8"
 date-released: "2026-12-08"
 license: MIT

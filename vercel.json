@@ -3,7 +3,7 @@
   "cleanUrls": false,
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/orcs/:path*", "destination": "/:path*" }
+    { "source": "/:path*", "destination": "/:path*" }
   ],
   "headers": [
     {

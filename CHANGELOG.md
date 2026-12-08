@@ -148,7 +148,7 @@ v1.0 只把产品页译了，英文用户点进文档仍掉回中文。这一版
 Vercel 只是把「根路径」从 `/orcs/` 换成 `/`，代码本来只需要改三处；难点在于不能改坏原来的 Pages 站。做法是让根路径自己推出来，而不是写死。
 
 - **`sw.js` 去硬编码**：`BASE` 由 `new URL(self.registration.scope).pathname` 推出，`CORE` 改为 `CORE_PATHS`（相对清单）映射。子路径部署拿到 `/orcs/`，根部署拿到 `/`，16 项预缓存都对。
-- **5 个页面的 SW 注册**：`location.pathname.indexOf('/orcs/')===0 ? '/orcs/' : '/'`，再 `register(base+'sw.js', {scope: base})`。作用域与脚本同源，不需要 `Service-Worker-Allowed` 头。
+- **5 个页面的 SW 注册**：`location.pathname.indexOf('/')===0 ? '/' : '/'`，再 `register(base+'sw.js', {scope: base})`。作用域与脚本同源，不需要 `Service-Worker-Allowed` 头。
 - **manifest 相对化**：`start_url` / `scope` 改 `./`，图标改相对路径——否则在根部署下 PWA 会被指回 `/orcs/`。
 - **新增 `vercel.json`**：把 `/orcs/*` 重写到根（老链接、页脚绝对地址全部继续有效），`sw.js` 设 `max-age=0, must-revalidate`（缓存版本靠 BUILD 换），补两条基础安全头。
 - **门禁 189 → 195**：新增第 13 节「多环境部署」——重写规则、sw.js 缓存头、manifest 不绑死 `/orcs/`、5 页注册均按前缀推导；第 12 节改为读 `CORE_PATHS` 并校验 `BASE` 推导在场。

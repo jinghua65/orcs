@@ -16,7 +16,7 @@ const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
 const { ORIGIN, BASE_PATH } = require('./site-config');
-const PREFIX = '/orcs/';
+const PREFIX = '/';
 let pass = 0;
 const fails = [];
 
@@ -54,7 +54,7 @@ for (const pg of list) {
 
     let target;
     if (url.startsWith(PREFIX)) target = path.join(ROOT, url.slice(PREFIX.length));
-    else if (url === '/orcs' || url === '/orcs/') target = path.join(ROOT, 'index.html');
+    else if (url === '/orcs' || url === '/') target = path.join(ROOT, 'index.html');
     else if (url.startsWith('/')) target = path.join(ROOT, url);      // 真·绝对路径：只对 Vercel 根部署成立
     else target = path.resolve(path.dirname(pg), url);
 
@@ -65,6 +65,19 @@ for (const pg of list) {
 broken.length === 0
   ? ok(`内部引用 ${total} 处全部可落盘`)
   : bad(`${broken.length} 处断链：\n    - ${broken.slice(0, 12).join('\n    - ')}`);
+
+
+// 根域名部署后仍留着 /orcs/ 前缀的引用，线上必然 404；这里静态拦下
+if (!BASE_PATH) {
+  const stale = new Set();
+  for (const pg of list) {
+    const html = fs.readFileSync(pg, 'utf8');
+    if (html.includes('="/orcs/')) stale.add(path.relative(ROOT, pg));
+  }
+  stale.size === 0
+    ? ok('根域名部署无残留 /orcs/ 前缀引用')
+    : bad('仍有旧前缀引用：' + [...stale].join('、'));
+}
 
 // sitemap / robots 里点名的页面，必须真的存在
 const sm = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');

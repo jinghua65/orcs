@@ -10,7 +10,7 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 OUT = ROOT / "assets/store/en"
 SHOTS = pathlib.Path("/tmp/orcs-en-shots")
-URL = "https://jinghua65.github.io/orcs/en/"
+URL = "https://getorcs.com/en/"
 
 W, H = 1080, 1920
 CLIP_W, CLIP_H = 1080, 1548          # 0.6977 — same ratio as the Chinese set's inner frame
